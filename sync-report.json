@@ -1,6 +1,12 @@
 {
   "plugins": [
     {
+      "id": "orbty-ai.unity-arkts",
+      "version": "1.0.0",
+      "status": "PENDING_REVIEW",
+      "reason": "New upstream release: listed only after its own reviewed pull request is merged"
+    },
+    {
       "id": "orbty-ai.unity-ayu-theme",
       "version": "1.0.0",
       "status": "CONVERTED_UNTESTED_RUNTIME",
@@ -345,6 +351,12 @@
       "omittedImages": []
     },
     {
+      "id": "orbty-ai.unity-excalidraw",
+      "version": "2.6.0",
+      "status": "PENDING_REVIEW",
+      "reason": "New upstream release: listed only after its own reviewed pull request is merged"
+    },
+    {
       "id": "orbty-ai.unity-github-light-theme",
       "version": "1.0.1",
       "status": "CONVERTED_UNTESTED_RUNTIME",
@@ -484,6 +496,12 @@
       "patches": [
         "image-markup-toolbar-no-reflow"
       ]
+    },
+    {
+      "id": "orbty-ai.unity-jinja",
+      "version": "1.0.0",
+      "status": "PENDING_REVIEW",
+      "reason": "New upstream release: listed only after its own reviewed pull request is merged"
     },
     {
       "id": "orbty-ai.unity-jsp",
@@ -631,6 +649,12 @@
       "status": "CONVERTED_UNTESTED_RUNTIME",
       "builds": [],
       "omittedImages": []
+    },
+    {
+      "id": "orbty-ai.unity-odin",
+      "version": "1.0.0",
+      "status": "PENDING_REVIEW",
+      "reason": "New upstream release: listed only after its own reviewed pull request is merged"
     },
     {
       "id": "orbty-ai.unity-oled-theme",
@@ -1033,6 +1057,21 @@
   ],
   "omittedImages": [
     {
+      "plugin": "orbty-ai.unity-arkts",
+      "path": "plugins/arkts/images/cover.png",
+      "shows": "Unreviewed catalog artwork; omitted pending owner review"
+    },
+    {
+      "plugin": "orbty-ai.unity-jinja",
+      "path": "plugins/jinja/images/cover.png",
+      "shows": "Unreviewed catalog artwork; omitted pending owner review"
+    },
+    {
+      "plugin": "orbty-ai.unity-odin",
+      "path": "plugins/odin/images/cover.png",
+      "shows": "Unreviewed catalog artwork; omitted pending owner review"
+    },
+    {
       "plugin": "orbty-ai.unity-runner",
       "path": "assets/orca-runner/cover.png",
       "shows": "Upstream Orca Runner whale mascot screenshot; awaiting Unity art"
@@ -1043,5 +1082,5 @@
       "shows": "Unreviewed catalog artwork; omitted pending owner review"
     }
   ],
-  "upstream": "cd7e061c9434dd8d1a003289639496966569d4b4"
+  "upstream": "f1a43b8ea22b271ad983e87ceafa46c7d59aa49d"
 }
