@@ -1,0 +1,2821 @@
+{
+  "catalogVersion": 2,
+  "name": "Border Official Plugins",
+  "owner": "border-dev",
+  "plugins": [
+    {
+      "id": "border-dev.border-midnight-theme",
+      "source": {
+        "kind": "git",
+        "url": "https://github.com/border-dev/border-plugins.git",
+        "ref": "main",
+        "path": "plugins/midnight-theme"
+      },
+      "description": "A quiet dark theme tuned for long coding sessions.",
+      "categories": [
+        "themes",
+        "official"
+      ],
+      "releases": [
+        {
+          "version": "2.1.1",
+          "commit": "d60b2a0762b28c24e47ea3d64c06a13b997c3c14",
+          "contentHash": "7d94c794a2795e759831443bc7597fce81f0fa5f30625a4a52649379baf66111",
+          "execution": "data",
+          "minimumBorder": "1.4.245",
+          "name": "Border Midnight",
+          "contributes": [
+            {
+              "kind": "themes",
+              "name": "Border Midnight"
+            }
+          ],
+          "license": "MIT",
+          "images": {
+            "cover": {
+              "path": "assets/8fec31d4f6f3a77a643f70391914e4d310add2571786b3110951c7d0efb3f671.png",
+              "alt": "A crescent moon and stars over a deep blue-grey night sky, with the word Midnight and the theme palette",
+              "sha256": "8fec31d4f6f3a77a643f70391914e4d310add2571786b3110951c7d0efb3f671",
+              "width": 1600,
+              "height": 1000
+            },
+            "screenshots": [
+              {
+                "path": "assets/7c946f17bc9df95fffb4c6f029edb4e96ba25cd3a3a1a32ae51419f00f4ef3af.png",
+                "alt": "Preview of the Border Midnight theme with a file tree and highlighted TypeScript sample.",
+                "sha256": "7c946f17bc9df95fffb4c6f029edb4e96ba25cd3a3a1a32ae51419f00f4ef3af",
+                "width": 1600,
+                "height": 1000
+              },
+              {
+                "path": "assets/7c946f17bc9df95fffb4c6f029edb4e96ba25cd3a3a1a32ae51419f00f4ef3af.png",
+                "alt": "Preview of the Border Midnight theme with a file tree and highlighted TypeScript sample.",
+                "sha256": "7c946f17bc9df95fffb4c6f029edb4e96ba25cd3a3a1a32ae51419f00f4ef3af",
+                "width": 1600,
+                "height": 1000
+              }
+            ]
+          },
+          "themePreview": [
+            {
+              "label": "Border Midnight",
+              "base": "dark",
+              "background": "#101216",
+              "foreground": "#e8eaf0",
+              "accent": "#e8eaf0",
+              "surface": "#161920"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "border-dev.border-nord-theme",
+      "source": {
+        "kind": "git",
+        "url": "https://github.com/border-dev/border-plugins.git",
+        "ref": "main",
+        "path": "plugins/nord-theme"
+      },
+      "description": "A cool, low-contrast application theme inspired by arctic colors.",
+      "categories": [
+        "themes",
+        "official"
+      ],
+      "releases": [
+        {
+          "version": "2.1.1-border.1",
+          "commit": "d60b2a0762b28c24e47ea3d64c06a13b997c3c14",
+          "contentHash": "5772274a2c47fc722a697e11a1a3e074a375d0117cb6362b49abfbb4ad391f23",
+          "execution": "data",
+          "minimumBorder": "1.4.245",
+          "name": "Nord for Border",
+          "contributes": [
+            {
+              "kind": "themes",
+              "name": "Nord"
+            }
+          ],
+          "license": "MIT",
+          "images": {
+            "cover": {
+              "path": "assets/85a0e49e7645befd194bdbf7c79ac5042f5c4150f6e8a1ff1c9b660768bd7dd2.png",
+              "alt": "Preview of the Nord theme with a file tree and highlighted TypeScript sample.",
+              "sha256": "85a0e49e7645befd194bdbf7c79ac5042f5c4150f6e8a1ff1c9b660768bd7dd2",
+              "width": 1600,
+              "height": 1000
+            },
+            "screenshots": [
+              {
+                "path": "assets/85a0e49e7645befd194bdbf7c79ac5042f5c4150f6e8a1ff1c9b660768bd7dd2.png",
+                "alt": "Preview of the Nord theme with a file tree and highlighted TypeScript sample.",
+                "sha256": "85a0e49e7645befd194bdbf7c79ac5042f5c4150f6e8a1ff1c9b660768bd7dd2",
+                "width": 1600,
+                "height": 1000
+              },
+              {
+                "path": "assets/62dc3a876603462e9fddb1f252b50554d81db59bd7d645ddbceb66e2825f3ab9.png",
+                "alt": "Preview of the Nord theme with a file tree and highlighted TypeScript sample.",
+                "sha256": "62dc3a876603462e9fddb1f252b50554d81db59bd7d645ddbceb66e2825f3ab9",
+                "width": 1600,
+                "height": 1000
+              }
+            ]
+          },
+          "themePreview": [
+            {
+              "label": "Nord",
+              "base": "dark",
+              "background": "#2e3440",
+              "foreground": "#eceff4",
+              "accent": "#88c0d0",
+              "surface": "#3b4252"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "border-dev.border-oled-theme",
+      "source": {
+        "kind": "git",
+        "url": "https://github.com/border-dev/border-plugins.git",
+        "ref": "main",
+        "path": "plugins/oled-theme"
+      },
+      "description": "A true-black dark theme and terminal theme for OLED displays.",
+      "categories": [
+        "themes",
+        "official"
+      ],
+      "releases": [
+        {
+          "version": "1.1.1",
+          "commit": "d60b2a0762b28c24e47ea3d64c06a13b997c3c14",
+          "contentHash": "83367bcb1b7541d32c15739f28c925b2e056e9c6f76d15daf18598fff3cb9566",
+          "execution": "data",
+          "minimumBorder": "1.4.245",
+          "name": "Border OLED",
+          "contributes": [
+            {
+              "kind": "themes",
+              "name": "Border OLED"
+            },
+            {
+              "kind": "terminalThemes",
+              "name": "Border OLED"
+            }
+          ],
+          "license": "MIT",
+          "images": {
+            "cover": {
+              "path": "assets/3eeb8dc5080745ab62803232f77d0ee79fc6ac1fc2c1bf97466910b2872c425f.png",
+              "alt": "The word OLED in large white letters on true black, mirrored below in a fading reflection",
+              "sha256": "3eeb8dc5080745ab62803232f77d0ee79fc6ac1fc2c1bf97466910b2872c425f",
+              "width": 1600,
+              "height": 1000
+            },
+            "screenshots": [
+              {
+                "path": "assets/e08f69ec7b91faed608669fc50cbf1ad0b95266e0a513ef8bf6a381176d44975.png",
+                "alt": "Border OLED on the editor, terminal and file tree, separated by thin dark grey lines",
+                "sha256": "e08f69ec7b91faed608669fc50cbf1ad0b95266e0a513ef8bf6a381176d44975",
+                "width": 1600,
+                "height": 1000
+              },
+              {
+                "path": "assets/3fa9f6f0c4f56753026d7361a3230f143de681ec382acfcb0e31e9df51d324d5.png",
+                "alt": "Preview of the Border OLED theme with a file tree and highlighted TypeScript sample and terminal color palette.",
+                "sha256": "3fa9f6f0c4f56753026d7361a3230f143de681ec382acfcb0e31e9df51d324d5",
+                "width": 1600,
+                "height": 1000
+              }
+            ]
+          },
+          "themePreview": [
+            {
+              "label": "Border OLED",
+              "base": "dark",
+              "background": "#000000",
+              "foreground": "#e6e6e6",
+              "accent": "#e6e6e6",
+              "surface": "#000000"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "border-dev.border-minimal-icons",
+      "source": {
+        "kind": "git",
+        "url": "https://github.com/border-dev/border-plugins.git",
+        "ref": "main",
+        "path": "plugins/minimal-icons"
+      },
+      "description": "A compact, mostly monochrome icon theme for common source files, C++, assembly and compiled binaries.",
+      "categories": [
+        "icons",
+        "official"
+      ],
+      "releases": [
+        {
+          "version": "2.1.0",
+          "commit": "d60b2a0762b28c24e47ea3d64c06a13b997c3c14",
+          "contentHash": "39ff3691ffb2d1b35f4425166e32af67658b1ec2f917ac519e4050a0f7286784",
+          "execution": "data",
+          "minimumBorder": "1.4.245",
+          "name": "Border Minimal Icons",
+          "contributes": [
+            {
+              "kind": "iconThemes",
+              "name": "Minimal"
+            }
+          ],
+          "images": {
+            "cover": {
+              "path": "assets/83b665e0f6b8e96d521b7c429430cae538adf9b90cec69950d7bb32b4ecf3681.png",
+              "alt": "Dark file explorer preview using Minimal icons.",
+              "sha256": "83b665e0f6b8e96d521b7c429430cae538adf9b90cec69950d7bb32b4ecf3681",
+              "width": 1600,
+              "height": 1000
+            },
+            "screenshots": [
+              {
+                "path": "assets/aee38662dcc8640f86f003d3988f1e5719db271b004f33915c39d034029744c4.png",
+                "alt": "Light file explorer preview using Minimal icons.",
+                "sha256": "aee38662dcc8640f86f003d3988f1e5719db271b004f33915c39d034029744c4",
+                "width": 1600,
+                "height": 1000
+              }
+            ]
+          },
+          "license": "MIT"
+        }
+      ]
+    },
+    {
+      "id": "border-dev.border-solarized-terminal",
+      "source": {
+        "kind": "git",
+        "url": "https://github.com/border-dev/border-plugins.git",
+        "ref": "main",
+        "path": "plugins/solarized-terminal"
+      },
+      "description": "Solarized Dark terminal colors packaged for Border.",
+      "categories": [
+        "terminal-themes",
+        "official"
+      ],
+      "releases": [
+        {
+          "version": "2.0.1-border.1",
+          "commit": "d60b2a0762b28c24e47ea3d64c06a13b997c3c14",
+          "contentHash": "643133154b2f1940d5c4168ca934deacfa3ccd87c28d353f9af22b5b6ab442fd",
+          "execution": "data",
+          "minimumBorder": "1.4.245",
+          "types": [
+            "terminal-theme"
+          ],
+          "name": "Solarized Terminal",
+          "contributes": [
+            {
+              "kind": "terminalThemes",
+              "name": "Solarized Dark"
+            }
+          ],
+          "license": "MIT",
+          "images": {
+            "cover": {
+              "path": "assets/c5e630c1b08898f727a730037a0d87194f2dba5afdd79cc54214541e9f116af6.png",
+              "alt": "Deterministic preview of the Solarized Dark terminal colors, showing a neutral command and its output.",
+              "sha256": "c5e630c1b08898f727a730037a0d87194f2dba5afdd79cc54214541e9f116af6",
+              "width": 1600,
+              "height": 1000
+            },
+            "screenshots": [
+              {
+                "path": "assets/c5e630c1b08898f727a730037a0d87194f2dba5afdd79cc54214541e9f116af6.png",
+                "alt": "Deterministic preview of the Solarized Dark terminal colors, showing a neutral command and its output.",
+                "sha256": "c5e630c1b08898f727a730037a0d87194f2dba5afdd79cc54214541e9f116af6",
+                "width": 1600,
+                "height": 1000
+              },
+              {
+                "path": "assets/be7b3869c14370b25cc3d1d5dcfd4cfb188709eb5ab67ba516dbaf2928e58255.png",
+                "alt": "The 16 Solarized Dark terminal colours",
+                "sha256": "be7b3869c14370b25cc3d1d5dcfd4cfb188709eb5ab67ba516dbaf2928e58255",
+                "width": 1600,
+                "height": 1000
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "border-dev.border-multipass-recipes",
+      "source": {
+        "kind": "git",
+        "url": "https://github.com/border-dev/border-plugins.git",
+        "ref": "main",
+        "path": "plugins/multipass-recipes"
+      },
+      "description": "A reviewed starter lifecycle for disposable Multipass workspaces.",
+      "categories": [
+        "vm-recipes",
+        "official"
+      ],
+      "releases": [
+        {
+          "version": "2.0.1",
+          "commit": "d60b2a0762b28c24e47ea3d64c06a13b997c3c14",
+          "contentHash": "2aff0aca036bed7e38b0892ef761f57adeefb8d1d71dafbb7ee94ad20c2a511d",
+          "execution": "declarative",
+          "minimumBorder": "1.4.245",
+          "name": "Multipass VM Recipes",
+          "contributes": [
+            {
+              "kind": "vmRecipes",
+              "name": "recipes/ubuntu-lts.json"
+            }
+          ],
+          "images": {
+            "cover": {
+              "path": "assets/9490fccc49dba758e9e0fc190922919601c67688da8265cf9f5384dce5680cd1.png",
+              "alt": "The Multipass Ubuntu LTS recipe with its create, suspend, resume and destroy commands",
+              "sha256": "9490fccc49dba758e9e0fc190922919601c67688da8265cf9f5384dce5680cd1",
+              "width": 1600,
+              "height": 1000
+            },
+            "screenshots": [
+              {
+                "path": "assets/f8fe17904a46a15b073567284745d3971116b6bb20b512a3382dbc88e210e1ed.png",
+                "alt": "Border settings showing the installed Multipass Ubuntu LTS recipe ready for a workspace; no VM is running.",
+                "sha256": "f8fe17904a46a15b073567284745d3971116b6bb20b512a3382dbc88e210e1ed",
+                "width": 1600,
+                "height": 1000
+              }
+            ]
+          },
+          "license": "MIT"
+        }
+      ]
+    },
+    {
+      "id": "border-dev.border-excalidraw",
+      "source": {
+        "kind": "git",
+        "url": "https://github.com/border-dev/border-plugins.git",
+        "ref": "main",
+        "path": "plugins/excalidraw"
+      },
+      "description": "Draw and edit .excalidraw diagrams, and .excalidraw.svg and .excalidraw.png images, right in Border's editor.",
+      "categories": [
+        "editors",
+        "official"
+      ],
+      "releases": [
+        {
+          "version": "2.5.1-border.1",
+          "commit": "d60b2a0762b28c24e47ea3d64c06a13b997c3c14",
+          "contentHash": "7397c8740d06526165d5c78d4420fa97a4e90ca9b1dbd46825af799ff5836434",
+          "execution": "sandboxed-ui",
+          "minimumBorder": "1.4.248",
+          "name": "Excalidraw",
+          "contributes": [
+            {
+              "kind": "customEditors",
+              "name": "Excalidraw",
+              "detail": ".excalidraw, .excalidraw.json"
+            },
+            {
+              "kind": "customEditors",
+              "name": "Excalidraw",
+              "detail": ".excalidraw.svg"
+            },
+            {
+              "kind": "customEditors",
+              "name": "Excalidraw",
+              "detail": ".excalidraw.png"
+            },
+            {
+              "kind": "newFiles",
+              "name": "New Excalidraw drawing",
+              "detail": ".excalidraw"
+            }
+          ],
+          "fileTypes": [
+            "excalidraw"
+          ],
+          "editorFileTypes": [
+            "excalidraw"
+          ],
+          "images": {
+            "cover": {
+              "path": "assets/85cc3391dbb7569b271d8367da9232b9806e0ea0bf183112e34fb304260f327d.png",
+              "alt": "A hand-drawn architecture sketch of a web app, API gateway, services and database open in the Excalidraw editor",
+              "sha256": "85cc3391dbb7569b271d8367da9232b9806e0ea0bf183112e34fb304260f327d",
+              "width": 1600,
+              "height": 1000
+            },
+            "screenshots": [
+              {
+                "path": "assets/cf14ff5105a08d396765816de52be2eba5a0076af20e72f667a29ffcc2521152.png",
+                "alt": "A box in the sketch selected, with Excalidraw's stroke, fill and font options beside it",
+                "sha256": "cf14ff5105a08d396765816de52be2eba5a0076af20e72f667a29ffcc2521152",
+                "width": 1600,
+                "height": 1000
+              },
+              {
+                "path": "assets/5db71c99c28336bf8b942de84a8327bf81d23b33d4eff7788c6efed0ebc463c9.png",
+                "alt": "The same sketch in Excalidraw's dark theme",
+                "sha256": "5db71c99c28336bf8b942de84a8327bf81d23b33d4eff7788c6efed0ebc463c9",
+                "width": 1600,
+                "height": 1000
+              }
+            ]
+          },
+          "license": "MIT",
+          "changelog": "Pick the canvas theme apart from Border's: light, dark, or system (follow Border) under Theme in the main menu, or Shift+Alt+D. System is the default, so nothing changes until a theme is picked; the pick is shared by every drawing and image. An image's picture keeps its own dark mode."
+        }
+      ]
+    },
+    {
+      "id": "border-dev.border-spreadsheet",
+      "source": {
+        "kind": "git",
+        "url": "https://github.com/border-dev/border-plugins.git",
+        "ref": "main",
+        "path": "plugins/spreadsheet"
+      },
+      "description": "Open and edit Excel and OpenDocument spreadsheets in Border's editor: cells, formulas, rows and columns, with undo. Saves .xlsx, .xlsm and .ods in place, keeping their formatting.",
+      "categories": [
+        "editors",
+        "official"
+      ],
+      "releases": [
+        {
+          "version": "2.0.3-border.1",
+          "commit": "d60b2a0762b28c24e47ea3d64c06a13b997c3c14",
+          "contentHash": "1d70e27ab976bb07a773943cdd47cebf7397977fe12073b59a951e22f68bc40f",
+          "execution": "sandboxed-ui",
+          "minimumBorder": "1.4.248",
+          "name": "Spreadsheet",
+          "contributes": [
+            {
+              "kind": "customEditors",
+              "name": "Spreadsheet",
+              "detail": ".xlsx, .xlsm, .xlsb, .xls, .ods"
+            }
+          ],
+          "fileTypes": [
+            "xlsx",
+            "xlsm",
+            "xlsb",
+            "xls",
+            "ods"
+          ],
+          "editorFileTypes": [
+            "xlsx",
+            "xlsm",
+            "xlsb",
+            "xls",
+            "ods"
+          ],
+          "images": {
+            "cover": {
+              "path": "assets/9b9d7be4eed1fd0c1a7e743fb718d6227661ee4dd1b7813a720c512fcc342f6a.png",
+              "alt": "A quarterly summary workbook being edited: East's revenue changed and the totals recalculated, and a formula typed into a new Target column",
+              "sha256": "9b9d7be4eed1fd0c1a7e743fb718d6227661ee4dd1b7813a720c512fcc342f6a",
+              "width": 1600,
+              "height": 1000
+            },
+            "screenshots": [
+              {
+                "path": "assets/4bf69a3d594d6545d51a27cf895fbd433cecf96decd1d056d7d09f403746062a.png",
+                "alt": "Two rows selected with the cell menu open: insert rows above or below, delete rows, insert or delete columns, clear contents",
+                "sha256": "4bf69a3d594d6545d51a27cf895fbd433cecf96decd1d056d7d09f403746062a",
+                "width": 1600,
+                "height": 1000
+              },
+              {
+                "path": "assets/138c43ecd911f630b89d5290f9fb28fcefd33068bc38dcc8e8a351eef28887bd.png",
+                "alt": "A 50,000-row data sheet with a block of cells selected and its count, sum and average in the status bar",
+                "sha256": "138c43ecd911f630b89d5290f9fb28fcefd33068bc38dcc8e8a351eef28887bd",
+                "width": 1600,
+                "height": 1000
+              },
+              {
+                "path": "assets/b7fdb8e3e2604e015b9a6e5af00d3d7b69d8eea810ad76ba6f7bbe8482b00b39.png",
+                "alt": "The summary workbook in Border's dark theme after an edit, with the changed revenue, recalculated totals and a #DIV/0! error in red",
+                "sha256": "b7fdb8e3e2604e015b9a6e5af00d3d7b69d8eea810ad76ba6f7bbe8482b00b39",
+                "width": 1600,
+                "height": 1000
+              }
+            ]
+          },
+          "license": "MIT"
+        }
+      ]
+    },
+    {
+      "id": "border-dev.border-gleam",
+      "source": {
+        "kind": "git",
+        "url": "https://github.com/border-dev/border-plugins.git",
+        "ref": "main",
+        "path": "plugins/gleam"
+      },
+      "description": "Syntax highlighting, comment toggling and bracket matching for Gleam files.",
+      "categories": [
+        "syntax",
+        "official"
+      ],
+      "releases": [
+        {
+          "version": "1.0.1-border.1",
+          "commit": "d60b2a0762b28c24e47ea3d64c06a13b997c3c14",
+          "contentHash": "83c52aa51fc919315b9c2dfa449aae81ca8e56d88b19ddcdba917dafa3b8caa6",
+          "execution": "data",
+          "minimumBorder": "1.4.245",
+          "types": [
+            "syntax"
+          ],
+          "name": "Gleam Language",
+          "contributes": [
+            {
+              "kind": "syntaxes",
+              "name": "Gleam",
+              "detail": ".gleam"
+            }
+          ],
+          "fileTypes": [
+            "gleam"
+          ],
+          "license": "MIT AND Apache-2.0",
+          "images": {
+            "cover": {
+              "path": "assets/7a9cbbf0819682ba626af7e74e3da045897dcea60dfd2120e6eec3c617dfd87c.png",
+              "alt": "Gleam syntax preview in the Border editor with a neutral sample file.",
+              "sha256": "7a9cbbf0819682ba626af7e74e3da045897dcea60dfd2120e6eec3c617dfd87c",
+              "width": 1600,
+              "height": 1000
+            },
+            "screenshots": [
+              {
+                "path": "assets/7a9cbbf0819682ba626af7e74e3da045897dcea60dfd2120e6eec3c617dfd87c.png",
+                "alt": "Gleam syntax preview in the Border editor with a neutral sample file.",
+                "sha256": "7a9cbbf0819682ba626af7e74e3da045897dcea60dfd2120e6eec3c617dfd87c",
+                "width": 1600,
+                "height": 1000
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "border-dev.border-prisma",
+      "source": {
+        "kind": "git",
+        "url": "https://github.com/border-dev/border-plugins.git",
+        "ref": "main",
+        "path": "plugins/prisma"
+      },
+      "description": "Prisma-aware highlighting for .prisma schema files: block keywords, model names, scalar types, attributes and built-in functions.",
+      "categories": [
+        "syntax",
+        "official"
+      ],
+      "releases": [
+        {
+          "version": "1.0.0",
+          "commit": "d60b2a0762b28c24e47ea3d64c06a13b997c3c14",
+          "contentHash": "41df4325eb001219fe8de9b31f4be852b7f99cbe5320820aabcaa9e4ee30fa38",
+          "execution": "data",
+          "minimumBorder": "1.4.245",
+          "types": [
+            "syntax"
+          ],
+          "name": "Prisma Syntax",
+          "contributes": [
+            {
+              "kind": "syntaxes",
+              "name": "Prisma",
+              "detail": ".prisma"
+            }
+          ],
+          "fileTypes": [
+            "prisma"
+          ],
+          "license": "MIT",
+          "images": {
+            "cover": {
+              "path": "assets/c0c29963ab192ce02809731affec4768cc641eef8d3b0ccf97aa3f86b0f63529.png",
+              "alt": "A Prisma model and enum with highlighted keywords, scalar types, attributes and functions",
+              "sha256": "c0c29963ab192ce02809731affec4768cc641eef8d3b0ccf97aa3f86b0f63529",
+              "width": 1600,
+              "height": 1000
+            },
+            "screenshots": [
+              {
+                "path": "assets/d3640d19486fc3e3fb0cca2cc280bd139b8e4e03971b380cfea57d6071f36844.png",
+                "alt": "Prisma syntax preview in the Border editor with a neutral sample file.",
+                "sha256": "d3640d19486fc3e3fb0cca2cc280bd139b8e4e03971b380cfea57d6071f36844",
+                "width": 1600,
+                "height": 1000
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "border-dev.border-matlab",
+      "source": {
+        "kind": "git",
+        "url": "https://github.com/border-dev/border-plugins.git",
+        "ref": "main",
+        "path": "plugins/matlab"
+      },
+      "description": "Syntax highlighting, comment toggling and bracket matching for MATLAB .m files.",
+      "categories": [
+        "syntax",
+        "official"
+      ],
+      "releases": [
+        {
+          "version": "1.0.0",
+          "commit": "d60b2a0762b28c24e47ea3d64c06a13b997c3c14",
+          "contentHash": "a7e63dbcbe251c0a6a01c2c54e24a06c2c2769a9a06969b62a3b3bf6822eebad",
+          "execution": "data",
+          "minimumBorder": "1.4.246",
+          "name": "MATLAB Syntax",
+          "contributes": [
+            {
+              "kind": "syntaxes",
+              "name": "MATLAB",
+              "detail": ".m"
+            }
+          ],
+          "fileTypes": [
+            "m"
+          ],
+          "images": {
+            "cover": {
+              "path": "assets/57ca0b906449b569e8bbd7d46de8819b39f28ee453cf6449ea8cc73ff8976c30.png",
+              "alt": "A MATLAB function with an arguments block, loops, comments and a format string highlighted",
+              "sha256": "57ca0b906449b569e8bbd7d46de8819b39f28ee453cf6449ea8cc73ff8976c30",
+              "width": 1600,
+              "height": 1000
+            }
+          },
+          "license": "MIT AND BSD-2-Clause"
+        }
+      ]
+    },
+    {
+      "id": "border-dev.border-ocaml",
+      "source": {
+        "kind": "git",
+        "url": "https://github.com/border-dev/border-plugins.git",
+        "ref": "main",
+        "path": "plugins/ocaml"
+      },
+      "description": "Syntax highlighting for OCaml implementations, interfaces and MLX files.",
+      "categories": [
+        "syntax",
+        "official"
+      ],
+      "releases": [
+        {
+          "version": "1.0.0",
+          "commit": "d60b2a0762b28c24e47ea3d64c06a13b997c3c14",
+          "contentHash": "35dcda3c65941f1dfce600d7897a43271d9870d3fe9e9bb7e2ec1a9737a058d0",
+          "execution": "data",
+          "minimumBorder": "1.4.246",
+          "name": "OCaml Syntax",
+          "contributes": [
+            {
+              "kind": "syntaxes",
+              "name": "OCaml",
+              "detail": ".ml"
+            },
+            {
+              "kind": "syntaxes",
+              "name": "OCaml Interface",
+              "detail": ".mli"
+            },
+            {
+              "kind": "syntaxes",
+              "name": "MLX",
+              "detail": ".mlx"
+            },
+            {
+              "kind": "syntaxes",
+              "name": "ocamldoc grammar dependency"
+            }
+          ],
+          "fileTypes": [
+            "ml",
+            "mli",
+            "mlx"
+          ],
+          "images": {
+            "cover": {
+              "path": "assets/c86ab142104a529b3790fedf7f96f257a35d62288e7f40d2993eb9d34da89200.png",
+              "alt": "An OCaml module with a variant type, pattern matching and a printf call highlighted",
+              "sha256": "c86ab142104a529b3790fedf7f96f257a35d62288e7f40d2993eb9d34da89200",
+              "width": 1600,
+              "height": 1000
+            }
+          },
+          "license": "MIT AND ISC"
+        }
+      ]
+    },
+    {
+      "id": "border-dev.border-julia",
+      "source": {
+        "kind": "git",
+        "url": "https://github.com/border-dev/border-plugins.git",
+        "ref": "main",
+        "path": "plugins/julia"
+      },
+      "description": "Full Julia highlighting for .jl files: macros, string interpolation, types and docstrings.",
+      "categories": [
+        "syntax",
+        "official"
+      ],
+      "releases": [
+        {
+          "version": "1.0.0",
+          "commit": "d60b2a0762b28c24e47ea3d64c06a13b997c3c14",
+          "contentHash": "0af0c5d76796e782099abe85334a5242f19441749c13af95ac25855f4679ac74",
+          "execution": "data",
+          "minimumBorder": "1.4.246",
+          "name": "Julia Syntax",
+          "contributes": [
+            {
+              "kind": "syntaxes",
+              "name": "Julia",
+              "detail": ".jl"
+            }
+          ],
+          "fileTypes": [
+            "jl"
+          ],
+          "images": {
+            "cover": {
+              "path": "assets/f0a05865a39625bf590c5989ef5f929059abfb411927a1f013cb7901d1fb55c9.png",
+              "alt": "A Julia function with a docstring, parametric types and a struct highlighted",
+              "sha256": "f0a05865a39625bf590c5989ef5f929059abfb411927a1f013cb7901d1fb55c9",
+              "width": 1600,
+              "height": 1000
+            }
+          },
+          "license": "MIT"
+        }
+      ]
+    },
+    {
+      "id": "border-dev.border-haskell",
+      "source": {
+        "kind": "git",
+        "url": "https://github.com/border-dev/border-plugins.git",
+        "ref": "main",
+        "path": "plugins/haskell"
+      },
+      "description": "Syntax highlighting for Haskell, Literate Haskell and Cabal files.",
+      "categories": [
+        "syntax",
+        "official"
+      ],
+      "releases": [
+        {
+          "version": "1.0.0",
+          "commit": "d60b2a0762b28c24e47ea3d64c06a13b997c3c14",
+          "contentHash": "93cbc96cf6bef334a4c5ec4d0e64a3efc3f0fb9fa080c9567a7e4f2afd2755b7",
+          "execution": "data",
+          "minimumBorder": "1.4.246",
+          "name": "Haskell Syntax",
+          "contributes": [
+            {
+              "kind": "syntaxes",
+              "name": "Haskell",
+              "detail": ".hs, .hsig, .hs-boot"
+            },
+            {
+              "kind": "syntaxes",
+              "name": "Literate Haskell",
+              "detail": ".lhs"
+            },
+            {
+              "kind": "syntaxes",
+              "name": "Cabal",
+              "detail": ".cabal"
+            },
+            {
+              "kind": "syntaxes",
+              "name": "Cabal Project",
+              "detail": "cabal.project, cabal.project.local, cabal.project.freeze"
+            }
+          ],
+          "fileTypes": [
+            "hs",
+            "hsig",
+            "hs-boot",
+            "lhs",
+            "cabal"
+          ],
+          "images": {
+            "cover": {
+              "path": "assets/333304f97a4e7f9a5d2ee19b2bdb5183a8059a2119ecb85134ecd0ebe980b51d.png",
+              "alt": "A Haskell module with a language pragma, type signatures, a data type and a do block highlighted",
+              "sha256": "333304f97a4e7f9a5d2ee19b2bdb5183a8059a2119ecb85134ecd0ebe980b51d",
+              "width": 1600,
+              "height": 1000
+            }
+          },
+          "license": "MIT AND BSD-3-Clause"
+        }
+      ]
+    },
+    {
+      "id": "border-dev.border-erlang",
+      "source": {
+        "kind": "git",
+        "url": "https://github.com/border-dev/border-plugins.git",
+        "ref": "main",
+        "path": "plugins/erlang"
+      },
+      "description": "Syntax highlighting, comment toggling and bracket matching for Erlang source, headers and escripts.",
+      "categories": [
+        "syntax",
+        "official"
+      ],
+      "releases": [
+        {
+          "version": "1.0.1-border.1",
+          "commit": "d60b2a0762b28c24e47ea3d64c06a13b997c3c14",
+          "contentHash": "e68c4a3aaa096680bd0a8d3175e40c494161ca545254c93cc3b64de421c43bd5",
+          "execution": "data",
+          "minimumBorder": "1.4.246",
+          "name": "Erlang Syntax",
+          "contributes": [
+            {
+              "kind": "syntaxes",
+              "name": "Erlang",
+              "detail": ".erl, .hrl, .escript, .app.src, rebar.config"
+            }
+          ],
+          "fileTypes": [
+            "erl",
+            "hrl",
+            "escript"
+          ],
+          "images": {
+            "cover": {
+              "path": "assets/b51a83c323b4bb44c229c05bfad76505fb9adba3ae01c298f0da48b8b15563c5.png",
+              "alt": "An Erlang counter module with attributes, a record, atoms and receive blocks highlighted",
+              "sha256": "b51a83c323b4bb44c229c05bfad76505fb9adba3ae01c298f0da48b8b15563c5",
+              "width": 1600,
+              "height": 1000
+            }
+          },
+          "license": "MIT AND Apache-2.0"
+        }
+      ]
+    },
+    {
+      "id": "border-dev.border-jsp",
+      "source": {
+        "kind": "git",
+        "url": "https://github.com/border-dev/border-plugins.git",
+        "ref": "main",
+        "path": "plugins/jsp"
+      },
+      "description": "JavaServer Pages highlighting: scriptlets, expressions, directives, JSTL tags and EL inside HTML.",
+      "categories": [
+        "syntax",
+        "official"
+      ],
+      "releases": [
+        {
+          "version": "1.0.0",
+          "commit": "d60b2a0762b28c24e47ea3d64c06a13b997c3c14",
+          "contentHash": "962f3754d7b51efea10820944153967e2c57feca852268f79c86ffbdb0835df1",
+          "execution": "data",
+          "minimumBorder": "1.4.246",
+          "name": "JSP Syntax",
+          "contributes": [
+            {
+              "kind": "syntaxes",
+              "name": "JSP",
+              "detail": ".jsp, .jspf, .tag"
+            },
+            {
+              "kind": "syntaxes",
+              "name": "HTML grammar dependency"
+            },
+            {
+              "kind": "syntaxes",
+              "name": "Java grammar dependency"
+            },
+            {
+              "kind": "syntaxes",
+              "name": "CSS grammar dependency"
+            },
+            {
+              "kind": "syntaxes",
+              "name": "JavaScript grammar dependency"
+            }
+          ],
+          "fileTypes": [
+            "jsp",
+            "jspf",
+            "tag"
+          ],
+          "images": {
+            "cover": {
+              "path": "assets/922e60b11b4a73c56eebf28ece76e39f5cca8f23291351baa2cb7b80863635a8.png",
+              "alt": "A JSP page with directives, a scriptlet, EL expressions, a JSTL loop, CSS and JavaScript highlighted",
+              "sha256": "922e60b11b4a73c56eebf28ece76e39f5cca8f23291351baa2cb7b80863635a8",
+              "width": 1600,
+              "height": 1000
+            }
+          },
+          "license": "MIT"
+        }
+      ]
+    },
+    {
+      "id": "border-dev.border-dusk-ember",
+      "source": {
+        "kind": "git",
+        "url": "https://github.com/border-dev/border-plugins.git",
+        "ref": "main",
+        "path": "plugins/dusk-ember"
+      },
+      "description": "A violet dark theme and a warm light theme, with matching terminal colors.",
+      "categories": [
+        "themes",
+        "terminal-themes",
+        "official"
+      ],
+      "releases": [
+        {
+          "version": "1.1.0",
+          "commit": "d60b2a0762b28c24e47ea3d64c06a13b997c3c14",
+          "contentHash": "21c97a1b29a769a8243f84174551fee2cac160ae512739956213c59aa1924e7a",
+          "execution": "data",
+          "minimumBorder": "1.4.245",
+          "name": "Dusk & Ember Themes",
+          "contributes": [
+            {
+              "kind": "themes",
+              "name": "Dusk"
+            },
+            {
+              "kind": "themes",
+              "name": "Ember"
+            },
+            {
+              "kind": "terminalThemes",
+              "name": "Dusk"
+            },
+            {
+              "kind": "terminalThemes",
+              "name": "Ember"
+            }
+          ],
+          "license": "MIT",
+          "images": {
+            "cover": {
+              "path": "assets/3f205786566cb6979e54b929a0778cf4695542f3f410c13d26b7714e4d607d06.png",
+              "alt": "Preview of the Dusk theme with a file tree and highlighted TypeScript sample.",
+              "sha256": "3f205786566cb6979e54b929a0778cf4695542f3f410c13d26b7714e4d607d06",
+              "width": 1600,
+              "height": 1000
+            },
+            "screenshots": [
+              {
+                "path": "assets/3f205786566cb6979e54b929a0778cf4695542f3f410c13d26b7714e4d607d06.png",
+                "alt": "Preview of the Dusk theme with a file tree and highlighted TypeScript sample.",
+                "sha256": "3f205786566cb6979e54b929a0778cf4695542f3f410c13d26b7714e4d607d06",
+                "width": 1600,
+                "height": 1000
+              },
+              {
+                "path": "assets/a30def7766fa25e84ab7b9dbd730771b5190e54a56f27298bc45c3bc0b5fb5a9.png",
+                "alt": "Preview of the Ember theme with a file tree and highlighted TypeScript sample.",
+                "sha256": "a30def7766fa25e84ab7b9dbd730771b5190e54a56f27298bc45c3bc0b5fb5a9",
+                "width": 1600,
+                "height": 1000
+              }
+            ]
+          },
+          "themePreview": [
+            {
+              "label": "Dusk",
+              "base": "dark",
+              "background": "#1d1533",
+              "foreground": "#e8e0ff",
+              "accent": "#c38bff",
+              "surface": "#241843"
+            },
+            {
+              "label": "Ember",
+              "base": "light",
+              "background": "#fff6ec",
+              "foreground": "#3b1d0a",
+              "accent": "#b4410f",
+              "surface": "#fffaf4"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "border-dev.border-github-light-theme",
+      "source": {
+        "kind": "git",
+        "url": "https://github.com/border-dev/border-plugins.git",
+        "ref": "main",
+        "path": "plugins/github-light-theme"
+      },
+      "description": "A crisp white application theme inspired by GitHub's default light palette, with matching terminal colors.",
+      "categories": [
+        "themes",
+        "terminal-themes",
+        "official"
+      ],
+      "releases": [
+        {
+          "version": "1.0.2",
+          "commit": "d60b2a0762b28c24e47ea3d64c06a13b997c3c14",
+          "contentHash": "2d8ec7eb5d2a8dd74be41f3a9fb6e59c8a93caa76bf566252852630c931fd917",
+          "execution": "data",
+          "minimumBorder": "1.4.245",
+          "name": "GitHub Light for Border",
+          "contributes": [
+            {
+              "kind": "themes",
+              "name": "GitHub Light"
+            },
+            {
+              "kind": "terminalThemes",
+              "name": "GitHub Light"
+            }
+          ],
+          "license": "MIT",
+          "images": {
+            "cover": {
+              "path": "assets/6f3f11e925ee8daca46a92d34d205abd8bae461768d39e7103ab58dd5faab9a7.png",
+              "alt": "Preview of the GitHub Light theme with a file tree and highlighted TypeScript sample.",
+              "sha256": "6f3f11e925ee8daca46a92d34d205abd8bae461768d39e7103ab58dd5faab9a7",
+              "width": 1600,
+              "height": 1000
+            }
+          },
+          "themePreview": [
+            {
+              "label": "GitHub Light",
+              "base": "light",
+              "background": "#ffffff",
+              "foreground": "#1f2328",
+              "accent": "#0969da",
+              "surface": "#f6f8fa"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "border-dev.border-solarized-light-theme",
+      "source": {
+        "kind": "git",
+        "url": "https://github.com/border-dev/border-plugins.git",
+        "ref": "main",
+        "path": "plugins/solarized-light-theme"
+      },
+      "description": "A warm cream application theme based on Ethan Schoonover's Solarized Light palette, with matching terminal colors.",
+      "categories": [
+        "themes",
+        "terminal-themes",
+        "official"
+      ],
+      "releases": [
+        {
+          "version": "1.0.1",
+          "commit": "d60b2a0762b28c24e47ea3d64c06a13b997c3c14",
+          "contentHash": "4482b3e20a6e069ad812f501c67b2024d9b85d31f1b0dd99f2fae8b6238b4ff8",
+          "execution": "data",
+          "minimumBorder": "1.4.245",
+          "name": "Solarized Light for Border",
+          "contributes": [
+            {
+              "kind": "themes",
+              "name": "Solarized Light"
+            },
+            {
+              "kind": "terminalThemes",
+              "name": "Solarized Light"
+            }
+          ],
+          "license": "MIT",
+          "images": {
+            "cover": {
+              "path": "assets/d3148f4bc26a9200ae77e160999086bf7de11e84260648b979f7f44bb5a5c5fc.png",
+              "alt": "Preview of the Solarized Light theme with a file tree and highlighted TypeScript sample.",
+              "sha256": "d3148f4bc26a9200ae77e160999086bf7de11e84260648b979f7f44bb5a5c5fc",
+              "width": 1600,
+              "height": 1000
+            }
+          },
+          "themePreview": [
+            {
+              "label": "Solarized Light",
+              "base": "light",
+              "background": "#fdf6e3",
+              "foreground": "#586e75",
+              "accent": "#2073ae",
+              "surface": "#eee8d5"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "border-dev.border-dracula-theme",
+      "source": {
+        "kind": "git",
+        "url": "https://github.com/border-dev/border-plugins.git",
+        "ref": "main",
+        "path": "plugins/dracula-theme"
+      },
+      "description": "A dark application theme with Dracula’s vivid pink, purple, and green palette, plus matching terminal colors.",
+      "categories": [
+        "themes",
+        "terminal-themes",
+        "official"
+      ],
+      "releases": [
+        {
+          "version": "1.0.0",
+          "commit": "d60b2a0762b28c24e47ea3d64c06a13b997c3c14",
+          "contentHash": "94a2bbf3b3a74b208b21aa799660e474beca3e2cb9f1e928742dfb4637d93def",
+          "execution": "data",
+          "minimumBorder": "1.4.245",
+          "name": "Dracula for Border",
+          "contributes": [
+            {
+              "kind": "themes",
+              "name": "Dracula"
+            },
+            {
+              "kind": "terminalThemes",
+              "name": "Dracula"
+            }
+          ],
+          "license": "MIT",
+          "images": {
+            "cover": {
+              "path": "assets/003f47ec6749237d7db384280aaec70ac952f68dc7a1970921656b59facf78c2.png",
+              "alt": "Preview of the Dracula theme with a file tree and highlighted TypeScript sample.",
+              "sha256": "003f47ec6749237d7db384280aaec70ac952f68dc7a1970921656b59facf78c2",
+              "width": 1600,
+              "height": 1000
+            }
+          },
+          "themePreview": [
+            {
+              "label": "Dracula",
+              "base": "dark",
+              "background": "#282a36",
+              "foreground": "#f8f8f2",
+              "accent": "#bd93f9",
+              "surface": "#343746"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "border-dev.border-gruvbox-theme",
+      "source": {
+        "kind": "git",
+        "url": "https://github.com/border-dev/border-plugins.git",
+        "ref": "main",
+        "path": "plugins/gruvbox-theme"
+      },
+      "description": "Retro warm dark and light application themes, with matching Gruvbox terminal colors.",
+      "categories": [
+        "themes",
+        "terminal-themes",
+        "official"
+      ],
+      "releases": [
+        {
+          "version": "1.0.0",
+          "commit": "d60b2a0762b28c24e47ea3d64c06a13b997c3c14",
+          "contentHash": "3065d0ec3aa833ed691c890530c03938427618c0067b41e5055bea7beade0cb5",
+          "execution": "data",
+          "minimumBorder": "1.4.245",
+          "name": "Gruvbox for Border",
+          "contributes": [
+            {
+              "kind": "themes",
+              "name": "Gruvbox Dark"
+            },
+            {
+              "kind": "themes",
+              "name": "Gruvbox Light"
+            },
+            {
+              "kind": "terminalThemes",
+              "name": "Gruvbox Dark"
+            },
+            {
+              "kind": "terminalThemes",
+              "name": "Gruvbox Light"
+            }
+          ],
+          "license": "MIT",
+          "images": {
+            "cover": {
+              "path": "assets/2b45157bd989b58772855371ef8c72ba05abc7d9895b198fdf49d059aa312a6f.png",
+              "alt": "Preview of the Gruvbox Dark theme with a file tree and highlighted TypeScript sample.",
+              "sha256": "2b45157bd989b58772855371ef8c72ba05abc7d9895b198fdf49d059aa312a6f",
+              "width": 1600,
+              "height": 1000
+            }
+          },
+          "themePreview": [
+            {
+              "label": "Gruvbox Dark",
+              "base": "dark",
+              "background": "#282828",
+              "foreground": "#ebdbb2",
+              "accent": "#fabd2f",
+              "surface": "#32302f"
+            },
+            {
+              "label": "Gruvbox Light",
+              "base": "light",
+              "background": "#fbf1c7",
+              "foreground": "#3c3836",
+              "accent": "#9d0006",
+              "surface": "#f2e5bc"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "border-dev.border-nix",
+      "source": {
+        "kind": "git",
+        "url": "https://github.com/border-dev/border-plugins.git",
+        "ref": "main",
+        "path": "plugins/nix"
+      },
+      "description": "Syntax highlighting and editor configuration for Nix files.",
+      "categories": [
+        "languages",
+        "official"
+      ],
+      "releases": [
+        {
+          "version": "1.0.0",
+          "commit": "d60b2a0762b28c24e47ea3d64c06a13b997c3c14",
+          "contentHash": "dabebaa0c23aff8c07c13b7f5c608c402ede16ec9f213953fd750d23e553d4a5",
+          "execution": "data",
+          "minimumBorder": "1.4.245",
+          "name": "Nix Syntax",
+          "contributes": [
+            {
+              "kind": "syntaxes",
+              "name": "Nix",
+              "detail": ".nix"
+            }
+          ],
+          "fileTypes": [
+            "nix"
+          ],
+          "license": "MIT",
+          "images": {
+            "cover": {
+              "path": "assets/21d13deaa12d594d70e9d2158a2105d593451d4a1716d7ad3a6f68fdfb95a78e.jpg",
+              "alt": "Illustration of Nix configuration with syntax highlighting and a snowflake emblem",
+              "sha256": "21d13deaa12d594d70e9d2158a2105d593451d4a1716d7ad3a6f68fdfb95a78e",
+              "width": 1586,
+              "height": 992
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "border-dev.border-godot",
+      "source": {
+        "kind": "git",
+        "url": "https://github.com/border-dev/border-plugins.git",
+        "ref": "main",
+        "path": "plugins/godot"
+      },
+      "description": "Syntax highlighting for GDScript, Godot resources and shaders.",
+      "categories": [
+        "languages",
+        "official"
+      ],
+      "releases": [
+        {
+          "version": "1.0.0",
+          "commit": "d60b2a0762b28c24e47ea3d64c06a13b997c3c14",
+          "contentHash": "2b404983e298805a879ea18113d06bf8a939ed9ea3d7ae463f037f33887465ff",
+          "execution": "data",
+          "minimumBorder": "1.4.245",
+          "name": "Godot Syntax",
+          "contributes": [
+            {
+              "kind": "syntaxes",
+              "name": "GDScript",
+              "detail": ".gd"
+            },
+            {
+              "kind": "syntaxes",
+              "name": "Godot Resource",
+              "detail": ".tscn, .tres, .escn, .godot, .import, .remap, .gdextension"
+            },
+            {
+              "kind": "syntaxes",
+              "name": "Godot Shader",
+              "detail": ".gdshader, .gdshaderinc"
+            }
+          ],
+          "fileTypes": [
+            "gd",
+            "tscn",
+            "tres",
+            "escn",
+            "godot",
+            "import",
+            "remap",
+            "gdextension",
+            "gdshader",
+            "gdshaderinc"
+          ],
+          "license": "MIT",
+          "images": {
+            "cover": {
+              "path": "assets/fb129868e1098a8a1f485705c40bea727eabe544ddbabff2b136b297f030beed.jpg",
+              "alt": "Illustration of GDScript syntax highlighting and a blue robot emblem",
+              "sha256": "fb129868e1098a8a1f485705c40bea727eabe544ddbabff2b136b297f030beed",
+              "width": 1586,
+              "height": 992
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "border-dev.border-latex",
+      "source": {
+        "kind": "git",
+        "url": "https://github.com/border-dev/border-plugins.git",
+        "ref": "main",
+        "path": "plugins/latex"
+      },
+      "description": "Syntax highlighting for LaTeX documents and packages.",
+      "categories": [
+        "languages",
+        "official"
+      ],
+      "releases": [
+        {
+          "version": "1.0.0",
+          "commit": "d60b2a0762b28c24e47ea3d64c06a13b997c3c14",
+          "contentHash": "96c8e3911897e585fd26c620b0cd727582c99e0523f0bd95ffc9443fab80865a",
+          "execution": "data",
+          "minimumBorder": "1.4.245",
+          "name": "LaTeX Syntax",
+          "contributes": [
+            {
+              "kind": "syntaxes",
+              "name": "LaTeX",
+              "detail": ".tex, .ltx, .sty"
+            },
+            {
+              "kind": "syntaxes",
+              "name": "TeX grammar dependency"
+            }
+          ],
+          "fileTypes": [
+            "tex",
+            "ltx",
+            "sty"
+          ],
+          "license": "MIT",
+          "images": {
+            "cover": {
+              "path": "assets/109d05e1d8c95db333b157b6f04d7f72854246cf2a2fcf48ff8b9bf179db6140.jpg",
+              "alt": "Illustration of LaTeX syntax highlighting and a TeX emblem",
+              "sha256": "109d05e1d8c95db333b157b6f04d7f72854246cf2a2fcf48ff8b9bf179db6140",
+              "width": 1586,
+              "height": 992
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "border-dev.border-vhdl",
+      "source": {
+        "kind": "git",
+        "url": "https://github.com/border-dev/border-plugins.git",
+        "ref": "main",
+        "path": "plugins/vhdl"
+      },
+      "description": "Syntax highlighting for VHDL design and testbench files.",
+      "categories": [
+        "languages",
+        "official"
+      ],
+      "releases": [
+        {
+          "version": "1.0.0",
+          "commit": "d60b2a0762b28c24e47ea3d64c06a13b997c3c14",
+          "contentHash": "4683caeb063679982387f002988a6a315a80835c060f60c06e2e5947723db4f3",
+          "execution": "data",
+          "minimumBorder": "1.4.245",
+          "name": "VHDL Syntax",
+          "contributes": [
+            {
+              "kind": "syntaxes",
+              "name": "VHDL",
+              "detail": ".vhd, .vhdl, .vho, .vht"
+            }
+          ],
+          "fileTypes": [
+            "vhd",
+            "vhdl",
+            "vho",
+            "vht"
+          ],
+          "license": "MIT",
+          "images": {
+            "cover": {
+              "path": "assets/73502357dc51570be15677d6533367df8ad730b37e889abc99584423f27514f1.png",
+              "alt": "A VHDL counter entity and architecture with highlighted keywords, types and literals",
+              "sha256": "73502357dc51570be15677d6533367df8ad730b37e889abc99584423f27514f1",
+              "width": 1600,
+              "height": 1000
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "border-dev.border-vcl",
+      "source": {
+        "kind": "git",
+        "url": "https://github.com/border-dev/border-plugins.git",
+        "ref": "main",
+        "path": "plugins/vcl"
+      },
+      "description": "Syntax highlighting for Varnish and Fastly VCL files.",
+      "categories": [
+        "languages",
+        "official"
+      ],
+      "releases": [
+        {
+          "version": "1.0.0",
+          "commit": "d60b2a0762b28c24e47ea3d64c06a13b997c3c14",
+          "contentHash": "a76aab7c162370051255d4edc7ace51bc06e950721c6b36de4436cfb32e35f4c",
+          "execution": "data",
+          "minimumBorder": "1.4.245",
+          "name": "VCL Syntax",
+          "contributes": [
+            {
+              "kind": "syntaxes",
+              "name": "VCL",
+              "detail": ".vcl"
+            }
+          ],
+          "fileTypes": [
+            "vcl"
+          ],
+          "license": "MIT",
+          "images": {
+            "cover": {
+              "path": "assets/81889263317b9285c2607f7ccc108cb2199180929d2090f6f33e72b5380d4d73.png",
+              "alt": "Fastly VCL subroutines with highlighted keywords, variables, functions and strings",
+              "sha256": "81889263317b9285c2607f7ccc108cb2199180929d2090f6f33e72b5380d4d73",
+              "width": 1600,
+              "height": 1000
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "border-dev.border-qml",
+      "source": {
+        "kind": "git",
+        "url": "https://github.com/border-dev/border-plugins.git",
+        "ref": "main",
+        "path": "plugins/qml"
+      },
+      "description": "Syntax highlighting for Qt QML files and qmldir module files.",
+      "categories": [
+        "languages",
+        "official"
+      ],
+      "releases": [
+        {
+          "version": "1.0.0",
+          "commit": "d60b2a0762b28c24e47ea3d64c06a13b997c3c14",
+          "contentHash": "2ec781e11080e214eb3f93be92e4db273a51f41a26202696cd5fc12beae445bc",
+          "execution": "data",
+          "minimumBorder": "1.4.245",
+          "name": "QML Syntax",
+          "contributes": [
+            {
+              "kind": "syntaxes",
+              "name": "QML",
+              "detail": ".qml"
+            },
+            {
+              "kind": "syntaxes",
+              "name": "QML Module Definition",
+              "detail": "qmldir"
+            },
+            {
+              "kind": "syntaxes",
+              "name": "JavaScript grammar dependency"
+            }
+          ],
+          "fileTypes": [
+            "qml"
+          ],
+          "license": "MIT",
+          "images": {
+            "cover": {
+              "path": "assets/9acfcd03e2f83793a9ab377901bf5c0db34a815ef2bd5a45d60801e5ac85ee0e.png",
+              "alt": "A Qt Quick window in QML with highlighted types, properties and JavaScript bindings",
+              "sha256": "9acfcd03e2f83793a9ab377901bf5c0db34a815ef2bd5a45d60801e5ac85ee0e",
+              "width": 1600,
+              "height": 1000
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "border-dev.border-taxi",
+      "source": {
+        "kind": "git",
+        "url": "https://github.com/border-dev/border-plugins.git",
+        "ref": "main",
+        "path": "plugins/taxi"
+      },
+      "description": "Syntax highlighting for Taxi timesheet (.tks) files.",
+      "categories": [
+        "languages",
+        "official"
+      ],
+      "releases": [
+        {
+          "version": "1.0.0",
+          "commit": "d60b2a0762b28c24e47ea3d64c06a13b997c3c14",
+          "contentHash": "11560ff77115725d387dc90b98b80fe5165852b4aa255048a151b030e3c18017",
+          "execution": "data",
+          "minimumBorder": "1.4.245",
+          "name": "Taxi Timesheets Syntax",
+          "contributes": [
+            {
+              "kind": "syntaxes",
+              "name": "Taxi",
+              "detail": ".tks"
+            }
+          ],
+          "fileTypes": [
+            "tks"
+          ],
+          "license": "MIT",
+          "images": {
+            "cover": {
+              "path": "assets/7e2b18af7ece101a24c0ece496614e01171f45f505e7eca31f8d52c88000aecc.png",
+              "alt": "Border editor highlighting a neutral Taxi timesheet with project aliases, durations and descriptions.",
+              "sha256": "7e2b18af7ece101a24c0ece496614e01171f45f505e7eca31f8d52c88000aecc",
+              "width": 1600,
+              "height": 1000
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "border-dev.border-http",
+      "source": {
+        "kind": "git",
+        "url": "https://github.com/border-dev/border-plugins.git",
+        "ref": "main",
+        "path": "plugins/http"
+      },
+      "description": "Syntax highlighting for .http and .rest request files, including JSON bodies.",
+      "categories": [
+        "languages",
+        "official"
+      ],
+      "releases": [
+        {
+          "version": "1.0.0",
+          "commit": "d60b2a0762b28c24e47ea3d64c06a13b997c3c14",
+          "contentHash": "8b2803cf84371817b49e3d634d405fdbc8b8d3b6610cc25d840710485bd15ba4",
+          "execution": "data",
+          "minimumBorder": "1.4.245",
+          "name": "HTTP Request Files",
+          "contributes": [
+            {
+              "kind": "syntaxes",
+              "name": "HTTP",
+              "detail": ".http, .rest"
+            },
+            {
+              "kind": "syntaxes",
+              "name": "JSON body grammar dependency"
+            }
+          ],
+          "fileTypes": [
+            "http",
+            "rest"
+          ],
+          "license": "MIT",
+          "images": {
+            "cover": {
+              "path": "assets/a024eec6ae17797e2f3aa0621f45516cfef1b95b6ad773817f061754e7cc3be1.png",
+              "alt": "Border editor highlighting a neutral HTTP request to a local sample server.",
+              "sha256": "a024eec6ae17797e2f3aa0621f45516cfef1b95b6ad773817f061754e7cc3be1",
+              "width": 1600,
+              "height": 1000
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "border-dev.border-systemd",
+      "source": {
+        "kind": "git",
+        "url": "https://github.com/border-dev/border-plugins.git",
+        "ref": "main",
+        "path": "plugins/systemd"
+      },
+      "description": "Syntax highlighting for systemd unit files and Podman Quadlet files.",
+      "categories": [
+        "languages",
+        "official"
+      ],
+      "releases": [
+        {
+          "version": "1.0.0",
+          "commit": "d60b2a0762b28c24e47ea3d64c06a13b997c3c14",
+          "contentHash": "b05b3f00dfd8c328ee6223285ad55790074d1e59a3f27ad9e3eafdb9ccfe155b",
+          "execution": "data",
+          "minimumBorder": "1.4.245",
+          "name": "systemd Unit Files",
+          "contributes": [
+            {
+              "kind": "syntaxes",
+              "name": "systemd unit",
+              "detail": ".service, .socket, .timer, .target, .path, .mount, .automount, .swap, .slice, .scope, .device, .snapshot, .link, .netdev, .network, .nspawn, .dnssd, .container, .volume, .kube"
+            }
+          ],
+          "fileTypes": [
+            "service",
+            "socket",
+            "timer",
+            "target",
+            "path",
+            "mount",
+            "automount",
+            "swap",
+            "slice",
+            "scope",
+            "device",
+            "snapshot",
+            "link",
+            "netdev",
+            "network",
+            "nspawn",
+            "dnssd",
+            "container",
+            "volume",
+            "kube"
+          ],
+          "license": "MIT",
+          "images": {
+            "cover": {
+              "path": "assets/3d993d065b6258ff7efe54aeec2b7853c7a4e70c054c16a3f0e1446bd38d7cec.png",
+              "alt": "A systemd service unit with highlighted sections, directives, values and specifiers",
+              "sha256": "3d993d065b6258ff7efe54aeec2b7853c7a4e70c054c16a3f0e1446bd38d7cec",
+              "width": 1600,
+              "height": 1000
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "border-dev.border-docx",
+      "source": {
+        "kind": "git",
+        "url": "https://github.com/border-dev/border-plugins.git",
+        "ref": "main",
+        "path": "plugins/docx"
+      },
+      "description": "Read Word (.docx) documents in Border: page layout, find, tracked changes, comments, links and zoom.",
+      "categories": [
+        "editors",
+        "official"
+      ],
+      "releases": [
+        {
+          "version": "2.0.2-border.1",
+          "commit": "d60b2a0762b28c24e47ea3d64c06a13b997c3c14",
+          "contentHash": "ad9e7611e8848cdd01a8a780b35bfb2ad9c6f9ace16dbfe2320470e957d85cd1",
+          "execution": "sandboxed-ui",
+          "minimumBorder": "1.4.248",
+          "name": "Word Document Viewer",
+          "contributes": [
+            {
+              "kind": "customEditors",
+              "name": "Word Preview",
+              "detail": ".docx"
+            }
+          ],
+          "fileTypes": [
+            "docx"
+          ],
+          "editorFileTypes": [
+            "docx"
+          ],
+          "license": "MIT",
+          "images": {
+            "cover": {
+              "path": "assets/6c183bc8a56414e8bda11f9e3ea1393979165077776dfd3a279a00f80ffb50a1.jpg",
+              "alt": "Illustration of a document preview and blue document icon",
+              "sha256": "6c183bc8a56414e8bda11f9e3ea1393979165077776dfd3a279a00f80ffb50a1",
+              "width": 1586,
+              "height": 992
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "border-dev.border-image-markup",
+      "source": {
+        "kind": "git",
+        "url": "https://github.com/border-dev/border-plugins.git",
+        "ref": "main",
+        "path": "plugins/image-markup"
+      },
+      "description": "Mark up images in Border: pen, highlighter, arrow, box, ellipse, text, numbered steps and redaction. Save the markup into the image with the original kept inside and still editable, or export a copy.",
+      "categories": [
+        "editors",
+        "official"
+      ],
+      "releases": [
+        {
+          "version": "2.0.2-border.1",
+          "commit": "d60b2a0762b28c24e47ea3d64c06a13b997c3c14",
+          "contentHash": "735a984855813c3170229fa930dd3ff2f36c9669c913d7beacad89e2b00076a5",
+          "execution": "sandboxed-ui",
+          "minimumBorder": "1.4.248",
+          "name": "Image Markup",
+          "contributes": [
+            {
+              "kind": "customEditors",
+              "name": "Markup",
+              "detail": ".png, .jpg, .jpeg, .webp, .gif, .bmp, .avif"
+            }
+          ],
+          "fileTypes": [
+            "png",
+            "jpg",
+            "jpeg",
+            "webp",
+            "gif",
+            "bmp",
+            "avif"
+          ],
+          "editorFileTypes": [
+            "png",
+            "jpg",
+            "jpeg",
+            "webp",
+            "gif",
+            "bmp",
+            "avif"
+          ],
+          "images": {
+            "cover": {
+              "path": "assets/45a43a6c45b04e0382050cb9c78f90a18cf3146cc79163d049c2fa6d082d7137.webp",
+              "alt": "A sunlit reading nook in Image Markup, with a red ellipse around the chair and an arrow pointing to it from a Cozy corner label",
+              "sha256": "45a43a6c45b04e0382050cb9c78f90a18cf3146cc79163d049c2fa6d082d7137",
+              "width": 1600,
+              "height": 1000
+            }
+          },
+          "license": "MIT"
+        }
+      ]
+    },
+    {
+      "id": "border-dev.border-runner",
+      "source": {
+        "kind": "git",
+        "url": "https://github.com/border-dev/border-plugins.git",
+        "ref": "main",
+        "path": "plugins/border-runner"
+      },
+      "description": "An offline endless runner in Border's sidebar, featuring the official Border app icon.",
+      "categories": [
+        "games",
+        "official"
+      ],
+      "releases": [
+        {
+          "version": "1.2.4",
+          "commit": "d60b2a0762b28c24e47ea3d64c06a13b997c3c14",
+          "contentHash": "b14cca3a8ffe6bf5caff1e70e033b8564d4a353606294d52438b60e4805319dc",
+          "execution": "sandboxed-ui",
+          "minimumBorder": "1.4.245",
+          "name": "Border Run",
+          "contributes": [
+            {
+              "kind": "panels",
+              "name": "Border Run"
+            }
+          ],
+          "license": "MIT",
+          "images": {
+            "cover": {
+              "path": "assets/fdb08a0d5eb7ea8207ba9626b4c0c2c65c761cdcf65dcc9fb4ae5f1628ffe60b.png",
+              "sha256": "fdb08a0d5eb7ea8207ba9626b4c0c2c65c761cdcf65dcc9fb4ae5f1628ffe60b",
+              "width": 1600,
+              "height": 1000,
+              "alt": "Border Run 1.2.4 in an isolated Border window, showing the official orange Border app icon in the real ocean game."
+            },
+            "screenshots": [
+              {
+                "path": "assets/6bdd3079a7fccc684ac67809e1e5be1209b97817309a43c412eeb94d60cade12.png",
+                "sha256": "6bdd3079a7fccc684ac67809e1e5be1209b97817309a43c412eeb94d60cade12",
+                "width": 800,
+                "height": 500,
+                "alt": "Border Run 1.2.4 in an isolated Border window, showing the official orange Border app icon in the real ocean game."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "border-dev.border-catppuccin-theme",
+      "source": {
+        "kind": "git",
+        "url": "https://github.com/border-dev/border-plugins.git",
+        "ref": "main",
+        "path": "plugins/catppuccin-theme"
+      },
+      "description": "Soothing pastel themes for Border: Mocha, Macchiato and Frappé for dark mode and Latte for light mode, covering the interface, code and terminal colors.",
+      "categories": [
+        "themes",
+        "official"
+      ],
+      "releases": [
+        {
+          "version": "1.1.0",
+          "commit": "d60b2a0762b28c24e47ea3d64c06a13b997c3c14",
+          "contentHash": "c13ca46245fe86aaf55304dbb208de861c714252cb11249ff6dad706e70a3e45",
+          "execution": "data",
+          "minimumBorder": "1.4.245",
+          "name": "Catppuccin for Border",
+          "contributes": [
+            {
+              "kind": "themes",
+              "name": "Catppuccin Mocha"
+            },
+            {
+              "kind": "themes",
+              "name": "Catppuccin Macchiato"
+            },
+            {
+              "kind": "themes",
+              "name": "Catppuccin Frappé"
+            },
+            {
+              "kind": "themes",
+              "name": "Catppuccin Latte"
+            },
+            {
+              "kind": "terminalThemes",
+              "name": "Catppuccin Macchiato"
+            },
+            {
+              "kind": "terminalThemes",
+              "name": "Catppuccin Frappé"
+            }
+          ],
+          "license": "MIT",
+          "changelog": "Adds Catppuccin Macchiato and Catppuccin Frappé app and terminal themes to complete all four official Catppuccin flavors.",
+          "images": {
+            "cover": {
+              "path": "assets/0093ebdaef5874a4fab014d116efabd18561933cfec832095880b0690a53591c.png",
+              "alt": "Catppuccin Mocha theme preview showing a TypeScript editor and file explorer.",
+              "sha256": "0093ebdaef5874a4fab014d116efabd18561933cfec832095880b0690a53591c",
+              "width": 1600,
+              "height": 1000
+            },
+            "screenshots": [
+              {
+                "path": "assets/7cce645b8364d03a2c85c7c472d70f03f6dfcbf410666982a4b619040ba85e47.png",
+                "alt": "Catppuccin Latte theme preview showing a TypeScript editor and file explorer.",
+                "sha256": "7cce645b8364d03a2c85c7c472d70f03f6dfcbf410666982a4b619040ba85e47",
+                "width": 1600,
+                "height": 1000
+              }
+            ]
+          },
+          "themePreview": [
+            {
+              "label": "Catppuccin Mocha",
+              "base": "dark",
+              "background": "#1e1e2e",
+              "foreground": "#cdd6f4",
+              "accent": "#cba6f7",
+              "surface": "#181825"
+            },
+            {
+              "label": "Catppuccin Macchiato",
+              "base": "dark",
+              "background": "#24273a",
+              "foreground": "#cad3f5",
+              "accent": "#c6a0f6",
+              "surface": "#1e2030"
+            },
+            {
+              "label": "Catppuccin Frappé",
+              "base": "dark",
+              "background": "#303446",
+              "foreground": "#c6d0f5",
+              "accent": "#ca9ee6",
+              "surface": "#292c3c"
+            },
+            {
+              "label": "Catppuccin Latte",
+              "base": "light",
+              "background": "#eff1f5",
+              "foreground": "#4c4f69",
+              "accent": "#8839ef",
+              "surface": "#e6e9ef"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "border-dev.border-material-icons",
+      "source": {
+        "kind": "git",
+        "url": "https://github.com/border-dev/border-plugins.git",
+        "ref": "main",
+        "path": "plugins/material-icons"
+      },
+      "description": "Colorful file and folder icons from Material Icon Theme for about 450 common file types and names and 19 common folders, with a variant for light themes.",
+      "categories": [
+        "icons",
+        "official"
+      ],
+      "releases": [
+        {
+          "version": "1.2.1-border.1",
+          "commit": "d60b2a0762b28c24e47ea3d64c06a13b997c3c14",
+          "contentHash": "d0266739a96cb45564a2bcdd06e0ff91773e53fb47d9eccc5ad7fb80670b70f3",
+          "execution": "data",
+          "minimumBorder": "1.4.245",
+          "name": "Material Icon Theme for Border",
+          "contributes": [
+            {
+              "kind": "iconThemes",
+              "name": "Material Icons"
+            },
+            {
+              "kind": "iconThemes",
+              "name": "Material Icons (Light)"
+            }
+          ],
+          "license": "MIT",
+          "images": {
+            "cover": {
+              "path": "assets/ba591d9a6a5fd2b34647b07b6e649b305adc61aeab769ef58c2095605375ce47.png",
+              "alt": "Dark file explorer preview using Material Icons icons.",
+              "sha256": "ba591d9a6a5fd2b34647b07b6e649b305adc61aeab769ef58c2095605375ce47",
+              "width": 1600,
+              "height": 1000
+            },
+            "screenshots": [
+              {
+                "path": "assets/36ddf2da9b83adbfa7d5be95d84404082c0ba84d1a6fcde49e663116e5a2f1a8.png",
+                "alt": "Light file explorer preview using Material Icons (Light) icons.",
+                "sha256": "36ddf2da9b83adbfa7d5be95d84404082c0ba84d1a6fcde49e663116e5a2f1a8",
+                "width": 1600,
+                "height": 1000
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "border-dev.border-sqlite-browser",
+      "source": {
+        "kind": "git",
+        "url": "https://github.com/border-dev/border-plugins.git",
+        "ref": "main",
+        "path": "plugins/sqlite-browser"
+      },
+      "description": "Browse and query SQLite databases in Border's editor: tables, views and schema, SQL queries, column filters and sorting, copy and CSV export. Read-only.",
+      "categories": [
+        "editors",
+        "official"
+      ],
+      "releases": [
+        {
+          "version": "2.0.2-border.2",
+          "commit": "d60b2a0762b28c24e47ea3d64c06a13b997c3c14",
+          "contentHash": "5d59e72bc9a5f8a8333207baccd3b8f0b2693dd5dc14aa93cc05c7e292ba65b6",
+          "execution": "sandboxed-ui",
+          "minimumBorder": "1.4.248",
+          "name": "SQLite Browser",
+          "contributes": [
+            {
+              "kind": "customEditors",
+              "name": "SQLite",
+              "detail": ".db, .sqlite, .sqlite3, .db3"
+            }
+          ],
+          "fileTypes": [
+            "db",
+            "sqlite",
+            "sqlite3",
+            "db3"
+          ],
+          "editorFileTypes": [
+            "db",
+            "sqlite",
+            "sqlite3",
+            "db3"
+          ],
+          "images": {
+            "cover": {
+              "path": "assets/b1d09b818f47e3d82df9c4ac432fc2ef1f0d94e6e9d2532aef2b2fcce7fbbc27.png",
+              "alt": "A music database in Border: tracks sorted by length, filtered to lyrics with night, and the selected cell's full text below the grid",
+              "sha256": "b1d09b818f47e3d82df9c4ac432fc2ef1f0d94e6e9d2532aef2b2fcce7fbbc27",
+              "width": 1600,
+              "height": 1000
+            },
+            "screenshots": [
+              {
+                "path": "assets/7d1078ccb573bb3d746bc7a6c5543ab1ec5fe8c9bfdda8e5e2e08574f7dd2dba.png",
+                "alt": "A SQL query over the tracks table, its rows sorted by length and filtered by title, in a light theme",
+                "sha256": "7d1078ccb573bb3d746bc7a6c5543ab1ec5fe8c9bfdda8e5e2e08574f7dd2dba",
+                "width": 1600,
+                "height": 1000
+              },
+              {
+                "path": "assets/d0cddaa1f820242ae286ef606d23ef69ee4afad4328b28ee83070016471779f3.png",
+                "alt": "The schema page listing the CREATE statement of every table, view, index and trigger",
+                "sha256": "d0cddaa1f820242ae286ef606d23ef69ee4afad4328b28ee83070016471779f3",
+                "width": 1600,
+                "height": 1000
+              }
+            ]
+          },
+          "license": "MIT"
+        }
+      ]
+    },
+    {
+      "id": "border-dev.border-tokyo-night-theme",
+      "source": {
+        "kind": "git",
+        "url": "https://github.com/border-dev/border-plugins.git",
+        "ref": "main",
+        "path": "plugins/tokyo-night-theme"
+      },
+      "description": "Tokyo Night, Tokyo Night Storm and Tokyo Night Light app themes with matching code and terminal colors.",
+      "categories": [
+        "themes",
+        "official"
+      ],
+      "releases": [
+        {
+          "version": "1.0.0",
+          "commit": "d60b2a0762b28c24e47ea3d64c06a13b997c3c14",
+          "contentHash": "375d2dcd1c34582286aa01eec1031a0bd187fc9f1b7df5b59988305b00d8481e",
+          "execution": "data",
+          "minimumBorder": "1.4.245",
+          "name": "Tokyo Night for Border",
+          "contributes": [
+            {
+              "kind": "themes",
+              "name": "Tokyo Night"
+            },
+            {
+              "kind": "themes",
+              "name": "Tokyo Night Storm"
+            },
+            {
+              "kind": "themes",
+              "name": "Tokyo Night Light"
+            },
+            {
+              "kind": "terminalThemes",
+              "name": "Tokyo Night"
+            },
+            {
+              "kind": "terminalThemes",
+              "name": "Tokyo Night Storm"
+            },
+            {
+              "kind": "terminalThemes",
+              "name": "Tokyo Night Light"
+            }
+          ],
+          "license": "MIT",
+          "images": {
+            "cover": {
+              "path": "assets/44e98ac3a2e56dbd1bb309f8a85b009135f1508fb41264245fdbd37a16768d85.png",
+              "alt": "Tokyo Night theme preview showing a TypeScript editor and file explorer.",
+              "sha256": "44e98ac3a2e56dbd1bb309f8a85b009135f1508fb41264245fdbd37a16768d85",
+              "width": 1600,
+              "height": 1000
+            },
+            "screenshots": [
+              {
+                "path": "assets/ef2d1b5356c89ea7c0fb0f6451c382b6bad1ce52a4558c38d3efa8c75aa02824.png",
+                "alt": "Tokyo Night Storm theme preview showing a TypeScript editor and file explorer.",
+                "sha256": "ef2d1b5356c89ea7c0fb0f6451c382b6bad1ce52a4558c38d3efa8c75aa02824",
+                "width": 1600,
+                "height": 1000
+              },
+              {
+                "path": "assets/22d99baf56ce032c14f2e24ac6d50212891d2dda6eb9b7fccea171ecb6f45020.png",
+                "alt": "Tokyo Night Light theme preview showing a TypeScript editor and file explorer.",
+                "sha256": "22d99baf56ce032c14f2e24ac6d50212891d2dda6eb9b7fccea171ecb6f45020",
+                "width": 1600,
+                "height": 1000
+              }
+            ]
+          },
+          "themePreview": [
+            {
+              "label": "Tokyo Night",
+              "base": "dark",
+              "background": "#1a1b26",
+              "foreground": "#a9b1d6",
+              "accent": "#7aa2f7",
+              "surface": "#16161e"
+            },
+            {
+              "label": "Tokyo Night Storm",
+              "base": "dark",
+              "background": "#24283b",
+              "foreground": "#a9b1d6",
+              "accent": "#7aa2f7",
+              "surface": "#1f2335"
+            },
+            {
+              "label": "Tokyo Night Light",
+              "base": "light",
+              "background": "#e6e7ed",
+              "foreground": "#343b59",
+              "accent": "#2959aa",
+              "surface": "#d6d8df"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "border-dev.border-one-dark-pro-theme",
+      "source": {
+        "kind": "git",
+        "url": "https://github.com/border-dev/border-plugins.git",
+        "ref": "main",
+        "path": "plugins/one-dark-pro-theme"
+      },
+      "description": "Atom's iconic One Dark, in the One Dark Pro, Darker and Flat variants, with matching code and terminal colors.",
+      "categories": [
+        "themes",
+        "official"
+      ],
+      "releases": [
+        {
+          "version": "1.0.0",
+          "commit": "d60b2a0762b28c24e47ea3d64c06a13b997c3c14",
+          "contentHash": "df37191ffb7dd146651a5a29350a3a3a0d3202ed9cde8757a855d0936a23a9d1",
+          "execution": "data",
+          "minimumBorder": "1.4.245",
+          "name": "One Dark Pro for Border",
+          "contributes": [
+            {
+              "kind": "themes",
+              "name": "One Dark Pro"
+            },
+            {
+              "kind": "themes",
+              "name": "One Dark Pro Flat"
+            },
+            {
+              "kind": "themes",
+              "name": "One Dark Pro Darker"
+            },
+            {
+              "kind": "terminalThemes",
+              "name": "One Dark Pro"
+            },
+            {
+              "kind": "terminalThemes",
+              "name": "One Dark Pro Flat"
+            },
+            {
+              "kind": "terminalThemes",
+              "name": "One Dark Pro Darker"
+            }
+          ],
+          "license": "MIT",
+          "images": {
+            "cover": {
+              "path": "assets/2927adae39d65b5d9cdbf443505cb7c5dbb1ac97c9430f0595efff4af465d2db.png",
+              "alt": "One Dark Pro theme preview showing a TypeScript editor and file explorer.",
+              "sha256": "2927adae39d65b5d9cdbf443505cb7c5dbb1ac97c9430f0595efff4af465d2db",
+              "width": 1600,
+              "height": 1000
+            },
+            "screenshots": [
+              {
+                "path": "assets/61953003f89cb1a99f2accc3022ae24b84fe4bef9404929e84067cd63a1171bc.png",
+                "alt": "One Dark Pro Darker theme preview showing a TypeScript editor and file explorer.",
+                "sha256": "61953003f89cb1a99f2accc3022ae24b84fe4bef9404929e84067cd63a1171bc",
+                "width": 1600,
+                "height": 1000
+              },
+              {
+                "path": "assets/2e89853db631998cc5a4d348b7dacd2279fe24967839abfbbfc5ac1683dd0274.png",
+                "alt": "One Dark Pro Flat theme preview showing a TypeScript editor and file explorer.",
+                "sha256": "2e89853db631998cc5a4d348b7dacd2279fe24967839abfbbfc5ac1683dd0274",
+                "width": 1600,
+                "height": 1000
+              }
+            ]
+          },
+          "themePreview": [
+            {
+              "label": "One Dark Pro",
+              "base": "dark",
+              "background": "#282c34",
+              "foreground": "#abb2bf",
+              "accent": "#404754",
+              "surface": "#21252b"
+            },
+            {
+              "label": "One Dark Pro Darker",
+              "base": "dark",
+              "background": "#23272e",
+              "foreground": "#abb2bf",
+              "accent": "#404754",
+              "surface": "#1e2227"
+            },
+            {
+              "label": "One Dark Pro Flat",
+              "base": "dark",
+              "background": "#282c34",
+              "foreground": "#abb2bf",
+              "accent": "#404754",
+              "surface": "#282c34"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "border-dev.border-rose-pine-theme",
+      "source": {
+        "kind": "git",
+        "url": "https://github.com/border-dev/border-plugins.git",
+        "ref": "main",
+        "path": "plugins/rose-pine-theme"
+      },
+      "description": "All natural pine, faux fur and a bit of soho vibes: Rosé Pine and Moon for dark mode, Dawn for light mode.",
+      "categories": [
+        "themes",
+        "official"
+      ],
+      "releases": [
+        {
+          "version": "1.0.0",
+          "commit": "d60b2a0762b28c24e47ea3d64c06a13b997c3c14",
+          "contentHash": "7ac30ed0686999c03cbf4b87e33c1782bd6bd1a03706e3fdb038294cf2c638e9",
+          "execution": "data",
+          "minimumBorder": "1.4.245",
+          "name": "Rosé Pine for Border",
+          "contributes": [
+            {
+              "kind": "themes",
+              "name": "Rosé Pine"
+            },
+            {
+              "kind": "themes",
+              "name": "Rosé Pine Moon"
+            },
+            {
+              "kind": "themes",
+              "name": "Rosé Pine Dawn"
+            },
+            {
+              "kind": "terminalThemes",
+              "name": "Rosé Pine"
+            },
+            {
+              "kind": "terminalThemes",
+              "name": "Rosé Pine Moon"
+            },
+            {
+              "kind": "terminalThemes",
+              "name": "Rosé Pine Dawn"
+            }
+          ],
+          "license": "MIT",
+          "images": {
+            "cover": {
+              "path": "assets/979103f441866a9a8a8329dc081ed23d47bfa089b8339762439ddb9fed159bc1.png",
+              "alt": "Rosé Pine theme preview showing a TypeScript editor and file explorer.",
+              "sha256": "979103f441866a9a8a8329dc081ed23d47bfa089b8339762439ddb9fed159bc1",
+              "width": 1600,
+              "height": 1000
+            },
+            "screenshots": [
+              {
+                "path": "assets/1a9832458fc634be193e1daf9d23bf8810d96793b0405e791a1f987a0166d514.png",
+                "alt": "Rosé Pine Moon theme preview showing a TypeScript editor and file explorer.",
+                "sha256": "1a9832458fc634be193e1daf9d23bf8810d96793b0405e791a1f987a0166d514",
+                "width": 1600,
+                "height": 1000
+              },
+              {
+                "path": "assets/6c01b87f55d5d13a36144649248d057cca532cf8d9831a8c223e9b0915ebc83f.png",
+                "alt": "Rosé Pine Dawn theme preview showing a TypeScript editor and file explorer.",
+                "sha256": "6c01b87f55d5d13a36144649248d057cca532cf8d9831a8c223e9b0915ebc83f",
+                "width": 1600,
+                "height": 1000
+              }
+            ]
+          },
+          "themePreview": [
+            {
+              "label": "Rosé Pine",
+              "base": "dark",
+              "background": "#191724",
+              "foreground": "#e0def4",
+              "accent": "#9ccfd8",
+              "surface": "#191724"
+            },
+            {
+              "label": "Rosé Pine Moon",
+              "base": "dark",
+              "background": "#232136",
+              "foreground": "#e0def4",
+              "accent": "#9ccfd8",
+              "surface": "#232136"
+            },
+            {
+              "label": "Rosé Pine Dawn",
+              "base": "light",
+              "background": "#faf4ed",
+              "foreground": "#575279",
+              "accent": "#56949f",
+              "surface": "#faf4ed"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "border-dev.border-github-vscode-theme",
+      "source": {
+        "kind": "git",
+        "url": "https://github.com/border-dev/border-plugins.git",
+        "ref": "main",
+        "path": "plugins/github-vscode-theme"
+      },
+      "description": "GitHub's own VS Code themes: Light Default, Dark Default, Dark Dimmed and the high-contrast variants.",
+      "categories": [
+        "themes",
+        "official"
+      ],
+      "releases": [
+        {
+          "version": "1.0.0",
+          "commit": "d60b2a0762b28c24e47ea3d64c06a13b997c3c14",
+          "contentHash": "86ea76e7a0035aebfde281199947f6be05e1703650e5bae6a1d33857223931ea",
+          "execution": "data",
+          "minimumBorder": "1.4.245",
+          "name": "GitHub Themes for Border",
+          "contributes": [
+            {
+              "kind": "themes",
+              "name": "GitHub Light Default"
+            },
+            {
+              "kind": "themes",
+              "name": "GitHub Light High Contrast"
+            },
+            {
+              "kind": "themes",
+              "name": "GitHub Dark Default"
+            },
+            {
+              "kind": "themes",
+              "name": "GitHub Dark High Contrast"
+            },
+            {
+              "kind": "themes",
+              "name": "GitHub Dark Dimmed"
+            },
+            {
+              "kind": "terminalThemes",
+              "name": "GitHub Light Default"
+            },
+            {
+              "kind": "terminalThemes",
+              "name": "GitHub Light High Contrast"
+            },
+            {
+              "kind": "terminalThemes",
+              "name": "GitHub Dark Default"
+            },
+            {
+              "kind": "terminalThemes",
+              "name": "GitHub Dark High Contrast"
+            },
+            {
+              "kind": "terminalThemes",
+              "name": "GitHub Dark Dimmed"
+            }
+          ],
+          "license": "MIT",
+          "images": {
+            "cover": {
+              "path": "assets/6f9e946641ed757291cb02d73e11d06ada91d62ec7b18f0f74a39b3eb6c39a85.png",
+              "alt": "GitHub Dark Default theme preview showing a TypeScript editor and file explorer.",
+              "sha256": "6f9e946641ed757291cb02d73e11d06ada91d62ec7b18f0f74a39b3eb6c39a85",
+              "width": 1600,
+              "height": 1000
+            },
+            "screenshots": [
+              {
+                "path": "assets/f359563067744c8780c7fd7714495820e157900740028dee40794da3322bef41.png",
+                "alt": "GitHub Light Default theme preview showing a TypeScript editor and file explorer.",
+                "sha256": "f359563067744c8780c7fd7714495820e157900740028dee40794da3322bef41",
+                "width": 1600,
+                "height": 1000
+              },
+              {
+                "path": "assets/9c116dcc5adea5f09a0dbc57f06f53d204b16cbd44a2d0669f8ae3adfabfc57b.png",
+                "alt": "GitHub Dark Dimmed theme preview showing a TypeScript editor and file explorer.",
+                "sha256": "9c116dcc5adea5f09a0dbc57f06f53d204b16cbd44a2d0669f8ae3adfabfc57b",
+                "width": 1600,
+                "height": 1000
+              },
+              {
+                "path": "assets/863c692db507a28a6946c327375f65603e19162c046f836c19b1d32fd7e6b6fa.png",
+                "alt": "GitHub Light High Contrast theme preview showing a TypeScript editor and file explorer.",
+                "sha256": "863c692db507a28a6946c327375f65603e19162c046f836c19b1d32fd7e6b6fa",
+                "width": 1600,
+                "height": 1000
+              },
+              {
+                "path": "assets/644aa43e36b96ae4f5419c7ca4ee73f3db5c32693df1cd3a3b3402711c8a69b7.png",
+                "alt": "GitHub Dark High Contrast theme preview showing a TypeScript editor and file explorer.",
+                "sha256": "644aa43e36b96ae4f5419c7ca4ee73f3db5c32693df1cd3a3b3402711c8a69b7",
+                "width": 1600,
+                "height": 1000
+              }
+            ]
+          },
+          "themePreview": [
+            {
+              "label": "GitHub Dark Default",
+              "base": "dark",
+              "background": "#0d1117",
+              "foreground": "#e6edf3",
+              "accent": "#238636",
+              "surface": "#010409"
+            },
+            {
+              "label": "GitHub Light Default",
+              "base": "light",
+              "background": "#ffffff",
+              "foreground": "#1f2328",
+              "accent": "#1f883d",
+              "surface": "#f6f8fa"
+            },
+            {
+              "label": "GitHub Dark Dimmed",
+              "base": "dark",
+              "background": "#22272e",
+              "foreground": "#adbac7",
+              "accent": "#347d39",
+              "surface": "#1c2128"
+            },
+            {
+              "label": "GitHub Light High Contrast",
+              "base": "light",
+              "background": "#ffffff",
+              "foreground": "#0e1116",
+              "accent": "#055d20",
+              "surface": "#ffffff"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "border-dev.border-ayu-theme",
+      "source": {
+        "kind": "git",
+        "url": "https://github.com/border-dev/border-plugins.git",
+        "ref": "main",
+        "path": "plugins/ayu-theme"
+      },
+      "description": "Simple, bright and elegant: Ayu Light, Mirage and Dark app themes with matching code and terminal colors.",
+      "categories": [
+        "themes",
+        "official"
+      ],
+      "releases": [
+        {
+          "version": "1.0.0",
+          "commit": "d60b2a0762b28c24e47ea3d64c06a13b997c3c14",
+          "contentHash": "cad91f23fc0160c64fb15f2899da038067573d49384e8ed69adb52b4b7b50128",
+          "execution": "data",
+          "minimumBorder": "1.4.245",
+          "name": "Ayu for Border",
+          "contributes": [
+            {
+              "kind": "themes",
+              "name": "Ayu Light"
+            },
+            {
+              "kind": "themes",
+              "name": "Ayu Mirage"
+            },
+            {
+              "kind": "themes",
+              "name": "Ayu Dark"
+            },
+            {
+              "kind": "terminalThemes",
+              "name": "Ayu Light"
+            },
+            {
+              "kind": "terminalThemes",
+              "name": "Ayu Mirage"
+            },
+            {
+              "kind": "terminalThemes",
+              "name": "Ayu Dark"
+            }
+          ],
+          "license": "MIT",
+          "images": {
+            "cover": {
+              "path": "assets/47f0d2fd22b41d30910e24c82abe1f8d6e9fcf15fa3dd500493d38e918a4f662.png",
+              "alt": "Ayu Mirage theme preview showing a TypeScript editor and file explorer.",
+              "sha256": "47f0d2fd22b41d30910e24c82abe1f8d6e9fcf15fa3dd500493d38e918a4f662",
+              "width": 1600,
+              "height": 1000
+            },
+            "screenshots": [
+              {
+                "path": "assets/4972c3948c8a9e8682824526eb8757f5b83b3ccbb7ba6c2fdf28ccbda18332d9.png",
+                "alt": "Ayu Light theme preview showing a TypeScript editor and file explorer.",
+                "sha256": "4972c3948c8a9e8682824526eb8757f5b83b3ccbb7ba6c2fdf28ccbda18332d9",
+                "width": 1600,
+                "height": 1000
+              },
+              {
+                "path": "assets/0afc004adeb1d9ee8e58a97e7f9696607b6f2e4db2f4c79c5d45a344f6c42f13.png",
+                "alt": "Ayu Dark theme preview showing a TypeScript editor and file explorer.",
+                "sha256": "0afc004adeb1d9ee8e58a97e7f9696607b6f2e4db2f4c79c5d45a344f6c42f13",
+                "width": 1600,
+                "height": 1000
+              }
+            ]
+          },
+          "themePreview": [
+            {
+              "label": "Ayu Mirage",
+              "base": "dark",
+              "background": "#242936",
+              "foreground": "#cccac2",
+              "accent": "#ffcc66",
+              "surface": "#1f2430"
+            },
+            {
+              "label": "Ayu Light",
+              "base": "light",
+              "background": "#fcfcfc",
+              "foreground": "#5c6166",
+              "accent": "#f29718",
+              "surface": "#f8f9fa"
+            },
+            {
+              "label": "Ayu Dark",
+              "base": "dark",
+              "background": "#10141c",
+              "foreground": "#bfbdb6",
+              "accent": "#e6b450",
+              "surface": "#0d1017"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "border-dev.border-night-owl-theme",
+      "source": {
+        "kind": "git",
+        "url": "https://github.com/border-dev/border-plugins.git",
+        "ref": "main",
+        "path": "plugins/night-owl-theme"
+      },
+      "description": "Sarah Drasner's Night Owl, tuned for late-night coding, and its Light Owl daytime companion.",
+      "categories": [
+        "themes",
+        "official"
+      ],
+      "releases": [
+        {
+          "version": "1.0.0",
+          "commit": "d60b2a0762b28c24e47ea3d64c06a13b997c3c14",
+          "contentHash": "69e6d706c15b12862f5414c6f732459ee19d8cc44401d973a3e4f00fc23205b4",
+          "execution": "data",
+          "minimumBorder": "1.4.245",
+          "name": "Night Owl for Border",
+          "contributes": [
+            {
+              "kind": "themes",
+              "name": "Night Owl"
+            },
+            {
+              "kind": "themes",
+              "name": "Night Owl Light"
+            },
+            {
+              "kind": "terminalThemes",
+              "name": "Night Owl"
+            },
+            {
+              "kind": "terminalThemes",
+              "name": "Night Owl Light"
+            }
+          ],
+          "license": "MIT",
+          "images": {
+            "cover": {
+              "path": "assets/7f8b931801e08fee8bd3c94d9bd3943c10d203fa3ed1e2f8a9792bd51af34894.png",
+              "alt": "Night Owl theme preview showing a TypeScript editor and file explorer.",
+              "sha256": "7f8b931801e08fee8bd3c94d9bd3943c10d203fa3ed1e2f8a9792bd51af34894",
+              "width": 1600,
+              "height": 1000
+            },
+            "screenshots": [
+              {
+                "path": "assets/3ea735f634c7a6de9286abb4c551e9872f422e9cbf2518b2cdba0a5523eb4806.png",
+                "alt": "Night Owl Light theme preview showing a TypeScript editor and file explorer.",
+                "sha256": "3ea735f634c7a6de9286abb4c551e9872f422e9cbf2518b2cdba0a5523eb4806",
+                "width": 1600,
+                "height": 1000
+              }
+            ]
+          },
+          "themePreview": [
+            {
+              "label": "Night Owl",
+              "base": "dark",
+              "background": "#011627",
+              "foreground": "#d6deeb",
+              "accent": "#654aa3",
+              "surface": "#011627"
+            },
+            {
+              "label": "Night Owl Light",
+              "base": "light",
+              "background": "#fbfbfb",
+              "foreground": "#403f53",
+              "accent": "#2aa298",
+              "surface": "#f0f0f0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "border-dev.border-vscode-default-themes",
+      "source": {
+        "kind": "git",
+        "url": "https://github.com/border-dev/border-plugins.git",
+        "ref": "main",
+        "path": "plugins/vscode-default-themes"
+      },
+      "description": "Unofficial ports of VS Code's default color themes: Dark Modern, Light Modern, Dark+ and Light+.",
+      "categories": [
+        "themes",
+        "official"
+      ],
+      "releases": [
+        {
+          "version": "1.0.2",
+          "commit": "d60b2a0762b28c24e47ea3d64c06a13b997c3c14",
+          "contentHash": "ce04098b6660f4f8402293b48f198b48d6d10f4b24d209cd2e2a6171358b0e6b",
+          "execution": "data",
+          "minimumBorder": "1.4.245",
+          "name": "VS Code Default Themes for Border",
+          "contributes": [
+            {
+              "kind": "themes",
+              "name": "VS Code Dark+"
+            },
+            {
+              "kind": "themes",
+              "name": "VS Code Dark Modern"
+            },
+            {
+              "kind": "themes",
+              "name": "VS Code Light+"
+            },
+            {
+              "kind": "themes",
+              "name": "VS Code Light Modern"
+            },
+            {
+              "kind": "terminalThemes",
+              "name": "VS Code Dark+"
+            }
+          ],
+          "license": "MIT",
+          "images": {
+            "cover": {
+              "path": "assets/a4493869620e152565664f80b340f6f96969baa5dfb0b19391e619dfb1adc2aa.png",
+              "alt": "VS Code Dark Modern theme preview showing a TypeScript editor and file explorer.",
+              "sha256": "a4493869620e152565664f80b340f6f96969baa5dfb0b19391e619dfb1adc2aa",
+              "width": 1600,
+              "height": 1000
+            },
+            "screenshots": [
+              {
+                "path": "assets/7e9c48695093006ca125efa0287e504718f53de53c379e175237bc425c49ded8.png",
+                "alt": "VS Code Light Modern theme preview showing a TypeScript editor and file explorer.",
+                "sha256": "7e9c48695093006ca125efa0287e504718f53de53c379e175237bc425c49ded8",
+                "width": 1600,
+                "height": 1000
+              },
+              {
+                "path": "assets/266f7afe1d721e8d55bfef4550b64326bf66e17aa88e8d94f826f39ddca6432d.png",
+                "alt": "VS Code Dark+ theme preview showing a TypeScript editor and file explorer.",
+                "sha256": "266f7afe1d721e8d55bfef4550b64326bf66e17aa88e8d94f826f39ddca6432d",
+                "width": 1600,
+                "height": 1000
+              },
+              {
+                "path": "assets/e3de453d8217c1ac5a1654c650eb9645f06d84a29b5435bc530efb7728d8d793.png",
+                "alt": "VS Code Light+ theme preview showing a TypeScript editor and file explorer.",
+                "sha256": "e3de453d8217c1ac5a1654c650eb9645f06d84a29b5435bc530efb7728d8d793",
+                "width": 1600,
+                "height": 1000
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,9 +1,9 @@
 {
-  "name": "Unity Official Plugins",
-  "owner": "orbty-ai",
+  "name": "Border Official Plugins",
+  "owner": "border-dev",
   "plugins": [
     {
-      "id": "orbty-ai.unity-midnight-theme",
+      "id": "border-dev.border-midnight-theme",
       "description": "A quiet dark theme tuned for long coding sessions.",
       "categories": [
         "themes",
@@ -11,12 +11,12 @@
       ],
       "source": {
         "kind": "git",
-        "url": "https://github.com/orbty-ai/unity-plugins.git",
-        "ref": "d09190737e1a63a3abb87a7a4444bb9857493ec2"
+        "url": "https://github.com/border-dev/border-plugins.git",
+        "ref": "850d075bcf4edb2492a3f1f5c036b0322c636020"
       }
     },
     {
-      "id": "orbty-ai.unity-nord-theme",
+      "id": "border-dev.border-nord-theme",
       "description": "A cool, low-contrast application theme inspired by arctic colors.",
       "categories": [
         "themes",
@@ -24,12 +24,12 @@
       ],
       "source": {
         "kind": "git",
-        "url": "https://github.com/orbty-ai/unity-plugins.git",
-        "ref": "aa1ce23ad7d08012dd1c293e32d20b3dcfbec3d1"
+        "url": "https://github.com/border-dev/border-plugins.git",
+        "ref": "f5950ad3c3826931cfcbcc9583c4456df34b1d52"
       }
     },
     {
-      "id": "orbty-ai.unity-oled-theme",
+      "id": "border-dev.border-oled-theme",
       "description": "A true-black dark theme and terminal theme for OLED displays.",
       "categories": [
         "themes",
@@ -37,12 +37,12 @@
       ],
       "source": {
         "kind": "git",
-        "url": "https://github.com/orbty-ai/unity-plugins.git",
-        "ref": "bc63d2461bd6bdaeff1c1ef4fca162b599a686ee"
+        "url": "https://github.com/border-dev/border-plugins.git",
+        "ref": "5df64e97b958592dd144a282d05423490f192549"
       }
     },
     {
-      "id": "orbty-ai.unity-minimal-icons",
+      "id": "border-dev.border-minimal-icons",
       "description": "A compact, mostly monochrome icon theme for common source files, C++, assembly and compiled binaries.",
       "categories": [
         "icons",
@@ -50,25 +50,25 @@
       ],
       "source": {
         "kind": "git",
-        "url": "https://github.com/orbty-ai/unity-plugins.git",
-        "ref": "67c49476442a5781d4d4b0005c31b9cc32bb553f"
+        "url": "https://github.com/border-dev/border-plugins.git",
+        "ref": "087e6c899db515207c75a2cec76df8aaef3ae872"
       }
     },
     {
-      "id": "orbty-ai.unity-solarized-terminal",
-      "description": "Solarized Dark terminal colors packaged for Unity.",
+      "id": "border-dev.border-solarized-terminal",
+      "description": "Solarized Dark terminal colors packaged for Border.",
       "categories": [
         "terminal-themes",
         "official"
       ],
       "source": {
         "kind": "git",
-        "url": "https://github.com/orbty-ai/unity-plugins.git",
-        "ref": "eeb7b5c4e9b4fd06b9c814d163b00152ddaf9e7b"
+        "url": "https://github.com/border-dev/border-plugins.git",
+        "ref": "e4bf6fd4836ba7210b388c93bf8b775eeac68710"
       }
     },
     {
-      "id": "orbty-ai.unity-multipass-recipes",
+      "id": "border-dev.border-multipass-recipes",
       "description": "A reviewed starter lifecycle for disposable Multipass workspaces.",
       "categories": [
         "vm-recipes",
@@ -76,38 +76,38 @@
       ],
       "source": {
         "kind": "git",
-        "url": "https://github.com/orbty-ai/unity-plugins.git",
-        "ref": "c0e50cd0a1c694b495763e5899ee30a00fb51bb0"
+        "url": "https://github.com/border-dev/border-plugins.git",
+        "ref": "918fdcfea70fc46ea77068f91cbc4f7fcaaee310"
       }
     },
     {
-      "id": "orbty-ai.unity-excalidraw",
-      "description": "Draw and edit Excalidraw diagrams, Obsidian .excalidraw.md notes, and .excalidraw.svg and .excalidraw.png images in Unity.",
+      "id": "border-dev.border-excalidraw",
+      "description": "Draw and edit .excalidraw diagrams, and .excalidraw.svg and .excalidraw.png images, right in Border's editor.",
       "categories": [
         "editors",
         "official"
       ],
       "source": {
         "kind": "git",
-        "url": "https://github.com/orbty-ai/unity-plugins.git",
-        "ref": "29f093750be174be37a227cacd29bac996f0eab1"
+        "url": "https://github.com/border-dev/border-plugins.git",
+        "ref": "27e0788c1d7585e1c4a48b44576748039687928c"
       }
     },
     {
-      "id": "orbty-ai.unity-spreadsheet",
-      "description": "Open and edit Excel and OpenDocument spreadsheets in Unity's editor: cells, formulas, rows and columns, with undo. Saves .xlsx, .xlsm and .ods in place, keeping their formatting.",
+      "id": "border-dev.border-spreadsheet",
+      "description": "Open and edit Excel and OpenDocument spreadsheets in Border's editor: cells, formulas, rows and columns, with undo. Saves .xlsx, .xlsm and .ods in place, keeping their formatting.",
       "categories": [
         "editors",
         "official"
       ],
       "source": {
         "kind": "git",
-        "url": "https://github.com/orbty-ai/unity-plugins.git",
-        "ref": "b14c08d3a6c923003f87cd4ce6f5e06945411660"
+        "url": "https://github.com/border-dev/border-plugins.git",
+        "ref": "2a514fb371eb85e35790d253c69df45a4d5b81eb"
       }
     },
     {
-      "id": "orbty-ai.unity-gleam",
+      "id": "border-dev.border-gleam",
       "description": "Syntax highlighting, comment toggling and bracket matching for Gleam files.",
       "categories": [
         "syntax",
@@ -115,12 +115,12 @@
       ],
       "source": {
         "kind": "git",
-        "url": "https://github.com/orbty-ai/unity-plugins.git",
-        "ref": "768df0dd6d3534b57ce198f0e147021956b7a0c1"
+        "url": "https://github.com/border-dev/border-plugins.git",
+        "ref": "8e36b92c08eabd107e96e5442976c65fc87fd1cd"
       }
     },
     {
-      "id": "orbty-ai.unity-prisma",
+      "id": "border-dev.border-prisma",
       "description": "Prisma-aware highlighting for .prisma schema files: block keywords, model names, scalar types, attributes and built-in functions.",
       "categories": [
         "syntax",
@@ -128,12 +128,12 @@
       ],
       "source": {
         "kind": "git",
-        "url": "https://github.com/orbty-ai/unity-plugins.git",
-        "ref": "835a08773a86a1be0341f6e5e92e9d88766d469e"
+        "url": "https://github.com/border-dev/border-plugins.git",
+        "ref": "739827f74d88f15f6a4f1899383056146dde0763"
       }
     },
     {
-      "id": "orbty-ai.unity-matlab",
+      "id": "border-dev.border-matlab",
       "description": "Syntax highlighting, comment toggling and bracket matching for MATLAB .m files.",
       "categories": [
         "syntax",
@@ -141,12 +141,12 @@
       ],
       "source": {
         "kind": "git",
-        "url": "https://github.com/orbty-ai/unity-plugins.git",
-        "ref": "4bcabab277515a75ab7aa19f0eca88321e381b6b"
+        "url": "https://github.com/border-dev/border-plugins.git",
+        "ref": "9d3e4fc51252b296f17def2eb7b8aec7848c2bb2"
       }
     },
     {
-      "id": "orbty-ai.unity-ocaml",
+      "id": "border-dev.border-ocaml",
       "description": "Syntax highlighting for OCaml implementations, interfaces and MLX files.",
       "categories": [
         "syntax",
@@ -154,12 +154,12 @@
       ],
       "source": {
         "kind": "git",
-        "url": "https://github.com/orbty-ai/unity-plugins.git",
-        "ref": "491503e13f0981f8f5115e3c79dd6650f70da723"
+        "url": "https://github.com/border-dev/border-plugins.git",
+        "ref": "439a3116f75d9821e707fcfd9dce66286160b8a1"
       }
     },
     {
-      "id": "orbty-ai.unity-julia",
+      "id": "border-dev.border-julia",
       "description": "Full Julia highlighting for .jl files: macros, string interpolation, types and docstrings.",
       "categories": [
         "syntax",
@@ -167,12 +167,12 @@
       ],
       "source": {
         "kind": "git",
-        "url": "https://github.com/orbty-ai/unity-plugins.git",
-        "ref": "cd2d7f9de75ee5e71afe09ed36ffd466b797ed8f"
+        "url": "https://github.com/border-dev/border-plugins.git",
+        "ref": "a57860d6e5ef374ef2c497f4ef749a9852bcc542"
       }
     },
     {
-      "id": "orbty-ai.unity-haskell",
+      "id": "border-dev.border-haskell",
       "description": "Syntax highlighting for Haskell, Literate Haskell and Cabal files.",
       "categories": [
         "syntax",
@@ -180,12 +180,12 @@
       ],
       "source": {
         "kind": "git",
-        "url": "https://github.com/orbty-ai/unity-plugins.git",
-        "ref": "61c05f38d1d02deba4ea5b4082a23d2db04329c8"
+        "url": "https://github.com/border-dev/border-plugins.git",
+        "ref": "ee6bedd705154fc64c9f5d7a40e94f2d13504781"
       }
     },
     {
-      "id": "orbty-ai.unity-erlang",
+      "id": "border-dev.border-erlang",
       "description": "Syntax highlighting, comment toggling and bracket matching for Erlang source, headers and escripts.",
       "categories": [
         "syntax",
@@ -193,12 +193,12 @@
       ],
       "source": {
         "kind": "git",
-        "url": "https://github.com/orbty-ai/unity-plugins.git",
-        "ref": "37f38fc9e04bb97e686b4dd094d1ba20ee049b5c"
+        "url": "https://github.com/border-dev/border-plugins.git",
+        "ref": "d594ad6ec585b89862a0cfd02e58f9bc00fbf0ad"
       }
     },
     {
-      "id": "orbty-ai.unity-jsp",
+      "id": "border-dev.border-jsp",
       "description": "JavaServer Pages highlighting: scriptlets, expressions, directives, JSTL tags and EL inside HTML.",
       "categories": [
         "syntax",
@@ -206,12 +206,12 @@
       ],
       "source": {
         "kind": "git",
-        "url": "https://github.com/orbty-ai/unity-plugins.git",
-        "ref": "2f69b06b5c68c75044ff79b9673fb3d12ff10cac"
+        "url": "https://github.com/border-dev/border-plugins.git",
+        "ref": "38a75aabf5c05a0197fb9ac16b04f2b3f99bdb1c"
       }
     },
     {
-      "id": "orbty-ai.unity-dusk-ember",
+      "id": "border-dev.border-dusk-ember",
       "description": "A violet dark theme and a warm light theme, with matching terminal colors.",
       "categories": [
         "themes",
@@ -220,12 +220,12 @@
       ],
       "source": {
         "kind": "git",
-        "url": "https://github.com/orbty-ai/unity-plugins.git",
-        "ref": "8a3c1ba00a74b6e68431a4ccc8629061b7caebff"
+        "url": "https://github.com/border-dev/border-plugins.git",
+        "ref": "ce8410ae027005087d0a3e22d845e1feaee8cdcb"
       }
     },
     {
-      "id": "orbty-ai.unity-github-light-theme",
+      "id": "border-dev.border-github-light-theme",
       "description": "A crisp white application theme inspired by GitHub's default light palette, with matching terminal colors.",
       "categories": [
         "themes",
@@ -234,12 +234,12 @@
       ],
       "source": {
         "kind": "git",
-        "url": "https://github.com/orbty-ai/unity-plugins.git",
-        "ref": "2dc75fd245da6b6b5263d05c27a874026cdfbbfa"
+        "url": "https://github.com/border-dev/border-plugins.git",
+        "ref": "71d8768ba3013be4b6ce30e8f143545242749426"
       }
     },
     {
-      "id": "orbty-ai.unity-solarized-light-theme",
+      "id": "border-dev.border-solarized-light-theme",
       "description": "A warm cream application theme based on Ethan Schoonover's Solarized Light palette, with matching terminal colors.",
       "categories": [
         "themes",
@@ -248,12 +248,12 @@
       ],
       "source": {
         "kind": "git",
-        "url": "https://github.com/orbty-ai/unity-plugins.git",
-        "ref": "7b02faa011539f0a24b25b59aa0c7daf5782d408"
+        "url": "https://github.com/border-dev/border-plugins.git",
+        "ref": "21883f8d635c7d03bd809b009a557d8f2c216cd8"
       }
     },
     {
-      "id": "orbty-ai.unity-dracula-theme",
+      "id": "border-dev.border-dracula-theme",
       "description": "A dark application theme with Dracula’s vivid pink, purple, and green palette, plus matching terminal colors.",
       "categories": [
         "themes",
@@ -262,12 +262,12 @@
       ],
       "source": {
         "kind": "git",
-        "url": "https://github.com/orbty-ai/unity-plugins.git",
-        "ref": "8fd1a68be35e2644b36615f7a3e7ec766d80d91e"
+        "url": "https://github.com/border-dev/border-plugins.git",
+        "ref": "6c9b1607f16f9fe942d4e104d0b84a7d0576abf8"
       }
     },
     {
-      "id": "orbty-ai.unity-gruvbox-theme",
+      "id": "border-dev.border-gruvbox-theme",
       "description": "Retro warm dark and light application themes, with matching Gruvbox terminal colors.",
       "categories": [
         "themes",
@@ -276,12 +276,12 @@
       ],
       "source": {
         "kind": "git",
-        "url": "https://github.com/orbty-ai/unity-plugins.git",
-        "ref": "2b40f0dfd449301ea1b8c2b09b4b22b3d8e024c1"
+        "url": "https://github.com/border-dev/border-plugins.git",
+        "ref": "30857a02f9ffed6861fcd7b9872214b64b466e6b"
       }
     },
     {
-      "id": "orbty-ai.unity-nix",
+      "id": "border-dev.border-nix",
       "description": "Syntax highlighting and editor configuration for Nix files.",
       "categories": [
         "languages",
@@ -289,12 +289,12 @@
       ],
       "source": {
         "kind": "git",
-        "url": "https://github.com/orbty-ai/unity-plugins.git",
-        "ref": "db388e28e3f63db6f515ecf39ace6e61738feda0"
+        "url": "https://github.com/border-dev/border-plugins.git",
+        "ref": "69c1e8ad3ce53fe160345a5d8a17e19ce835f9ea"
       }
     },
     {
-      "id": "orbty-ai.unity-godot",
+      "id": "border-dev.border-godot",
       "description": "Syntax highlighting for GDScript, Godot resources and shaders.",
       "categories": [
         "languages",
@@ -302,12 +302,12 @@
       ],
       "source": {
         "kind": "git",
-        "url": "https://github.com/orbty-ai/unity-plugins.git",
-        "ref": "9ed7abc82c648b8901ed8c3fe53a36c4bf5e366f"
+        "url": "https://github.com/border-dev/border-plugins.git",
+        "ref": "4c0fd86ef8a0f06e46ab9cf0a2b14f75defbc8ca"
       }
     },
     {
-      "id": "orbty-ai.unity-latex",
+      "id": "border-dev.border-latex",
       "description": "Syntax highlighting for LaTeX documents and packages.",
       "categories": [
         "languages",
@@ -315,12 +315,12 @@
       ],
       "source": {
         "kind": "git",
-        "url": "https://github.com/orbty-ai/unity-plugins.git",
-        "ref": "0ab218affba820959a554daa62f6d40bbe5df962"
+        "url": "https://github.com/border-dev/border-plugins.git",
+        "ref": "f1019aaf9ec0d33b3495251309afb43c5a00cb2e"
       }
     },
     {
-      "id": "orbty-ai.unity-vhdl",
+      "id": "border-dev.border-vhdl",
       "description": "Syntax highlighting for VHDL design and testbench files.",
       "categories": [
         "languages",
@@ -328,12 +328,12 @@
       ],
       "source": {
         "kind": "git",
-        "url": "https://github.com/orbty-ai/unity-plugins.git",
-        "ref": "9dc04dd8320ceff3659fa515a37cfc1b74e56a8e"
+        "url": "https://github.com/border-dev/border-plugins.git",
+        "ref": "342ef23e7acb0b0d4233648833f781fb198edafd"
       }
     },
     {
-      "id": "orbty-ai.unity-vcl",
+      "id": "border-dev.border-vcl",
       "description": "Syntax highlighting for Varnish and Fastly VCL files.",
       "categories": [
         "languages",
@@ -341,12 +341,12 @@
       ],
       "source": {
         "kind": "git",
-        "url": "https://github.com/orbty-ai/unity-plugins.git",
-        "ref": "4a241850abe1047b194625b878177945721c5572"
+        "url": "https://github.com/border-dev/border-plugins.git",
+        "ref": "9a6d9938f241bc77873c7bd8f3db60679edd8109"
       }
     },
     {
-      "id": "orbty-ai.unity-qml",
+      "id": "border-dev.border-qml",
       "description": "Syntax highlighting for Qt QML files and qmldir module files.",
       "categories": [
         "languages",
@@ -354,12 +354,12 @@
       ],
       "source": {
         "kind": "git",
-        "url": "https://github.com/orbty-ai/unity-plugins.git",
-        "ref": "602d7b7ea56dafbee33f84120ab045d04102313c"
+        "url": "https://github.com/border-dev/border-plugins.git",
+        "ref": "73954d0dabf880a92b9e84523e8d4c22809e913d"
       }
     },
     {
-      "id": "orbty-ai.unity-taxi",
+      "id": "border-dev.border-taxi",
       "description": "Syntax highlighting for Taxi timesheet (.tks) files.",
       "categories": [
         "languages",
@@ -367,12 +367,12 @@
       ],
       "source": {
         "kind": "git",
-        "url": "https://github.com/orbty-ai/unity-plugins.git",
-        "ref": "294eba1765a7d5ffa865f9131eca151a76231b8b"
+        "url": "https://github.com/border-dev/border-plugins.git",
+        "ref": "f3d08bf490f6c02f92bdd0418c0cef005f1ced81"
       }
     },
     {
-      "id": "orbty-ai.unity-http",
+      "id": "border-dev.border-http",
       "description": "Syntax highlighting for .http and .rest request files, including JSON bodies.",
       "categories": [
         "languages",
@@ -380,12 +380,12 @@
       ],
       "source": {
         "kind": "git",
-        "url": "https://github.com/orbty-ai/unity-plugins.git",
-        "ref": "2d88160b1e2e0647ea1d9ea94e6e190431c34fca"
+        "url": "https://github.com/border-dev/border-plugins.git",
+        "ref": "498034c2620cd7ed4e66032be687715d90fefd3d"
       }
     },
     {
-      "id": "orbty-ai.unity-systemd",
+      "id": "border-dev.border-systemd",
       "description": "Syntax highlighting for systemd unit files and Podman Quadlet files.",
       "categories": [
         "languages",
@@ -393,90 +393,90 @@
       ],
       "source": {
         "kind": "git",
-        "url": "https://github.com/orbty-ai/unity-plugins.git",
-        "ref": "5e541754827b32a128417b90e0d27eded52760ad"
+        "url": "https://github.com/border-dev/border-plugins.git",
+        "ref": "87a94001ec67308d313d90c7b465859e089e6a82"
       }
     },
     {
-      "id": "orbty-ai.unity-docx",
-      "description": "Read Word (.docx) documents in Unity: page layout, find, tracked changes, comments, links and zoom.",
+      "id": "border-dev.border-docx",
+      "description": "Read Word (.docx) documents in Border: page layout, find, tracked changes, comments, links and zoom.",
       "categories": [
         "editors",
         "official"
       ],
       "source": {
         "kind": "git",
-        "url": "https://github.com/orbty-ai/unity-plugins.git",
-        "ref": "b32aad5c6b8f386d6375cb1e68dd82c1382dabe7"
+        "url": "https://github.com/border-dev/border-plugins.git",
+        "ref": "de32c11e316a737702d487cb8d882e75770b2667"
       }
     },
     {
-      "id": "orbty-ai.unity-image-markup",
-      "description": "Mark up images in Unity: pen, highlighter, arrow, box, ellipse, text, numbered steps and redaction. Save the markup into the image with the original kept inside and still editable, or export a copy.",
+      "id": "border-dev.border-image-markup",
+      "description": "Mark up images in Border: pen, highlighter, arrow, box, ellipse, text, numbered steps and redaction. Save the markup into the image with the original kept inside and still editable, or export a copy.",
       "categories": [
         "editors",
         "official"
       ],
       "source": {
         "kind": "git",
-        "url": "https://github.com/orbty-ai/unity-plugins.git",
-        "ref": "2eef4031e7abec4455da6f8460642536fb535740"
+        "url": "https://github.com/border-dev/border-plugins.git",
+        "ref": "c540cd215844c9998a03d9c74e692e3b9bcdd3d5"
       }
     },
     {
-      "id": "orbty-ai.unity-runner",
-      "description": "An offline endless runner game in Unity's sidebar, starring a little black-and-white weunity.",
+      "id": "border-dev.border-runner",
+      "description": "An offline endless runner in Border's sidebar, featuring the official Border app icon.",
       "categories": [
         "games",
         "official"
       ],
       "source": {
         "kind": "git",
-        "url": "https://github.com/orbty-ai/unity-plugins.git",
-        "ref": "0072f3e9dc64e2db0747302ee29bda045ca43814"
+        "url": "https://github.com/border-dev/border-plugins.git",
+        "ref": "8b05f37d61f65ceca1e7262b63265248bd35a71e"
       }
     },
     {
-      "id": "orbty-ai.unity-catppuccin-theme",
-      "description": "Soothing pastel themes for Unity: Mocha, Macchiato and Frappé for dark mode and Latte for light mode, covering the interface, code and terminal colors.",
+      "id": "border-dev.border-catppuccin-theme",
+      "description": "Soothing pastel themes for Border: Mocha, Macchiato and Frappé for dark mode and Latte for light mode, covering the interface, code and terminal colors.",
       "categories": [
         "themes",
         "official"
       ],
       "source": {
         "kind": "git",
-        "url": "https://github.com/orbty-ai/unity-plugins.git",
-        "ref": "ef87d0967736569b37ca5f0d73b85022bd32a6aa"
+        "url": "https://github.com/border-dev/border-plugins.git",
+        "ref": "cd6c9373788d000abdd31c5ac7d815fa3096f185"
       }
     },
     {
-      "id": "orbty-ai.unity-material-icons",
-      "description": "Colorful Material file icons for about 450 file types and names, with a variant for light themes.",
+      "id": "border-dev.border-material-icons",
+      "description": "Colorful file and folder icons from Material Icon Theme for about 450 common file types and names and 19 common folders, with a variant for light themes.",
       "categories": [
         "icons",
         "official"
       ],
       "source": {
         "kind": "git",
-        "url": "https://github.com/orbty-ai/unity-plugins.git",
-        "ref": "8a927c49b2179f2fbdc0d0ddb31200e0dbb5d5c6"
+        "url": "https://github.com/border-dev/border-plugins.git",
+        "ref": "6c3eff4c27e2a65d9df7bd807e72385c25fe4359"
       }
     },
     {
-      "id": "orbty-ai.unity-sqlite-browser",
-      "description": "Open SQLite databases in an editor tab: browse every table, view, index and trigger, and scroll or filter millions of rows. Read-only.",
+      "id": "border-dev.border-sqlite-browser",
+      "description": "Browse and query SQLite databases in Border's editor: tables, views and schema, SQL queries, column filters and sorting, copy and CSV export. Read-only.",
       "categories": [
         "editors",
         "official"
       ],
       "source": {
         "kind": "git",
-        "url": "https://github.com/orbty-ai/unity-plugins.git",
-        "ref": "a119b2ce1deeca7e183d36f2b10d955c09fe692a"
+        "url": "https://github.com/border-dev/border-plugins.git",
+        "ref": "9ecd85f4f8be80e0586437a908275dc13785e5e9"
       }
     },
     {
-      "id": "orbty-ai.unity-tokyo-night-theme",
+      "id": "border-dev.border-tokyo-night-theme",
       "description": "Tokyo Night, Tokyo Night Storm and Tokyo Night Light app themes with matching code and terminal colors.",
       "categories": [
         "themes",
@@ -484,12 +484,12 @@
       ],
       "source": {
         "kind": "git",
-        "url": "https://github.com/orbty-ai/unity-plugins.git",
-        "ref": "68b536a38259e8130d08215b4725f842e2071dca"
+        "url": "https://github.com/border-dev/border-plugins.git",
+        "ref": "7b0d57edff2bef2cddf39f26b8d13d83610a253f"
       }
     },
     {
-      "id": "orbty-ai.unity-one-dark-pro-theme",
+      "id": "border-dev.border-one-dark-pro-theme",
       "description": "Atom's iconic One Dark, in the One Dark Pro, Darker and Flat variants, with matching code and terminal colors.",
       "categories": [
         "themes",
@@ -497,12 +497,12 @@
       ],
       "source": {
         "kind": "git",
-        "url": "https://github.com/orbty-ai/unity-plugins.git",
-        "ref": "23c7aa35e6dbce1ac469e1c5bf3826fdf1c5f320"
+        "url": "https://github.com/border-dev/border-plugins.git",
+        "ref": "c9cd9bb85fe11d9ca83693775eeade81b41fe0ec"
       }
     },
     {
-      "id": "orbty-ai.unity-rose-pine-theme",
+      "id": "border-dev.border-rose-pine-theme",
       "description": "All natural pine, faux fur and a bit of soho vibes: Rosé Pine and Moon for dark mode, Dawn for light mode.",
       "categories": [
         "themes",
@@ -510,12 +510,12 @@
       ],
       "source": {
         "kind": "git",
-        "url": "https://github.com/orbty-ai/unity-plugins.git",
-        "ref": "50238340a7a238f7c3ddd03d72e473afa8651344"
+        "url": "https://github.com/border-dev/border-plugins.git",
+        "ref": "d0fcf13f866bd7150bc6e5b719f9b87ccff0920d"
       }
     },
     {
-      "id": "orbty-ai.unity-github-vscode-theme",
+      "id": "border-dev.border-github-vscode-theme",
       "description": "GitHub's own VS Code themes: Light Default, Dark Default, Dark Dimmed and the high-contrast variants.",
       "categories": [
         "themes",
@@ -523,12 +523,12 @@
       ],
       "source": {
         "kind": "git",
-        "url": "https://github.com/orbty-ai/unity-plugins.git",
-        "ref": "f890e85af48b3fddfb6d2bcfcea19dfb85cb505f"
+        "url": "https://github.com/border-dev/border-plugins.git",
+        "ref": "417be7bae064ec68c6119180f9dea1da29f732b5"
       }
     },
     {
-      "id": "orbty-ai.unity-ayu-theme",
+      "id": "border-dev.border-ayu-theme",
       "description": "Simple, bright and elegant: Ayu Light, Mirage and Dark app themes with matching code and terminal colors.",
       "categories": [
         "themes",
@@ -536,12 +536,12 @@
       ],
       "source": {
         "kind": "git",
-        "url": "https://github.com/orbty-ai/unity-plugins.git",
-        "ref": "e4750ba2f2bd409b3144dad639999cf1b8e7ec5a"
+        "url": "https://github.com/border-dev/border-plugins.git",
+        "ref": "a1e72833eb220502bea0d44365051807e2082c80"
       }
     },
     {
-      "id": "orbty-ai.unity-night-owl-theme",
+      "id": "border-dev.border-night-owl-theme",
       "description": "Sarah Drasner's Night Owl, tuned for late-night coding, and its Light Owl daytime companion.",
       "categories": [
         "themes",
@@ -549,12 +549,12 @@
       ],
       "source": {
         "kind": "git",
-        "url": "https://github.com/orbty-ai/unity-plugins.git",
-        "ref": "69414acaf5de5327fd560b452630844d1f7cfcf0"
+        "url": "https://github.com/border-dev/border-plugins.git",
+        "ref": "e928b406b8eb22a8e8c49895c1cae2f33e265a06"
       }
     },
     {
-      "id": "orbty-ai.unity-vscode-default-themes",
+      "id": "border-dev.border-vscode-default-themes",
       "description": "Unofficial ports of VS Code's default color themes: Dark Modern, Light Modern, Dark+ and Light+.",
       "categories": [
         "themes",
@@ -562,8 +562,8 @@
       ],
       "source": {
         "kind": "git",
-        "url": "https://github.com/orbty-ai/unity-plugins.git",
-        "ref": "0a92c4a1b80b07d401a3c2c46dcfd36f9b23035e"
+        "url": "https://github.com/border-dev/border-plugins.git",
+        "ref": "924734d7e830549e040e43e93c9e8289ef5b168b"
       }
     }
   ]
