@@ -1,10 +1,7 @@
-# Border Plugins
+# OCaml Syntax
 
-Official Border plugin mirror, synchronized daily from pinned upstream releases.
+Highlights OCaml implementations (`.ml`), interfaces (`.mli`) and [MLX](https://github.com/ocaml-mlx/mlx) files (`.mlx`), including ocamldoc comments.
 
-- `border-catalog.json`: complete v2 release catalog with converted commits and hashes.
-- `border-marketplace.json`: valid v1 index using immutable root-export commits; no unsupported monorepo paths.
-- `kill-list.json`: converted upstream revocations.
-- `provenance.json` and `sync-report.json`: origin mapping, build evidence and exclusions.
+Border opens `.ml` and `.mli` files as F# by default. From Border 1.4.246, an enabled plugin syntax takes precedence, so while this plugin is on those files are highlighted as OCaml. Older Border versions show "Needs Border 1.4.246".
 
-See [SYNC.md](SYNC.md) for manual dispatch, validation, source drift checks and limitations.
+The TextMate grammars are from the ISC-licensed [OCaml Platform for VS Code](https://github.com/ocamllabs/vscode-ocaml-platform) at commit `c8862c716bc9d148792d3edf19b111a087f87624`. Its license is included. Requested in [Border issue #16416](https://github.com/stablyai/orca/issues/16416); thanks to [@rusty-key](https://github.com/rusty-key) for the first version in [Border PR #16421](https://github.com/stablyai/orca/pull/16421).
