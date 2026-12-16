@@ -1,8 +1,8 @@
 // A PNG encoder for the flattened image. Chromium's canvas encoder favours speed: it always writes
 // RGBA and compresses lightly, so a marked-up screenshot came out several times the size of the
 // original. This one writes RGB when every pixel is opaque, picks a filter per row (the minimum
-// sum of absolute differences heuristic libpng uses; just Up once Unity is waiting on a save), and deflates with the browser's native
-// CompressionStream at zlib's default level. Workers are blocked in Unity's frame, so filtering
+// sum of absolute differences heuristic libpng uses; just Up once Border is waiting on a save), and deflates with the browser's native
+// CompressionStream at zlib's default level. Workers are blocked in Border's frame, so filtering
 // runs on the main thread in short slices scheduled in idle time, never inside a busy frame.
 // Drawing, panning and zooming stay smooth while a save encodes.
 import { crc32 } from './container.js'
@@ -17,7 +17,7 @@ const BUSY_IDLE_TIMEOUT_MS = 250
 /**
  * Resolves with the time (performance.now()) this slice of work should stop by: the end of the
  * browser's idle period, so encoding fills idle time and never runs into a busy frame. When the
- * caller is in a hurry (Unity is waiting to save), there is no slicing at all.
+ * caller is in a hurry (Border is waiting to save), there is no slicing at all.
  */
 const nextSlice = (urgent, busy) =>
   new Promise((resolve) => {
@@ -66,7 +66,7 @@ function packRow(rgba, y, width, channels, out) {
 
 const abs = (n) => (n < 128 ? n : 256 - n)
 
-/** Writes `row` Up-filtered: one cheap pass, and good for screenshots. Used when Unity is waiting. */
+/** Writes `row` Up-filtered: one cheap pass, and good for screenshots. Used when Border is waiting. */
 function upFilterRow(row, previous, out) {
   out[0] = 2
   for (let i = 0; i < row.length; i++) out[i + 1] = (row[i] - previous[i]) & 0xff

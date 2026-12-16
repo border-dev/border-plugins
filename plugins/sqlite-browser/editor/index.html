@@ -5,41 +5,41 @@
 <title>SQLite Browser</title>
 <style>
 :root {
-  --bg: var(--unity-background, #ffffff);
-  --fg: var(--unity-foreground, #0a0a0a);
-  --muted: var(--unity-muted, #f5f5f5);
-  --muted-fg: var(--unity-muted-foreground, #737373);
-  --accent: var(--unity-accent, #f5f5f5);
-  --accent-fg: var(--unity-accent-foreground, #171717);
-  --border: var(--unity-border, #e5e5e5);
-  --input: var(--unity-input, #e5e5e5);
-  --primary: var(--unity-primary, #171717);
-  --primary-fg: var(--unity-primary-foreground, #fafafa);
-  --ring: var(--unity-ring, #a3a3a3);
-  --destructive: var(--unity-destructive, #dc2626);
-  --popover: var(--unity-popover, #ffffff);
-  --popover-fg: var(--unity-popover-foreground, #0a0a0a);
-  --radius: var(--unity-radius, 6px);
+  --bg: var(--border-background, #ffffff);
+  --fg: var(--border-foreground, #0a0a0a);
+  --muted: var(--border-muted, #f5f5f5);
+  --muted-fg: var(--border-muted-foreground, #737373);
+  --accent: var(--border-accent, #f5f5f5);
+  --accent-fg: var(--border-accent-foreground, #171717);
+  --border: var(--border-border, #e5e5e5);
+  --input: var(--border-input, #e5e5e5);
+  --primary: var(--border-primary, #171717);
+  --primary-fg: var(--border-primary-foreground, #fafafa);
+  --ring: var(--border-ring, #a3a3a3);
+  --destructive: var(--border-destructive, #dc2626);
+  --popover: var(--border-popover, #ffffff);
+  --popover-fg: var(--border-popover-foreground, #0a0a0a);
+  --radius: var(--border-radius, 6px);
   --ui-font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --mono-font: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --row-h: 22px;
   color-scheme: light;
 }
 :root.dark {
-  --bg: var(--unity-background, #0a0a0a);
-  --fg: var(--unity-foreground, #fafafa);
-  --muted: var(--unity-muted, #262626);
-  --muted-fg: var(--unity-muted-foreground, #a3a3a3);
-  --accent: var(--unity-accent, #262626);
-  --accent-fg: var(--unity-accent-foreground, #fafafa);
-  --border: var(--unity-border, #2e2e2e);
-  --input: var(--unity-input, #2e2e2e);
-  --primary: var(--unity-primary, #fafafa);
-  --primary-fg: var(--unity-primary-foreground, #171717);
-  --ring: var(--unity-ring, #737373);
-  --destructive: var(--unity-destructive, #f87171);
-  --popover: var(--unity-popover, #171717);
-  --popover-fg: var(--unity-popover-foreground, #fafafa);
+  --bg: var(--border-background, #0a0a0a);
+  --fg: var(--border-foreground, #fafafa);
+  --muted: var(--border-muted, #262626);
+  --muted-fg: var(--border-muted-foreground, #a3a3a3);
+  --accent: var(--border-accent, #262626);
+  --accent-fg: var(--border-accent-foreground, #fafafa);
+  --border: var(--border-border, #2e2e2e);
+  --input: var(--border-input, #2e2e2e);
+  --primary: var(--border-primary, #fafafa);
+  --primary-fg: var(--border-primary-foreground, #171717);
+  --ring: var(--border-ring, #737373);
+  --destructive: var(--border-destructive, #f87171);
+  --popover: var(--border-popover, #171717);
+  --popover-fg: var(--border-popover-foreground, #fafafa);
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
@@ -48,7 +48,7 @@ html, body { height: 100%; margin: 0; overflow: hidden; background: var(--bg); c
 button { font: inherit; color: inherit; }
 
 #app { display: grid; grid-template-columns: minmax(160px, 220px) 1fr; grid-template-rows: minmax(0, 1fr) auto; height: 100%; }
-/* Unity mirror patch sqlite-browser-narrow-layout (orbty-ai/unity#64): in a narrow editor the sidebar
+/* Border mirror patch sqlite-browser-narrow-layout (border-dev/border#64): in a narrow editor the sidebar
    gives way and the toolbar keeps search and Export visible. #app-scoped so it wins over the rules below. */
 @media (max-width: 520px) {
   #app { grid-template-columns: minmax(88px, 34%) minmax(0, 1fr); }

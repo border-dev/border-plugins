@@ -1,4 +1,4 @@
-# Rosé Pine for Unity
+# Rosé Pine for Border
 
 - Rosé Pine (dark)
 - Rosé Pine Moon (dark)
@@ -9,4 +9,4 @@ Choose a theme under Settings → Appearance; its terminal colors are offered al
 ## Attribution
 
 Converted from the VS Code color theme [Rosé Pine](https://github.com/rose-pine/vscode) with `tools/import-vscode-theme` in
-[orbty-ai/unity-plugins](https://github.com/orbty-ai/unity-plugins). The upstream license notice is kept in [LICENSE](LICENSE).
+[border-dev/border-plugins](https://github.com/border-dev/border-plugins). The upstream license notice is kept in [LICENSE](LICENSE).

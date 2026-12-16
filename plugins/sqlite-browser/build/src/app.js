@@ -9,7 +9,7 @@ const SCHEMA = '\u0000schema'
 const QUERY = '\u0000query'
 const DETAIL_TEXT_CHARS = 200000
 const HEX_PREVIEW_BYTES = 4096
-// Unity's save dialog takes at most 64 MiB.
+// Border's save dialog takes at most 64 MiB.
 const MAX_EXPORT_BYTES = 64 * 1024 * 1024
 const MAX_COPY_CHARS = 32 * 1024 * 1024
 // A sort or query running longer than this shows "Working…" with Cancel.
@@ -94,7 +94,7 @@ export class App {
   async load(value, { afterCancel = false } = {}) {
     const load = ++this.loads
     if (value.error) {
-      this.showMessage('Can’t show this file', value.error, 'Update Unity, then reopen the file.')
+      this.showMessage('Can’t show this file', value.error, 'Update Border, then reopen the file.')
       return
     }
     let opened
@@ -608,7 +608,7 @@ export class App {
     }
   }
 
-  /** Clipboard writes through the copy event: Unity's frames refuse navigator.clipboard. */
+  /** Clipboard writes through the copy event: Border's frames refuse navigator.clipboard. */
   writeClipboard(text) {
     this.pendingCopy = text
     let copied = false
@@ -640,7 +640,7 @@ export class App {
     this.stopBusy(busy)
     this.renderMeta()
     const request = { suggestedName: name, mimeType: 'text/csv', data }
-    // Why: Unity opens its save dialog only within a click's activation, which a slow export outlives.
+    // Why: Border opens its save dialog only within a click's activation, which a slow export outlives.
     if (navigator.userActivation?.isActive === false) {
       this.offerSave(request)
       return
@@ -650,7 +650,7 @@ export class App {
 
   async saveAs(request) {
     try {
-      const result = await window.weunity.files.saveAs(request)
+      const result = await window.border.files.saveAs(request)
       if (result?.status === 'saved') this.toast(`Saved ${request.suggestedName}`, false)
     } catch (error) {
       if (error?.code !== 'cancelled') this.toast(error?.message ?? 'Couldn’t save the CSV.', true)
@@ -829,5 +829,5 @@ const hasFilter = (view) => Boolean(view.search.trim()) || Object.keys(view.filt
 const columnRange = (range) => Array.from({ length: range.c1 - range.c0 + 1 }, (_, index) => range.c0 + index)
 const safeFileName = (name) => name.replace(/[\\/:*?"<>|\u0000-\u001f]/g, '_').slice(0, 120) || 'export'
 
-/** Whether Unity offers its save dialog here: desktop isolated frames do. */
-export const canSaveFiles = () => typeof window.weunity?.files?.saveAs === 'function' && window.weunity.host?.has?.('files.saveAs') !== false
+/** Whether Border offers its save dialog here: desktop isolated frames do. */
+export const canSaveFiles = () => typeof window.border?.files?.saveAs === 'function' && window.border.host?.has?.('files.saveAs') !== false

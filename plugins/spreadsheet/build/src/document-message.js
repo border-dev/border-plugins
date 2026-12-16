@@ -1,7 +1,7 @@
 export const SPREADSHEET_FILE_TYPES = new Set(['xlsx', 'xlsm', 'xlsb', 'xls', 'ods'])
 
 /**
- * The bytes and version of a document from `weunity.document`, or null for anything else (including
+ * The bytes and version of a document from `border.document`, or null for anything else (including
  * text documents).
  */
 export function parseDocument(data) {

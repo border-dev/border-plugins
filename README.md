@@ -1,9 +1,9 @@
-# Unity Plugins
+# Border Plugins
 
-Official Unity plugin mirror, synchronized daily from pinned upstream releases.
+Official Border plugin mirror, synchronized daily from pinned upstream releases.
 
-- `unity-catalog.json`: complete v2 release catalog with converted commits and hashes.
-- `unity-marketplace.json`: valid v1 index using immutable root-export commits; no unsupported monorepo paths.
+- `border-catalog.json`: complete v2 release catalog with converted commits and hashes.
+- `border-marketplace.json`: valid v1 index using immutable root-export commits; no unsupported monorepo paths.
 - `kill-list.json`: converted upstream revocations.
 - `provenance.json` and `sync-report.json`: origin mapping, build evidence and exclusions.
 

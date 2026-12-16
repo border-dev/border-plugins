@@ -1,6 +1,6 @@
 # Building Word Document Viewer
 
-`../editor/index.html` is generated from the source here. Unity loads it in a sandboxed frame
+`../editor/index.html` is generated from the source here. Border loads it in a sandboxed frame
 with inline scripts/styles and data-URL images/fonts allowed; network, workers, and eval are
 blocked. Everything is bundled into one file, with no runtime downloads.
 
@@ -11,7 +11,7 @@ npm test
 ```
 
 Browser tests use the Chromium headless shell expected by `playwright-core`; install it with
-`npx playwright-core install chromium-headless-shell` if needed. The harness reproduces Unity's
+`npx playwright-core install chromium-headless-shell` if needed. The harness reproduces Border's
 opaque-origin `sandbox="allow-scripts"` frame, CSP, theme tokens, and document API. Tests cover
 page rendering, header/footer/table content, zoom/fit, bookmarks, link isolation, external
 rewrites, stale document versions, invalid files, encrypted/ZIP64 archives, size lies and bombs.
@@ -39,8 +39,8 @@ The renderer settings and archive inspector originate in
 notice included in the generated notices.
 
 The plugin API already reads binary documents locally and remotely, so no native IPC, host
-changes or broad capabilities are needed. The viewer only calls `weunity.document.onDidChange`.
-Unity handles saving and app shortcuts; the viewer sends no edits.
+changes or broad capabilities are needed. The viewer only calls `border.document.onDidChange`.
+Border handles saving and app shortcuts; the viewer sends no edits.
 
 Unlike the native PR, the sandbox cannot create workers or access a script-free nested frame
 with `allow-same-origin`. The archive guard instead yields between bounded inflate chunks and
@@ -57,4 +57,4 @@ CSP remains the network and script-policy boundary.
 | `src/archive-budget.js` | Entry/byte limits with actual bounded inflation before rendering |
 | `src/document-message.js` | Versioned byte-document validation and the input size cap |
 | `src/set-immediate.js`, `src/no-node-stream.js` | CSP-compatible browser shims for JSZip |
-| `test/harness.mjs`, `test/fixture.mjs` | Unity-like sandbox and synthetic Word documents |
+| `test/harness.mjs`, `test/fixture.mjs` | Border-like sandbox and synthetic Word documents |

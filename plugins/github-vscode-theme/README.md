@@ -1,4 +1,4 @@
-# GitHub Themes for Unity
+# GitHub Themes for Border
 
 - GitHub Light Default (light)
 - GitHub Light High Contrast (light)
@@ -11,4 +11,4 @@ Choose a theme under Settings → Appearance; its terminal colors are offered al
 ## Attribution
 
 Converted from the VS Code color theme [GitHub Theme](https://github.com/primer/github-vscode-theme) with `tools/import-vscode-theme` in
-[orbty-ai/unity-plugins](https://github.com/orbty-ai/unity-plugins). The upstream license notice is kept in [LICENSE](LICENSE).
+[border-dev/border-plugins](https://github.com/border-dev/border-plugins). The upstream license notice is kept in [LICENSE](LICENSE).

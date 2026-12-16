@@ -1,0 +1,34 @@
+{
+  "manifestVersion": 2,
+  "id": "border-minimal-icons",
+  "publisher": "border-dev",
+  "name": "Border Minimal Icons",
+  "version": "2.0.0",
+  "execution": "data",
+  "description": "A compact monochrome icon theme for common source files.",
+  "license": "MIT",
+  "repository": "https://github.com/border-dev/border-plugins/tree/main/plugins/minimal-icons",
+  "engines": {
+    "border": ">=1.4.245"
+  },
+  "contributes": {
+    "iconThemes": [
+      {
+        "id": "minimal",
+        "title": "Minimal",
+        "path": "icons/theme.json"
+      }
+    ]
+  },
+  "capabilities": [],
+  "cover": {
+    "path": "images/cover.png",
+    "alt": "Dark file explorer preview using Minimal icons."
+  },
+  "screenshots": [
+    {
+      "path": "images/explorer.png",
+      "alt": "Light file explorer preview using Minimal icons."
+    }
+  ]
+}

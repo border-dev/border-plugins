@@ -1,4 +1,4 @@
-// Unity custom editor for spreadsheets; it views only, with no cell editing yet. Unity posts the
+// Border custom editor for spreadsheets; it views only, with no cell editing yet. Border posts the
 // file's bytes; this frame parses them with SheetJS and shows every visible sheet in a virtualized
 // grid (see build/README.md).
 import { read } from 'xlsx'
@@ -260,7 +260,7 @@ function onTabsKeyDown(event) {
 ui.tabs.addEventListener('keydown', onTabsKeyDown)
 document.addEventListener('copy', onCopy)
 showMessage(MESSAGES.opening)
-window.weunity.document.onDidChange((doc) => {
+window.border.document.onDidChange((doc) => {
   const message = parseDocument(doc)
   if (message) receive(message)
 })

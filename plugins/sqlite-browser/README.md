@@ -1,9 +1,9 @@
-# SQLite Browser for Unity
+# SQLite Browser for Border
 
-Open SQLite databases in a Unity editor tab. Browse every table and view, run SQL queries, filter
-and sort by column, copy cells and rows, and export rows as CSV, without leaving Unity. It only
-reads: nothing in the database changes. Requires Unity 1.4.248 or later in the desktop app;
-elsewhere Unity opens the file in Source.
+Open SQLite databases in a Border editor tab. Browse every table and view, run SQL queries, filter
+and sort by column, copy cells and rows, and export rows as CSV, without leaving Border. It only
+reads: nothing in the database changes. Requires Border 1.4.248 or later in the desktop app;
+elsewhere Border opens the file in Source.
 
 ![The tracks table of a music database, sorted by length and filtered to lyrics containing "night", with the selected cell's full text below the grid](images/cover.png)
 
@@ -26,34 +26,34 @@ from the file explorer. To see the raw file instead, switch the tab to **Source*
 - **Copy:** click a cell, drag or Shift-click to select more, or click row numbers to select whole
   rows. ⌘C (Ctrl+C) copies the selection as tab-separated text that pastes into a spreadsheet;
   right-click for **Copy with column names** and **Copy rows**.
-- **Export CSV:** saves the rows on screen, with the current filters and sort, through Unity's save
+- **Export CSV:** saves the rows on screen, with the current filters and sort, through Border's save
   dialog (up to 64 MB).
 - **Cell values:** select a cell to see its full value below the grid. Long text wraps and binary
   values show as hex.
 - **Schema:** see the `CREATE` statement of every table, view, index and trigger.
 
-The browser follows your Unity theme and reloads when the file changes on disk.
+The browser follows your Border theme and reloads when the file changes on disk.
 
 ## Good to know
 
 - **Read-only.** Queries run on a copy of the file in memory with writes switched off, so
   `INSERT`, `UPDATE`, `DELETE` and `CREATE` fail with a message. To change data, use the `sqlite3`
-  command line or your app. Editing cells is not offered: Unity saves an editor's file by replacing
+  command line or your app. Editing cells is not offered: Border saves an editor's file by replacing
   it whole, and an app that has the database open (or changes still in its `-wal` or `-journal`
   file) would then lose writes or corrupt it, which this editor cannot detect.
-- **Files up to 64 MB.** That is the most Unity hands to a plugin editor.
+- **Files up to 64 MB.** That is the most Border hands to a plugin editor.
 - **Recent writes may be missing.** In a database that uses write-ahead logging, the newest changes
   can sit in a separate `-wal` file that this browser doesn't read; it shows a notice when that may
   be the case.
-- **No network.** The browser runs in Unity's isolated frame for plugin editors, with no network
+- **No network.** The browser runs in Border's isolated frame for plugin editors, with no network
   access, and reads the file with SQLite compiled to WebAssembly. Encrypted databases can't be
   opened.
 
 ## What is in this folder
 
-- `unity-plugin.json`: what Unity loads. The editor runs only in Unity's isolated editor frame
+- `border-plugin.json`: what Border loads. The editor runs only in Border's isolated editor frame
   (`"frame": "isolated"`), which can run WebAssembly and workers.
-- `editor/`: the built editor that Unity loads, `index.html` plus its code, its database worker and
+- `editor/`: the built editor that Border loads, `index.html` plus its code, its database worker and
   SQLite in `assets/`. Generated and committed: never edit it by hand.
 - `build/`: the source of `editor/`, the build recipe and the tests. See
   [build/README.md](build/README.md).
@@ -67,11 +67,11 @@ The browser follows your Unity theme and reloads when the file changes on disk.
 - Sort by any column, filter each column, and search all of them, in tables, views and query
   results.
 - Select ranges of cells or rows; copy as tab-separated text, with or without column names.
-- Export rows as CSV through Unity's save dialog.
+- Export rows as CSV through Border's save dialog.
 - Views show their rows, and generated columns their values: the file is now read by SQLite
   itself (compiled to WebAssembly), in a worker so a long query never freezes the tab.
-- Built from source in `build/`, with tests, on Unity's document session. Needs Unity 1.4.248 and
-  the desktop app; older Unity keeps 1.0.0.
+- Built from source in `build/`, with tests, on Border's document session. Needs Border 1.4.248 and
+  the desktop app; older Border keeps 1.0.0.
 
 ### 1.0.0
 

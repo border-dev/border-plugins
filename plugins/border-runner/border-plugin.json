@@ -1,0 +1,25 @@
+{
+  "manifestVersion": 2,
+  "id": "border-runner",
+  "publisher": "border-dev",
+  "name": "Border Run",
+  "version": "1.2.4",
+  "execution": "sandboxed-ui",
+  "description": "An offline endless runner in Border's sidebar, featuring the official Border app icon.",
+  "license": "MIT",
+  "repository": "https://github.com/border-dev/border-plugins/tree/main/plugins/border-runner",
+  "engines": {
+    "border": ">=1.4.245"
+  },
+  "contributes": {
+    "panels": [
+      {
+        "id": "runner",
+        "title": "Border Run",
+        "icon": "zap",
+        "entry": "panel/index.html"
+      }
+    ]
+  },
+  "capabilities": []
+}

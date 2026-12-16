@@ -207,7 +207,7 @@ export class SqliteEngine {
 
   /** Copies `relation`'s rows, filtered and sorted by `view`, into a temp table. */
   materialize(relation, view) {
-    const table = `unity_result_${this.nextId}`
+    const table = `border_result_${this.nextId}`
     const columns = relation.exprs.map((_, index) => `c${index}`)
     const where = whereClause(relation.exprs, view.filters, view.search)
     const order = orderClause(relation.exprs, view.sort, relation.tiebreak)
@@ -320,7 +320,7 @@ export class SqliteEngine {
       lines = []
       size += chunk.length
       if (size > maxBytes) {
-        throw new EngineError('too-large', `The CSV would be over ${Math.floor(maxBytes / 1048576)} MB, more than Unity can save from an editor. Filter the rows first.`)
+        throw new EngineError('too-large', `The CSV would be over ${Math.floor(maxBytes / 1048576)} MB, more than Border can save from an editor. Filter the rows first.`)
       }
       chunks.push(chunk)
     }
@@ -427,7 +427,7 @@ export class SqliteEngine {
   captureByStepping(body, columns) {
     this.readOnly()
     const rows = this.all(body)
-    const table = `unity_result_${this.nextId}`
+    const table = `border_result_${this.nextId}`
     const names = columns.map((_, index) => `c${index}`)
     this.writable(() => {
       this.db.run(`CREATE TEMP TABLE ${quoteId(table)} (label, ${names.join(', ')})`)

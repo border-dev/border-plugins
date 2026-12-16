@@ -1,8 +1,8 @@
-// The database's document sync (src/document-session.js) against Unity's real frame session, through
-// `mockEditorHost` from weunity/testing (vendored in ./unity-testing; see README.md).
+// The database's document sync (src/document-session.js) against Border's real frame session, through
+// `mockEditorHost` from border/testing (vendored in ./border-testing; see README.md).
 import assert from 'node:assert/strict'
 import { afterEach, test } from 'node:test'
-import { mockEditorHost } from './unity-testing/unity-testing.mjs'
+import { mockEditorHost } from './border-testing/border-testing.mjs'
 import { decodeDatabase, openDatabaseSession } from '../src/document-session.js'
 
 const file = (...bytes) => new Uint8Array(bytes)

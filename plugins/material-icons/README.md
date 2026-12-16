@@ -1,10 +1,10 @@
-# Material Icon Theme for Unity
+# Material Icon Theme for Border
 
-Colorful file icons from [Material Icon Theme](https://github.com/material-extensions/vscode-material-icon-theme) in Unity: about 470 file types and names, from TypeScript and Rust to Dockerfiles, lockfiles and CI configs.
+Colorful file icons from [Material Icon Theme](https://github.com/material-extensions/vscode-material-icon-theme) in Border: about 470 file types and names, from TypeScript and Rust to Dockerfiles, lockfiles and CI configs.
 
-![Material Icons in Unity's file explorer with a dark theme](../../assets/unity-material-icons/dark.png)
+![Material Icons in Border's file explorer with a dark theme](../../assets/border-material-icons/dark.png)
 
-![Material Icons (Light) with a light theme](../../assets/unity-material-icons/light.png)
+![Material Icons (Light) with a light theme](../../assets/border-material-icons/light.png)
 
 ## Use it
 
@@ -17,12 +17,12 @@ After installing it from **Settings → Plugins**, open **Settings → Appearanc
 
 ## How files are matched
 
-Unity looks up a file's exact name first (`package.json`, `Dockerfile`, `.gitignore`), then its longest known suffix (`.test.ts` before `.ts`). Names are matched without regard to case. Files with no match keep Unity's default file icon.
+Border looks up a file's exact name first (`package.json`, `Dockerfile`, `.gitignore`), then its longest known suffix (`.test.ts` before `.ts`). Names are matched without regard to case. Files with no match keep Border's default file icon.
 
 ## Differences from Material Icon Theme
 
-- **Folders use one icon.** Unity's icon themes don't have per-folder icons yet, so `src`, `test` and `.github` look like any other folder.
-- **A curated set.** Unity allows 512 mappings per icon theme, so this plugin covers the most common file names and extensions rather than all of Material's. A few of Material's icons are left out because they are drawn with SVG features Unity doesn't allow in icon files.
+- **Folders use one icon.** Border's icon themes don't have per-folder icons yet, so `src`, `test` and `.github` look like any other folder.
+- **A curated set.** Border allows 512 mappings per icon theme, so this plugin covers the most common file names and extensions rather than all of Material's. A few of Material's icons are left out because they are drawn with SVG features Border doesn't allow in icon files.
 
 ## Rebuilding
 
@@ -30,4 +30,4 @@ The icon themes are generated from a Material Icon Theme release by [`material-i
 
 ## License
 
-An unofficial Unity port of [Material Icon Theme](https://github.com/material-extensions/vscode-material-icon-theme). MIT. Icons © Material Extensions; see [LICENSE](LICENSE) and [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt).
+An unofficial Border port of [Material Icon Theme](https://github.com/material-extensions/vscode-material-icon-theme). MIT. Icons © Material Extensions; see [LICENSE](LICENSE) and [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt).

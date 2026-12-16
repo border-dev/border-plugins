@@ -1,18 +1,18 @@
-// A stand-in for Unity's custom editor host: the same shell (CSP, design tokens, html class, and the
-// part of `window.weunity` this editor uses) in an opaque-origin `sandbox="allow-scripts"` srcdoc
-// frame, served from a secure origin like Unity's renderer. The host records every edit, answers it
-// the way Unity does (a stale baseVersion is a conflict), and can ask the frame to flush.
+// A stand-in for Border's custom editor host: the same shell (CSP, design tokens, html class, and the
+// part of `window.border` this editor uses) in an opaque-origin `sandbox="allow-scripts"` srcdoc
+// frame, served from a secure origin like Border's renderer. The host records every edit, answers it
+// the way Border does (a stale baseVersion is a conflict), and can ask the frame to flush.
 import { chromium } from 'playwright-core'
 import { readFileSync } from 'node:fs'
 import path from 'node:path'
 import { fitView, toStage } from '../src/view.js'
-import { UNITY_DOCUMENT_SCRIPT } from './unity-frame/document-script.mjs'
+import { BORDER_DOCUMENT_SCRIPT } from './border-frame/document-script.mjs'
 import { readMarkup } from '../src/container.js'
 
 const HERE = import.meta.dirname
 export const EDITOR_HTML = readFileSync(path.resolve(HERE, '..', '..', 'editor', 'index.html'), 'utf8')
 
-// Same as PLUGIN_PANEL_CSP in Unity's src/shared/plugins/frames/plugin-panel-shell.ts.
+// Same as PLUGIN_PANEL_CSP in Border's src/shared/plugins/frames/plugin-panel-shell.ts.
 const CSP =
   "default-src 'none'; connect-src 'none'; script-src 'unsafe-inline'; " +
   "style-src 'unsafe-inline'; img-src data:; font-src data:; base-uri 'none'; form-action 'none'"
@@ -28,10 +28,10 @@ const TOKENS = {
   }
 }
 
-// The editor half of Unity's frame shell (plugin-panel-shell.ts): the envelope, `hello`, and the
-// real `weunity.document` with `session()` from ./unity-frame/document-script.mjs. `files.saveAs` is
-// offered only when a test asks for it, as Unity offers it only to desktop frames.
-const UNITY_SHIM = (files) => `;(function (C) {
+// The editor half of Border's frame shell (plugin-panel-shell.ts): the envelope, `hello`, and the
+// real `border.document` with `session()` from ./border-frame/document-script.mjs. `files.saveAs` is
+// offered only when a test asks for it, as Border offers it only to desktop frames.
+const BORDER_SHIM = (files) => `;(function (C) {
   var E = C.events
   var parent = window.parent
   var listeners = new Map()
@@ -41,7 +41,7 @@ const UNITY_SHIM = (files) => `;(function (C) {
   var waiting = []
   var helloSeen = false
   var starting = []
-  function post(message) { parent.postMessage(Object.assign({ weunity: 1 }, message), '*') }
+  function post(message) { parent.postMessage(Object.assign({ border: 1 }, message), '*') }
   function on(name, fn) {
     var set = listeners.get(name) || new Set()
     listeners.set(name, set)
@@ -64,8 +64,8 @@ const UNITY_SHIM = (files) => `;(function (C) {
       post({ kind: 'req', id: id, method: method, params: params })
     })
   }
-  var weunity = { on: on }
-  if (C.files) weunity.files = Object.freeze({
+  var border = { on: on }
+  if (C.files) border.files = Object.freeze({
     saveAs: function (options) {
       if (!navigator.userActivation.isActive) {
         var e = new Error('files.saveAs needs a click or key press in the frame'); e.code = 'not_permitted'
@@ -74,11 +74,11 @@ const UNITY_SHIM = (files) => `;(function (C) {
       return call('files.saveAs', { suggestedName: options.suggestedName, mimeType: options.mimeType, data: options.data })
     }
   })
-${UNITY_DOCUMENT_SCRIPT}
-  window.weunity = Object.freeze(weunity)
+${BORDER_DOCUMENT_SCRIPT}
+  window.border = Object.freeze(border)
   window.addEventListener('message', function (event) {
     var m = event.data
-    if (event.source !== parent || !m || m.weunity !== 1) return
+    if (event.source !== parent || !m || m.border !== 1) return
     if (m.kind === 'res') { var settle = pending.get(m.id); if (settle) { pending.delete(m.id); settle(m) } }
     else if (m.kind === 'evt' && m.event === E.hello) { helloSeen = true; start() }
     else if (m.kind === 'evt' && m.event === E.editorDocument) {
@@ -99,12 +99,12 @@ ${UNITY_DOCUMENT_SCRIPT}
 })})`
 
 export function frameDocument(theme = 'light', html = EDITOR_HTML, { files = false } = {}) {
-  const tokens = Object.entries(TOKENS[theme]).map(([name, value]) => `--unity-${name}:${value};`).join('')
+  const tokens = Object.entries(TOKENS[theme]).map(([name, value]) => `--border-${name}:${value};`).join('')
   return (
     `<!doctype html>\n<html class="${theme}">\n<head>\n<meta charset="utf-8">\n` +
     `<meta http-equiv="Content-Security-Policy" content="${CSP}">\n` +
-    `<style id="unity-design-tokens">:root{${tokens}}</style>\n` +
-    `<script>${UNITY_SHIM(files)}</script>\n</head>\n${html}`
+    `<style id="border-design-tokens">:root{${tokens}}</style>\n` +
+    `<script>${BORDER_SHIM(files)}</script>\n</head>\n${html}`
   )
 }
 
@@ -123,11 +123,11 @@ window.addEventListener('message', (event) => {
   const m = event.data
   if (m && m.event === 'ready') {
     window.__readyCount++
-    frame().postMessage({ weunity: 1, kind: 'evt', event: 'hello', payload: { protocol: 1, surface: 'editor', theme: { colorScheme: 'light', tokens: '' } } }, '*')
+    frame().postMessage({ border: 1, kind: 'evt', event: 'hello', payload: { protocol: 1, surface: 'editor', theme: { colorScheme: 'light', tokens: '' } } }, '*')
   }
   if (m && m.kind === 'req' && m.method === 'files.saveAs') {
     window.__saved.push(new Uint8Array(m.params.data))
-    frame().postMessage({ weunity: 1, kind: 'res', id: m.id, result: { status: 'saved' } }, '*')
+    frame().postMessage({ border: 1, kind: 'res', id: m.id, result: { status: 'saved' } }, '*')
   }
   if (m && m.kind === 'req' && m.method === 'editor.applyEdit') {
     const { baseVersion, content } = m.params
@@ -137,7 +137,7 @@ window.addEventListener('message', (event) => {
       window.__edits.push({ baseVersion, bytes: new Uint8Array(content.bytes) })
       if (window.__echoEdits) window.__postBytes(new Uint8Array(content.bytes))
     }
-    frame().postMessage(error ? { weunity: 1, kind: 'res', id: m.id, error } : { weunity: 1, kind: 'res', id: m.id, result: null }, '*')
+    frame().postMessage(error ? { border: 1, kind: 'res', id: m.id, error } : { border: 1, kind: 'res', id: m.id, result: null }, '*')
   }
   if (m && m.kind === 'res' && flushes.has(m.id)) { flushes.get(m.id)(m.error ?? null); flushes.delete(m.id) }
 })
@@ -151,19 +151,19 @@ window.__postBytes = (bytes, { fileType = 'png', readOnly = false, version = ++w
   const copy = bytes.slice().buffer
   const payload = { version, readOnly, fileType, content: { kind: 'bytes', bytes: copy } }
   if (ancestor) payload.ancestor = { kind: 'bytes', bytes: ancestor.slice().buffer }
-  frame().postMessage({ weunity: 1, kind: 'evt', event: 'editor.document', payload }, '*')
+  frame().postMessage({ border: 1, kind: 'evt', event: 'editor.document', payload }, '*')
 }
 window.__flush = () => new Promise((resolve) => {
   const id = nextFlush++
   flushes.set(id, resolve)
-  frame().postMessage({ weunity: 1, kind: 'req', id, method: 'editor.flush', params: {} }, '*')
+  frame().postMessage({ border: 1, kind: 'req', id, method: 'editor.flush', params: {} }, '*')
 })
 window.__theme = (colorScheme) => {
-  frame().postMessage({ weunity: 1, kind: 'evt', event: 'theme', payload: { colorScheme } }, '*')
+  frame().postMessage({ border: 1, kind: 'evt', event: 'theme', payload: { colorScheme } }, '*')
 }
 </script></body></html>`
 
-const ORIGIN = 'https://weunity.test'
+const ORIGIN = 'https://border.test'
 export const toBase64 = (bytes) => Buffer.from(bytes.buffer, bytes.byteOffset, bytes.byteLength).toString('base64')
 export const fromBase64 = (base64) => new Uint8Array(Buffer.from(base64, 'base64'))
 /** Posts a document to the editor without waiting for it to show. */
@@ -198,7 +198,7 @@ export async function openEditor(browser, { theme = 'light', width = 1200, heigh
   await page.evaluate(
     ([srcdoc, allow]) => {
       const frame = document.getElementById('editor')
-      // Unity's editor iframe has no allow attribute today; this checks Copy once it grants one.
+      // Border's editor iframe has no allow attribute today; this checks Copy once it grants one.
       if (allow) frame.allow = 'clipboard-write'
       frame.srcdoc = srcdoc
     },
@@ -266,7 +266,7 @@ const PENDING_NOTE = Buffer.from('image-markup: an edit is still being encoded')
 export const isPending = (bytes) =>
   Buffer.from(bytes.buffer, bytes.byteOffset, bytes.byteLength).includes(PENDING_NOTE) || readMarkup(bytes)?.scene.redraw === true
 
-/** The encoded edits Unity has received, as Uint8Arrays; `{ pending: true }` includes the stand-ins. */
+/** The encoded edits Border has received, as Uint8Arrays; `{ pending: true }` includes the stand-ins. */
 export async function edits(page, { pending = false } = {}) {
   const all = (await page.evaluate(() => window.__edits.map((edit) => window.__toBase64(edit.bytes)))).map(fromBase64)
   return pending ? all : all.filter((bytes) => !isPending(bytes))

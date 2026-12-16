@@ -1,13 +1,13 @@
 # Spreadsheet Viewer
 
-Opens Excel and OpenDocument spreadsheets in Unity's editor for viewing: `.xlsx`, `.xlsm`, `.xlsb`,
+Opens Excel and OpenDocument spreadsheets in Border's editor for viewing: `.xlsx`, `.xlsm`, `.xlsb`,
 `.xls` and `.ods`. Every visible sheet gets a tab along the bottom, and the grid shows each cell as
 the file formats it — currency, percentages, dates, errors such as `#DIV/0!` — with merged cells
 drawn as one. The bar above the grid shows the selected cell's address, its value, its formula and,
 when it differs from what is displayed, the value stored in the file. The status bar shows the
 sheet's size and, for a selection, its count, sum and average.
 
-CSV and TSV files are not handled here: Unity opens those in its own editable table view.
+CSV and TSV files are not handled here: Border opens those in its own editable table view.
 
 ## Keyboard
 
@@ -42,7 +42,7 @@ as they are displayed, not as raw numbers.
 - **Cell data only.** Charts, images, comments, conditional formatting, fonts, colours and borders
   are not shown. Chart sheets say so; hidden sheets are left out (the tab bar counts them), and
   hidden rows and columns stay hidden.
-- **Size.** Unity opens files of up to 64 MiB. Zip-based workbooks (`.xlsx`, `.xlsm`, `.xlsb`,
+- **Size.** Border opens files of up to 64 MiB. Zip-based workbooks (`.xlsx`, `.xlsm`, `.xlsb`,
   `.ods`) are also refused if their contents expand past 256 MB or 4,000 parts, so a damaged or
   hostile file cannot exhaust memory.
 - **Encrypted workbooks** (password to open) are not supported; a password that only protects
@@ -50,7 +50,7 @@ as they are displayed, not as raw numbers.
 - Old `.xls` files that use a non-Western code page (BIFF5 and earlier) may show garbled text;
   `.xls` files from Excel 97 and later are fine.
 
-The viewer runs in Unity's sandboxed editor frame.
+The viewer runs in Border's sandboxed editor frame.
 
 ## Licence
 

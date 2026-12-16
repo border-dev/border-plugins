@@ -1,5 +1,5 @@
-// A stand-in for Unity's custom editor host: the same shell (CSP, design tokens, html class, and the
-// part of `window.weunity` this viewer uses) in a sandboxed srcdoc frame, posting the file's bytes once
+// A stand-in for Border's custom editor host: the same shell (CSP, design tokens, html class, and the
+// part of `window.border` this viewer uses) in a sandboxed srcdoc frame, posting the file's bytes once
 // the editor is ready. Headless Chromium only.
 import { chromium } from 'playwright-core'
 import { readFileSync } from 'node:fs'
@@ -8,12 +8,12 @@ import path from 'node:path'
 const HERE = import.meta.dirname
 export const EDITOR_HTML = readFileSync(path.resolve(HERE, '..', '..', 'editor', 'index.html'), 'utf8')
 
-// Same as PLUGIN_PANEL_CSP in Unity's src/shared/plugins/plugin-panel-shell.ts.
+// Same as PLUGIN_PANEL_CSP in Border's src/shared/plugins/plugin-panel-shell.ts.
 const CSP =
   "default-src 'none'; connect-src 'none'; script-src 'unsafe-inline'; " +
   "style-src 'unsafe-inline'; img-src data:; font-src data:; base-uri 'none'; form-action 'none'"
 
-// Unity's light and dark tokens from src/renderer/src/assets/main.css.
+// Border's light and dark tokens from src/renderer/src/assets/main.css.
 const TOKENS = {
   light: {
     background: '#fff', foreground: '#0a0a0a', card: '#fff', 'card-foreground': '#0a0a0a', popover: '#fff',
@@ -31,18 +31,18 @@ const TOKENS = {
   }
 }
 
-// The document half of Unity's frame API; the real one is in Unity's plugin-panel-shell.ts.
-const UNITY_SHIM = `(function () {
+// The document half of Border's frame API; the real one is in Border's plugin-panel-shell.ts.
+const BORDER_SHIM = `(function () {
   var listeners = []
-  var post = function (message) { window.parent.postMessage(Object.assign({ weunity: 1 }, message), '*') }
-  window.weunity = Object.freeze({
+  var post = function (message) { window.parent.postMessage(Object.assign({ border: 1 }, message), '*') }
+  window.border = Object.freeze({
     document: Object.freeze({
       onDidChange: function (fn) { listeners.push(fn); return { dispose: function () {} } }
     })
   })
   window.addEventListener('message', function (event) {
     var m = event.data
-    if (event.source !== window.parent || !m || m.weunity !== 1 || m.kind !== 'evt') return
+    if (event.source !== window.parent || !m || m.border !== 1 || m.kind !== 'evt') return
     if (m.event === 'ping') post({ kind: 'evt', event: 'pong', payload: m.payload })
     if (m.event === 'editor.document') listeners.forEach(function (fn) { fn(m.payload) })
   })
@@ -50,12 +50,12 @@ const UNITY_SHIM = `(function () {
 })()`
 
 export function frameDocument(theme = 'light', html = EDITOR_HTML) {
-  const tokens = Object.entries(TOKENS[theme]).map(([name, value]) => `--unity-${name}:${value};`).join('')
+  const tokens = Object.entries(TOKENS[theme]).map(([name, value]) => `--border-${name}:${value};`).join('')
   return (
     `<!doctype html>\n<html class="${theme}">\n<head>\n<meta charset="utf-8">\n` +
     `<meta http-equiv="Content-Security-Policy" content="${CSP}">\n` +
-    `<style id="unity-design-tokens">:root{${tokens}}</style>\n` +
-    `<script>${UNITY_SHIM}</script>\n</head>\n${html}`
+    `<style id="border-design-tokens">:root{${tokens}}</style>\n` +
+    `<script>${BORDER_SHIM}</script>\n</head>\n${html}`
   )
 }
 
@@ -69,7 +69,7 @@ window.addEventListener('message', (event) => {
   if (event.data && event.data.event === 'ready') window.__readyCount++
 })
 window.__post = (payload) => document.getElementById('editor').contentWindow.postMessage(
-  { weunity: 1, kind: 'evt', event: 'editor.document', payload },
+  { border: 1, kind: 'evt', event: 'editor.document', payload },
   '*'
 )
 window.__version = 0
@@ -79,7 +79,7 @@ window.__postBytes = (base64, fileType, version = ++window.__version) => {
   for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i)
   const sentAt = Date.now()
   document.getElementById('editor').contentWindow.postMessage(
-    { weunity: 1, kind: 'evt', event: 'editor.document', payload: { version, readOnly: true, fileType, content: { kind: 'bytes', bytes: bytes.buffer } } },
+    { border: 1, kind: 'evt', event: 'editor.document', payload: { version, readOnly: true, fileType, content: { kind: 'bytes', bytes: bytes.buffer } } },
     '*',
     [bytes.buffer]
   )

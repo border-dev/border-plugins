@@ -1,0 +1,29 @@
+{
+  "manifestVersion": 2,
+  "id": "border-docx",
+  "publisher": "border-dev",
+  "name": "Word Document Viewer",
+  "version": "1.0.1-unity.1",
+  "execution": "sandboxed-ui",
+  "description": "Preview Word (.docx) documents as read-only pages in Border, with headers, footers, images and zoom controls.",
+  "license": "MIT",
+  "repository": "https://github.com/border-dev/border-plugins/tree/main/plugins/docx",
+  "engines": {
+    "border": ">=1.4.245"
+  },
+  "contributes": {
+    "customEditors": [
+      {
+        "id": "docx",
+        "title": "Word Preview",
+        "extensions": [
+          ".docx"
+        ],
+        "entry": "editor/index.html",
+        "priority": "default",
+        "contentKind": "bytes"
+      }
+    ]
+  },
+  "capabilities": []
+}

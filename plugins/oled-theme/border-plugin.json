@@ -1,0 +1,46 @@
+{
+  "manifestVersion": 2,
+  "id": "border-oled-theme",
+  "publisher": "border-dev",
+  "name": "Border OLED",
+  "version": "1.1.1",
+  "execution": "data",
+  "description": "A true-black dark theme and terminal theme for OLED displays.",
+  "license": "MIT",
+  "repository": "https://github.com/border-dev/border-plugins/tree/main/plugins/oled-theme",
+  "engines": {
+    "border": ">=1.4.245"
+  },
+  "contributes": {
+    "themes": [
+      {
+        "id": "oled",
+        "title": "Border OLED",
+        "path": "themes/oled.json"
+      }
+    ],
+    "terminalThemes": [
+      {
+        "id": "oled-terminal",
+        "title": "Border OLED",
+        "path": "terminal/oled-terminal.json"
+      }
+    ]
+  },
+  "capabilities": [],
+  "cover": {
+    "path": "images/cover.png",
+    "alt": "The word OLED in large white letters on true black, mirrored below in a fading reflection"
+  },
+  "screenshots": [
+    {
+      "path": "images/workspace.png",
+      "alt": "Border OLED on the editor, terminal and file tree, separated by thin dark grey lines",
+      "caption": "Editor and terminal"
+    },
+    {
+      "path": "images/palette.png",
+      "alt": "Preview of the Border OLED theme with a file tree and highlighted TypeScript sample and terminal color palette."
+    }
+  ]
+}

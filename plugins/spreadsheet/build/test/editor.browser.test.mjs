@@ -1,4 +1,4 @@
-// Opens the built editor/index.html in headless Chromium inside a Unity-like sandboxed frame.
+// Opens the built editor/index.html in headless Chromium inside a Border-like sandboxed frame.
 // Run `node build.mjs` first. Screenshots go to $SPREADSHEET_SCREENSHOTS when it is set.
 import { after, before, describe, test } from 'node:test'
 import assert from 'node:assert/strict'
@@ -269,7 +269,7 @@ describe('other formats and failures', () => {
 })
 
 describe('dark theme', () => {
-  test('follows the Unity dark tokens', async () => {
+  test('follows the Border dark tokens', async () => {
     const { page, frame, errors } = await openEditor(browser, { theme: 'dark' })
     await postFile(page, frame, fixture('multi-sheet.xlsx'), 'xlsx')
     const colors = await frame.evaluate(() => ({

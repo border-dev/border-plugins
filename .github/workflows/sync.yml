@@ -20,7 +20,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   sync:
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-2vcpu-ubuntu-2404
     outputs:
       pending: ${{ steps.pending.outputs.keys }}
       catalog_head: ${{ steps.export.outputs.head }}
@@ -35,8 +35,8 @@ jobs:
       - run: sudo apt-get update && sudo apt-get install -y tesseract-ocr
       - name: Configure commits
         run: |
-          git config user.name 'Unity Plugin Sync'
-          git config user.email 'unity-plugin-sync@users.noreply.github.com'
+          git config user.name 'Border Plugin Sync'
+          git config user.email 'border-plugin-sync@users.noreply.github.com'
       - name: Verify generated contracts
         run: node scripts/check-vendor.mjs
       - name: Prove build sandbox
@@ -46,9 +46,9 @@ jobs:
         run: node --test --test-timeout=120000 scripts/sync-fixture.test.mjs scripts/sync-patch-fixture.test.mjs
       - name: Convert pinned releases
         env:
-          UNITY_SYNC_PENDING_OUT: ${{ runner.temp }}/pending-releases.json
+          BORDER_SYNC_PENDING_OUT: ${{ runner.temp }}/pending-releases.json
         run: node scripts/sync.mjs
-      - name: Validate published pins with real Unity installer
+      - name: Validate published pins with real Border installer
         run: node scripts/validate.mjs
       - name: Prove sync idempotence
         run: |
@@ -97,7 +97,7 @@ jobs:
   pending:
     needs: sync
     if: needs.sync.outputs.pending != '[]'
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-2vcpu-ubuntu-2404
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -109,8 +109,8 @@ jobs:
       - run: sudo apt-get update && sudo apt-get install -y tesseract-ocr
       - name: Configure commits
         run: |
-          git config user.name 'Unity Plugin Sync'
-          git config user.email 'unity-plugin-sync@users.noreply.github.com'
+          git config user.name 'Border Plugin Sync'
+          git config user.email 'border-plugin-sync@users.noreply.github.com'
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
           name: validated-catalog
@@ -134,7 +134,7 @@ jobs:
           for key in $(node -e 'for (const k of JSON.parse(process.env.KEYS)) console.log(k)'); do
             git checkout -q --detach "$base"; git clean -qfdx -e node_modules
             dir="$out/${key/@/-}"; mkdir -p "$dir"
-            if UNITY_SYNC_ADMIT="$key" node scripts/sync.mjs \
+            if BORDER_SYNC_ADMIT="$key" node scripts/sync.mjs \
               && node scripts/validate.mjs \
               && REVIEW_ADMIT="$key" REVIEW_EVIDENCE_OUT="$dir/evidence.json" node scripts/review-evidence.mjs > "$dir/review.log" \
               && node -e 'const [f,k,o]=process.argv.slice(1);const r=require(f).releases.find(x=>x.key===k);if(!r)process.exit(1);require("fs").writeFileSync(o,JSON.stringify(r,null,2)+"\n")' /tmp/pending-records/pending-releases.json "$key" "$dir/record.json" \
@@ -160,7 +160,7 @@ jobs:
   publish:
     needs: sync
     if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || inputs.dry_run == false)
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-2vcpu-ubuntu-2404
     permissions:
       contents: write
     steps:

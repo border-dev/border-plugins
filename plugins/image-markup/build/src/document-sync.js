@@ -1,4 +1,4 @@
-// The image's document sync, on Unity's `weunity.document.session()`: Unity keeps the buffer, dirty
+// The image's document sync, on Border's `border.document.session()`: Border keeps the buffer, dirty
 // state, saving and flushes; this file says how a file is read, written and merged.
 //
 // A value is { file, format, original, shapes, hadMarkup, size?, stale?, pending?, redraw? }: `file` is the
@@ -48,7 +48,7 @@ const shapeKey = (shape) => JSON.stringify(serializeScene([shape], 0, 0).shapes[
  * markup gets the markup moved onto its new image, not dropped.
  */
 export function mergeImages(base, outside, mine) {
-  // Unity sent back what this editor already had (say, its own edit, saved): nothing to merge.
+  // Border sent back what this editor already had (say, its own edit, saved): nothing to merge.
   if (sameFile(base, outside)) return mine
   const baseKeys = new Set(base.shapes.map(shapeKey))
   const mineKeys = new Set(mine.shapes.map(shapeKey))
@@ -65,9 +65,9 @@ export function mergeImages(base, outside, mine) {
 /** Whether two values save as the same file. */
 export const sameFile = (a, b) => a === b || sameBytes(a.file, b.file)
 
-/** Unity's document session for an image. */
+/** Border's document session for an image. */
 export function openImageSession() {
-  return globalThis.weunity.document.session({
+  return globalThis.border.document.session({
     decode: decodeImage,
     encode: encodeImage,
     merge: mergeImages,

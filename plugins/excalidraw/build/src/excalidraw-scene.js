@@ -19,7 +19,7 @@ export function parseExcalidrawScene(text) {
   return { data, source: typeof data.source === 'string' ? data.source : undefined }
 }
 
-/** Restores the file's original `source` so saving from Unity does not rewrite it. */
+/** Restores the file's original `source` so saving from Border does not rewrite it. */
 export function withExcalidrawSceneSource(json, source) {
   if (source === undefined) {
     return json

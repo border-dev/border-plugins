@@ -1,7 +1,7 @@
 # Building the SQLite Browser editor
 
-`../editor/` is generated: the editor for Unity's isolated editor frame, a page of its own at
-`unity-plugin-frame://<key>/editor/index.html`. It may load the plugin's own files, compile
+`../editor/` is generated: the editor for Border's isolated editor frame, a page of its own at
+`border-plugin-frame://<key>/editor/index.html`. It may load the plugin's own files, compile
 WebAssembly and start workers; every request outside the plugin's files is refused. The manifest's
 `"frame": "isolated"` keeps it there: browser clients, and desktop with isolated frames switched
 off, open the file in Source instead.
@@ -48,35 +48,35 @@ own temp tables, and then runs a query only as a subquery (`INSERT INTO temp… 
 stepped with `query_only` on and its rows copied after. `PRAGMA query_only = 0` in a script does
 not help: it is switched back on before each statement.
 
-Cell editing is left out on purpose. Unity saves a bytes editor by replacing the whole file, and it
+Cell editing is left out on purpose. Border saves a bytes editor by replacing the whole file, and it
 refuses a save when the file changed since it was read. That does not cover SQLite: an app with the
 database open keeps writing to the file it opened (the replaced one), and a `-wal` or hot
 `-journal` file next to it would be applied to the new file and corrupt it. The editor gets only
 the document's bytes, so it cannot see those files or the app's locks.
 
-## Talking to Unity
+## Talking to Border
 
-- `weunity.document.session({ decode, encode })` (`src/document-session.js`) with `contentKind:
-  "bytes"`. It resolves once Unity's hello brought the theme, so the page starts then. The editor
+- `border.document.session({ decode, encode })` (`src/document-session.js`) with `contentKind:
+  "bytes"`. It resolves once Border's hello brought the theme, so the page starts then. The editor
   never calls `change`, so the tab never turns dirty; `onReplace` brings each outside write, and
   the page opens it again, keeping the selected table with its sort and filters.
-- `weunity.files.saveAs({ suggestedName, mimeType, data })`: Export CSV. It needs the click's
+- `border.files.saveAs({ suggestedName, mimeType, data })`: Export CSV. It needs the click's
   activation; when the export outlasts it, a "Save…" button asks for a new click.
-- Unity's frames refuse `navigator.clipboard`, so copying goes through the copy event: ⌘C copies
+- Border's frames refuse `navigator.clipboard`, so copying goes through the copy event: ⌘C copies
   rows already loaded at once; anything larger is read from the worker first and copied with
   `document.execCommand('copy')` while the key press's activation lasts.
 
 ## Tests
 
-`npm test` runs `test/*.test.mjs` with Node's test runner (`weunity plugin test` runs them too).
+`npm test` runs `test/*.test.mjs` with Node's test runner (`border plugin test` runs them too).
 `test/sqlite-engine.test.mjs` runs the engine on the bundled WebAssembly SQLite;
-`test/document-session.test.mjs` drives the document sync against Unity's real frame session
-through `mockEditorHost` from `weunity/testing`, vendored in `test/unity-testing/` (copy
-`unity-testing.mjs` and `unity-runtime.mjs` from Unity's `resources/plugins/declarative/`, or from
-`weunity plugin types`, to update it).
+`test/document-session.test.mjs` drives the document sync against Border's real frame session
+through `mockEditorHost` from `border/testing`, vendored in `test/border-testing/` (copy
+`border-testing.mjs` and `border-runtime.mjs` from Border's `resources/plugins/declarative/`, or from
+`border plugin types`, to update it).
 
 ## Compatibility
 
-`engines.weunity` is 1.4.248, the first release with the document session and `"frame": "isolated"`.
-`unity-catalog.json` keeps 1.0.0 listed beneath 2.0.0, so older Unity still installs the version
+`engines.border` is 1.4.248, the first release with the document session and `"frame": "isolated"`.
+`border-catalog.json` keeps 1.0.0 listed beneath 2.0.0, so older Border still installs the version
 that runs in either frame.

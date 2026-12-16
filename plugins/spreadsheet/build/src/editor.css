@@ -1,30 +1,30 @@
 :root {
-  --bg: var(--unity-background, #ffffff);
-  --fg: var(--unity-foreground, #0a0a0a);
-  --muted: var(--unity-muted, #f5f5f5);
-  --muted-fg: var(--unity-muted-foreground, #737373);
-  --accent: var(--unity-accent, #f5f5f5);
-  --accent-fg: var(--unity-accent-foreground, #171717);
-  --border: var(--unity-border, #e5e5e5);
-  --primary: var(--unity-primary, #171717);
-  --ring: var(--unity-ring, #a3a3a3);
-  --destructive: var(--unity-destructive, #dc2626);
-  --radius: var(--unity-radius, 6px);
+  --bg: var(--border-background, #ffffff);
+  --fg: var(--border-foreground, #0a0a0a);
+  --muted: var(--border-muted, #f5f5f5);
+  --muted-fg: var(--border-muted-foreground, #737373);
+  --accent: var(--border-accent, #f5f5f5);
+  --accent-fg: var(--border-accent-foreground, #171717);
+  --border: var(--border-border, #e5e5e5);
+  --primary: var(--border-primary, #171717);
+  --ring: var(--border-ring, #a3a3a3);
+  --destructive: var(--border-destructive, #dc2626);
+  --radius: var(--border-radius, 6px);
   --ui-font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --mono-font: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   color-scheme: light;
 }
 :root.dark {
-  --bg: var(--unity-background, #0a0a0a);
-  --fg: var(--unity-foreground, #fafafa);
-  --muted: var(--unity-muted, #262626);
-  --muted-fg: var(--unity-muted-foreground, #a3a3a3);
-  --accent: var(--unity-accent, #262626);
-  --accent-fg: var(--unity-accent-foreground, #fafafa);
-  --border: var(--unity-border, #2e2e2e);
-  --primary: var(--unity-primary, #fafafa);
-  --ring: var(--unity-ring, #737373);
-  --destructive: var(--unity-destructive, #f87171);
+  --bg: var(--border-background, #0a0a0a);
+  --fg: var(--border-foreground, #fafafa);
+  --muted: var(--border-muted, #262626);
+  --muted-fg: var(--border-muted-foreground, #a3a3a3);
+  --accent: var(--border-accent, #262626);
+  --accent-fg: var(--border-accent-foreground, #fafafa);
+  --border: var(--border-border, #2e2e2e);
+  --primary: var(--border-primary, #fafafa);
+  --ring: var(--border-ring, #737373);
+  --destructive: var(--border-destructive, #f87171);
   color-scheme: dark;
 }
 html, body { height: 100%; margin: 0; overflow: hidden; }

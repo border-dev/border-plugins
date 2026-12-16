@@ -1,5 +1,5 @@
-// Entry of editor/index.html. Starts the worker, then the document session: it resolves once Unity's
-// hello brought the theme, so a dark Unity never shows a light page.
+// Entry of editor/index.html. Starts the worker, then the document session: it resolves once Border's
+// hello brought the theme, so a dark Border never shows a light page.
 import { App } from './app.js'
 import { openDatabaseSession } from './document-session.js'
 import { SqliteClient } from './sqlite-client.js'
@@ -8,11 +8,11 @@ import { SqliteClient } from './sqlite-client.js'
 const client = new SqliteClient(new URL(`./${WORKER_FILE}`, import.meta.url))
 const app = new App(client)
 
-if (typeof window.weunity?.document?.session === 'function') {
+if (typeof window.border?.document?.session === 'function') {
   openDatabaseSession().then((doc) => {
     app.load(doc.value)
     doc.onReplace((value) => app.load(value))
   })
 } else {
-  app.showMessage('Can’t show this file', 'SQLite Browser needs Unity 1.4.248 or later.', 'Update Unity, then reopen the file.')
+  app.showMessage('Can’t show this file', 'SQLite Browser needs Border 1.4.248 or later.', 'Update Border, then reopen the file.')
 }

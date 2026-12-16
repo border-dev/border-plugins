@@ -1,4 +1,4 @@
-# Tokyo Night for Unity
+# Tokyo Night for Border
 
 - Tokyo Night (dark)
 - Tokyo Night Storm (dark)
@@ -9,4 +9,4 @@ Choose a theme under Settings → Appearance; its terminal colors are offered al
 ## Attribution
 
 Converted from the VS Code color theme [Tokyo Night](https://github.com/enkia/tokyo-night-vscode-theme) with `tools/import-vscode-theme` in
-[orbty-ai/unity-plugins](https://github.com/orbty-ai/unity-plugins). The upstream license notice is kept in [LICENSE](LICENSE).
+[border-dev/border-plugins](https://github.com/border-dev/border-plugins). The upstream license notice is kept in [LICENSE](LICENSE).

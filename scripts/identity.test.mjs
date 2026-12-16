@@ -63,40 +63,40 @@ test("SCOPE: no script that imports the identity redeclares its binding (a shado
 test("PRESET: the current identities give exactly the names the scripts used as literals", () => {
   const n = loadMirrorNames();
   const expected = {
-    manifest: "unity-plugin.json",
+    manifest: "border-plugin.json",
     originManifest: "orca-plugin.json",
-    catalog: "unity-catalog.json",
+    catalog: "border-catalog.json",
     originCatalog: "orca-catalog.json",
-    marketplace: "unity-marketplace.json",
-    treeFormat: "unity-plugin-tree-v1",
+    marketplace: "border-marketplace.json",
+    treeFormat: "border-plugin-tree-v1",
     originTreeFormat: "orca-plugin-tree-v1",
-    versionLabel: "unity",
-    revisionPolicy: "next-patch-unity",
-    modificationsNotice: "UNITY_MODIFICATIONS_NOTICE.txt",
-    additionalLicenses: "UNITY_ADDITIONAL_LICENSES.txt",
-    bundleMeta: ".unity-bundle-meta.json",
-    appSyncDirectory: "scripts/unity/upstream-sync/",
-    appProductIdentity: "src/shared/unity/branding/product-identity.json",
-    appCheckoutDefault: "../unity-plugin-sync",
-    vendorRename: "vendor/scripts/unity/upstream-sync/port/generic-rename.mjs",
-    sourceCondition: "unity-source",
-    pluginIdPrefix: "orbty-ai.unity-",
-    owner: "orbty-ai",
-    repository: "orbty-ai/unity-plugins",
+    versionLabel: "border",
+    revisionPolicy: "next-patch-border",
+    modificationsNotice: "BORDER_MODIFICATIONS_NOTICE.txt",
+    additionalLicenses: "BORDER_ADDITIONAL_LICENSES.txt",
+    bundleMeta: ".border-bundle-meta.json",
+    appSyncDirectory: "scripts/border/upstream-sync/",
+    appProductIdentity: "src/shared/border/branding/product-identity.json",
+    appCheckoutDefault: "../border-plugin-sync",
+    vendorRename: "vendor/scripts/border/upstream-sync/port/generic-rename.mjs",
+    sourceCondition: "border-source",
+    pluginIdPrefix: "border-dev.border-",
+    owner: "border-dev",
+    repository: "border-dev/border-plugins",
     upstreamRepository: "stablyai/orca-plugins",
-    appRepository: "orbty-ai/unity",
+    appRepository: "border-dev/border",
   };
   for (const [key, value] of Object.entries(expected)) assert.equal(n[key], value, key);
-  assert.equal(n.destination.stateDirectory, ".weunity");
+  assert.equal(n.destination.stateDirectory, ".border");
   assert.equal(n.origin.stateDirectory, ".orca");
-  assert.equal(n.destination.visibleName + " Official Plugins", "Unity Official Plugins");
-  assert.equal(n.destination.upper + "_APP_ICON", "UNITY_APP_ICON");
-  assert.equal(n.destination.upper + "_RENDER_OR_CAPTURE", "UNITY_RENDER_OR_CAPTURE");
-  assert.equal(n.destination.upper + "_SYNC_FIXTURE_UPSTREAM", "UNITY_SYNC_FIXTURE_UPSTREAM");
-  assert.equal(n.temp("plugin-sync"), "unity-plugin-sync-");
-  assert.equal(n.temp("build"), "unity-build-");
+  assert.equal(n.destination.visibleName + " Official Plugins", "Border Official Plugins");
+  assert.equal(n.destination.upper + "_APP_ICON", "BORDER_APP_ICON");
+  assert.equal(n.destination.upper + "_RENDER_OR_CAPTURE", "BORDER_RENDER_OR_CAPTURE");
+  assert.equal(n.destination.upper + "_SYNC_FIXTURE_UPSTREAM", "BORDER_SYNC_FIXTURE_UPSTREAM");
+  assert.equal(n.temp("plugin-sync"), "border-plugin-sync-");
+  assert.equal(n.temp("build"), "border-build-");
   assert.equal(n.bindings.upstreamRevocations, "https://orca.dev/plugins/kill-list.json");
-  assert.equal(n.bindings.heavySlot, "/tmp/unity-heavy-slot");
+  assert.equal(n.bindings.heavySlot, "/tmp/border-heavy-slot");
   assert.equal(n.bindings.artworkHolder, "orbty-ai / ZENTEK");
   // The OCR residue checks answer like the earlier literal expressions on every probe.
   const probes = ["Orca", "orca-plugins", "ORCA", "orcas", "Torca", "my orca app", "Unity", "", "x orca", "orca_build", "porca9"];
@@ -104,7 +104,7 @@ test("PRESET: the current identities give exactly the names the scripts used as 
     assert.equal(n.originWord.test(probe), /(?:^|[^a-z])orca(?=[^a-z]|$)/i.test(probe), probe);
     assert.equal(n.originSubstring.test(probe), /orca/i.test(probe), probe);
   }
-  assert.equal(mirrorVersion("2.0.1", new Set(["2.0.2-unity.1"])), "2.0.2-unity.2");
+  assert.equal(mirrorVersion("2.0.1", new Set(["2.0.2-border.1"])), "2.0.2-border.2");
 });
 
 test("PRESET: the destination agrees with the vendored product identity, the origin with the vendored vocabulary", () => {

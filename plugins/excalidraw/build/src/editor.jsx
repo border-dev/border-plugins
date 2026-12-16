@@ -1,7 +1,7 @@
-// Unity custom editor for .excalidraw files. Unity owns the buffer, dirty state and saving; this frame
+// Border custom editor for .excalidraw files. Border owns the buffer, dirty state and saving; this frame
 // renders the document's text and posts full-text edits back (see build/README.md).
 // The baseline, version gating, `source` preservation and flush follow stablyai/orca#27413 by
-// Roughriver74, which first brought Excalidraw into Unity's editor.
+// Roughriver74, which first brought Excalidraw into Border's editor.
 import './sandbox-shims.js'
 import { useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
@@ -22,7 +22,7 @@ const EDIT_DEBOUNCE_MS = 250
 
 const UI_OPTIONS = {
   canvasActions: {
-    // Why: the frame has no file system or downloads; Unity saves the document itself.
+    // Why: the frame has no file system or downloads; Border saves the document itself.
     loadScene: false,
     saveToActiveFile: false,
     export: false,
@@ -76,7 +76,7 @@ function App() {
     // scene onChange reports after a load, not the raw text; otherwise opening a file dirties it.
     awaitingBaseline: false,
     baseline: null,
-    // The Unity document version the canvas shows; every edit names it so Unity can refuse stale ones.
+    // The Border document version the canvas shows; every edit names it so Border can refuse stale ones.
     documentVersion: null,
     version: null,
     latest: null,
@@ -106,10 +106,10 @@ function App() {
       }
       s.baseline = next
       s.lastPosted = next
-      return window.weunity.document
+      return window.border.document
         .applyEdit({ baseVersion: s.documentVersion, content: { kind: 'text', text: next } })
         .catch(() => {
-          // Unity kept its text: forget what this canvas last sent, so the next change sends the
+          // Border kept its text: forget what this canvas last sent, so the next change sends the
           // whole scene again (a conflict also brings the newer document, which reloads the canvas).
           s.baseline = ''
           s.lastPosted = null
@@ -141,7 +141,7 @@ function App() {
 
     const loadDocument = (text, readOnly) => {
       const api = apiRef.current
-      // Why: Unity may hand back the text this frame just posted; reloading it would drop undo history
+      // Why: Border may hand back the text this frame just posted; reloading it would drop undo history
       // and any stroke still inside the debounce window.
       if (api && text === s.lastPosted) {
         s.readOnly = readOnly
@@ -196,10 +196,10 @@ function App() {
         loadDocument(doc.content.text, doc.readOnly === true)
       }
     }
-    // Unity waits for the returned promise before it saves.
+    // Border waits for the returned promise before it saves.
     const subscriptions = [
-      window.weunity.document.onDidChange(onDocument),
-      window.weunity.on('editor.flush', () => flush())
+      window.border.document.onDidChange(onDocument),
+      window.border.on('editor.flush', () => flush())
     ]
     return () => subscriptions.forEach((subscription) => subscription.dispose())
   }, [])
@@ -209,7 +209,7 @@ function App() {
   }
   if (view.status === 'error') {
     return (
-      <div className="unity-excalidraw-message" role="alert">
+      <div className="border-excalidraw-message" role="alert">
         Cannot display this file as an Excalidraw drawing: {view.message}. Switch to Source to fix
         it.
       </div>

@@ -1,8 +1,8 @@
-// The image's document sync (src/document-sync.js) against Unity's real frame session, through
-// `mockEditorHost` from weunity/testing (vendored in ./unity-testing; see README.md).
+// The image's document sync (src/document-sync.js) against Border's real frame session, through
+// `mockEditorHost` from border/testing (vendored in ./border-testing; see README.md).
 import assert from 'node:assert/strict'
 import { afterEach, test } from 'node:test'
-import { mockEditorHost } from './unity-testing/unity-testing.mjs'
+import { mockEditorHost } from './border-testing/border-testing.mjs'
 import { crc32, readMarkup, sameBytes, writeMarkup } from '../src/container.js'
 import { decodeImage, mergeImages, openImageSession } from '../src/document-sync.js'
 
@@ -94,7 +94,7 @@ test('an agent rewriting the file under unsent markup keeps the markup on the ne
   assert.equal(merged.stale, true, 'the editor still has to encode it')
   assert.deepEqual(kinds(merged), ['box@5'])
   assert.ok(sameBytes(merged.original, rewritten))
-  // Meanwhile Unity holds the agent's file, not a stale render of the old image.
+  // Meanwhile Border holds the agent's file, not a stale render of the old image.
   assert.ok(sameBytes(host.bytes, rewritten))
   assert.deepEqual(host.edits.map((edit) => edit.refused ?? 'ok'), ['conflict', 'ok'])
   // The editor encodes the merge and sends it as its next change.
@@ -115,7 +115,7 @@ test('merge: the outside image and shapes, plus what this editor added, minus wh
   assert.equal(merged.stale, true)
 })
 
-test('merge: Unity resending this editor\'s own base keeps its edit as it is', () => {
+test('merge: Border resending this editor\'s own base keeps its edit as it is', () => {
   const base = decodeImage({ kind: 'bytes', bytes: png(64, 32, 1).slice().buffer })
   const echo = decodeImage({ kind: 'bytes', bytes: png(64, 32, 1).slice().buffer })
   const mine = edited(base, [box(5)])

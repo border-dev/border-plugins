@@ -1,0 +1,50 @@
+{
+  "manifestVersion": 2,
+  "id": "border-spreadsheet",
+  "publisher": "border-dev",
+  "name": "Spreadsheet Viewer",
+  "version": "1.1.1-unity.1",
+  "execution": "sandboxed-ui",
+  "description": "View Excel and OpenDocument spreadsheets in Border's editor: every sheet, formulas and formatted values, even for very large files.",
+  "license": "MIT",
+  "repository": "https://github.com/border-dev/border-plugins/tree/main/plugins/spreadsheet",
+  "engines": {
+    "border": ">=1.4.245"
+  },
+  "contributes": {
+    "customEditors": [
+      {
+        "id": "spreadsheet",
+        "title": "Spreadsheet",
+        "icon": "images/tab-icon.png",
+        "extensions": [
+          ".xlsx",
+          ".xlsm",
+          ".xlsb",
+          ".xls",
+          ".ods"
+        ],
+        "entry": "editor/index.html",
+        "priority": "default",
+        "contentKind": "bytes"
+      }
+    ]
+  },
+  "capabilities": [],
+  "cover": {
+    "path": "images/cover.png",
+    "alt": "A quarterly summary workbook in Spreadsheet Viewer: formatted currency, percentages and dates, a SUM formula above the grid, and sheet tabs"
+  },
+  "screenshots": [
+    {
+      "path": "images/sheets.png",
+      "alt": "A 50,000-row data sheet with a block of cells selected and its count, sum and average in the status bar",
+      "caption": "Large sheets scroll smoothly"
+    },
+    {
+      "path": "images/dark.png",
+      "alt": "The same summary workbook in Border's dark theme, with merged title and notes cells and a #DIV/0! error in red",
+      "caption": "Follows Border's dark theme"
+    }
+  ]
+}

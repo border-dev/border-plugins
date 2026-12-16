@@ -122,7 +122,7 @@ ui.viewport.addEventListener('wheel', (event) => {
 new ResizeObserver(layout).observe(ui.viewport)
 controls()
 showMessage('Opening Word document…')
-window.weunity.document.onDidChange((doc) => {
+window.border.document.onDidChange((doc) => {
   const message = parseDocument(doc)
   if (message) void receive(message)
 })

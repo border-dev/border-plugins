@@ -1,0 +1,51 @@
+{
+  "manifestVersion": 2,
+  "id": "border-catppuccin-theme",
+  "publisher": "border-dev",
+  "name": "Catppuccin for Border",
+  "version": "1.1.0",
+  "execution": "data",
+  "description": "Soothing pastel themes for Border: Mocha, Macchiato and Frappé for dark mode and Latte for light mode, covering the interface, code and terminal colors.",
+  "license": "MIT",
+  "repository": "https://github.com/border-dev/border-plugins/tree/main/plugins/catppuccin-theme",
+  "engines": {
+    "border": ">=1.4.245"
+  },
+  "contributes": {
+    "themes": [
+      {
+        "id": "catppuccin-mocha",
+        "title": "Catppuccin Mocha",
+        "path": "themes/mocha.json"
+      },
+      {
+        "id": "catppuccin-macchiato",
+        "title": "Catppuccin Macchiato",
+        "path": "themes/macchiato.json"
+      },
+      {
+        "id": "catppuccin-frappe",
+        "title": "Catppuccin Frappé",
+        "path": "themes/frappe.json"
+      },
+      {
+        "id": "catppuccin-latte",
+        "title": "Catppuccin Latte",
+        "path": "themes/latte.json"
+      }
+    ],
+    "terminalThemes": [
+      {
+        "id": "catppuccin-macchiato",
+        "title": "Catppuccin Macchiato",
+        "path": "terminal/macchiato.json"
+      },
+      {
+        "id": "catppuccin-frappe",
+        "title": "Catppuccin Frappé",
+        "path": "terminal/frappe.json"
+      }
+    ]
+  },
+  "capabilities": []
+}

@@ -1,7 +1,7 @@
 # Image Markup
 
-Mark up screenshots and other images without leaving Unity. Images open straight in **Markup**;
-Unity's own viewer stays one click away in the editor's view toggle. Draw with:
+Mark up screenshots and other images without leaving Border. Images open straight in **Markup**;
+Border's own viewer stays one click away in the editor's view toggle. Draw with:
 
 | Tool | Key | |
 | --- | --- | --- |
@@ -22,7 +22,7 @@ Ctrl/⌘-scroll zooms, scrolling or dragging empty space pans, Space-drag pans w
 
 ## Saving, exporting and copying
 
-**`⌘S`** saves the markup into the image file through Unity's normal save, and the tab shows
+**`⌘S`** saves the markup into the image file through Border's normal save, and the tab shows
 unsaved changes like any other file, from the first stroke on. The file then shows the markup everywhere: other viewers,
 agents, uploads. It also keeps the original image and the shapes inside it, so reopening Markup
 gives you the untouched original with every shape still editable, and clearing all markup and
@@ -32,9 +32,9 @@ markup away.
 **Export** saves a copy of the image with its markup as a new PNG, wherever you choose, and
 leaves the open file alone. It is in the desktop app only.
 
-**Copy** (`⌘C`) is not available yet: Unity doesn't let plugins put images on the clipboard, and
+**Copy** (`⌘C`) is not available yet: Border doesn't let plugins put images on the clipboard, and
 a stand-in (such as HTML with an embedded image) pastes nowhere an agent can read, so `⌘C`
-explains this instead. Once Unity allows it, Copy puts a real PNG on the clipboard with no
+explains this instead. Once Border allows it, Copy puts a real PNG on the clipboard with no
 plugin update needed.
 
 PNG files keep the extra data in a private `unTY` chunk and JPEG files in APP9 segments, so
@@ -58,45 +58,45 @@ viewers, but the original kept inside still has it. Use Redact for anything secr
 
 ## When the file changes outside Markup
 
-Unity owns the file: it marks the tab unsaved, saves it, and tells Markup when something else
+Border owns the file: it marks the tab unsaved, saves it, and tells Markup when something else
 writes it, such as an agent taking a new screenshot to the same path.
 
 - With no unsaved markup, Markup shows the new image.
-- Markup you drew but Unity hadn't received yet, or that was on its way when the file changed, is
+- Markup you drew but Border hadn't received yet, or that was on its way when the file changed, is
   moved onto the new image and stays unsaved; a toast says so. Shapes keep their place in image
   pixels, and markup another editor saved into the file meanwhile is merged with yours.
-- Once the tab is marked unsaved, Unity shows its banner instead: **Overwrite** keeps your
+- Once the tab is marked unsaved, Border shows its banner instead: **Overwrite** keeps your
   markup over the old image, **Reload from Disk** takes the new image and drops it.
 
 ## Limits
 
 - PNG and JPEG can hold markup. WebP, GIF (first frame only), BMP and AVIF open for markup, but
   are never written; use Export. Read-only tabs are never written either.
-- Images over 64 megapixels, or over 32,767 px on a side, open in Unity's own viewer only, or
+- Images over 64 megapixels, or over 32,767 px on a side, open in Border's own viewer only, or
   open for markup without saving.
 - One image keeps up to 5,000 shapes, 200,000 pen points and 20,000 characters of text.
-- The saved image is limited to Unity's 64 MiB document cap, original included.
-- Markup is encoded as you work, and Unity waits for the latest encode when you save. If a save
+- The saved image is limited to Border's 64 MiB document cap, original included.
+- Markup is encoded as you work, and Border waits for the latest encode when you save. If a save
   straight after a stroke on a very large image is refused, press `⌘S` again.
 - The flattened image is sRGB and keeps the original's pixel density; colour profiles and
   animation stay only in the original inside.
 - Export suggests the name `markup.png`: plugins never learn the file's own name.
 
-Requires Unity 1.4.248 or later; Unity 1.4.245 to 1.4.247 keep installing Image Markup 1.0.2.
+Requires Border 1.4.248 or later; Border 1.4.245 to 1.4.247 keep installing Image Markup 1.0.2.
 Build instructions and tests are in [build/README.md](build/README.md).
 
 ## Changelog
 
 ### 2.0.0
 
-- Saving runs on Unity's document session: Unity owns the unsaved state and the save, waits for
+- Saving runs on Border's document session: Border owns the unsaved state and the save, waits for
   the latest markup before saving, and a refused save keeps the markup unsaved.
-- An outside write (say, an agent replacing the screenshot) no longer drops markup Unity hadn't
+- An outside write (say, an agent replacing the screenshot) no longer drops markup Border hadn't
   received yet: it is moved onto the new image.
 - New tools: Highlighter, Step number and Redact. Redact really removes the pixels from the
   saved file, original included.
-- Export saves a copy with the markup as a new PNG through Unity's save dialog.
-- Needs Unity 1.4.248.
+- Export saves a copy with the markup as a new PNG through Border's save dialog.
+- Needs Border 1.4.248.
 
 ### 1.0.2 and earlier
 

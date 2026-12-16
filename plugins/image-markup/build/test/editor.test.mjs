@@ -31,7 +31,7 @@ async function until(check) {
 }
 
 const tool = (frame, name) => frame.getByRole('button', { name, exact: true }).click()
-/** Asks the frame to flush as Unity does before a save; resolves with its error, or null. */
+/** Asks the frame to flush as Border does before a save; resolves with its error, or null. */
 const flush = (page) => page.evaluate(() => window.__flush())
 const info = (frame) => frame.locator('#info').textContent()
 const status = (frame) => frame.locator('#status').textContent()
@@ -50,7 +50,7 @@ test('opens an image fitted, with the toolbar, size and format', async () => {
   }
 })
 
-test('draws with every tool, saves through Unity on flush, and keeps the original inside', async () => {
+test('draws with every tool, saves through Border on flush, and keeps the original inside', async () => {
   const { page, frame, image, errors, close } = await open()
   await drag(page, frame, SIZE, [[100, 300], [150, 320], [200, 300]])
   await tool(frame, 'Arrow')
@@ -84,13 +84,13 @@ test('draws with every tool, saves through Unity on flush, and keeps the origina
   await close()
 })
 
-test('debounces edits, and Unity handing the saved bytes back keeps the session and undo', async () => {
+test('debounces edits, and Border handing the saved bytes back keeps the session and undo', async () => {
   const { page, frame, errors, close } = await open()
   await drag(page, frame, SIZE, [[100, 100], [200, 200]])
   await drag(page, frame, SIZE, [[300, 100], [400, 200]])
   await until(async () => (await edits(page)).length === 1)
   const [saved] = await edits(page)
-  // After a save Unity sends the file again under a new version.
+  // After a save Border sends the file again under a new version.
   await postBytes(page, saved)
   await frame.waitForTimeout(50)
   assert.equal(await info(frame), '640 × 400 · PNG · 2 marks')
@@ -98,7 +98,7 @@ test('debounces edits, and Unity handing the saved bytes back keeps the session 
   assert.equal(await info(frame), '640 × 400 · PNG · 1 mark')
   await flush(page)
   const latest = (await edits(page)).at(-1)
-  assert.equal(readMarkup(latest).scene.shapes.length, 1, 'the edit names the new version, so Unity takes it')
+  assert.equal(readMarkup(latest).scene.shapes.length, 1, 'the edit names the new version, so Border takes it')
   assert.deepEqual(errors, [])
   await close()
 })
@@ -297,7 +297,7 @@ test('an EXIF-rotated JPEG reopens with its markup and its original', async () =
 
 test('a stroke marks the tab unsaved at once, before its encode, so closing asks first', async () => {
   const { page, frame, errors, close } = await open()
-  // Hold every encode: what Unity holds right after the stroke is all a close would see.
+  // Hold every encode: what Border holds right after the stroke is all a close would see.
   await frame.evaluate(() => {
     const arrayBuffer = Blob.prototype.arrayBuffer
     window.__release = null
@@ -332,7 +332,7 @@ for (const [format, imageOptions, post] of [
   ['PNG', {}, {}],
   ['JPEG', { type: 'image/jpeg', quality: 0.9 }, { fileType: 'jpg' }]
 ]) {
-  test(`${format}: an undo back to the saved scene leaves Unity the real file, never the stand-in`, async () => {
+  test(`${format}: an undo back to the saved scene leaves Border the real file, never the stand-in`, async () => {
     const { page, frame, errors, close } = await open({ image: imageOptions, post })
     await drag(page, frame, SIZE, [[100, 100], [200, 200]])
     assert.equal(await flush(page), null)
@@ -354,7 +354,7 @@ for (const [format, imageOptions, post] of [
     await frame.getByRole('button', { name: 'Thick stroke', exact: true }).click()
     await drag(page, frame, SIZE, [[100, 100], [300, 300]])
     await until(async () => (await edits(page, { pending: true })).length === 1)
-    // The frame goes away with the encode still running: Unity saves what it holds.
+    // The frame goes away with the encode still running: Border saves what it holds.
     const [standIn] = await edits(page, { pending: true })
     await close()
     const markup = readMarkup(standIn)
@@ -469,7 +469,7 @@ test('markup merged onto a new image during an encode is still sent', async () =
   // Its own commit comes due while the old encode is still held.
   await page.waitForTimeout(500)
   await frame.evaluate(() => window.__release())
-  // No further edit or save: the merge reaches Unity on its own.
+  // No further edit or save: the merge reaches Border on its own.
   await until(async () => {
     const last = (await edits(page)).at(-1)
     return last !== undefined && readMarkup(last) !== null && sameBytes(readMarkup(last).original, screenshot)
@@ -490,7 +490,7 @@ test('a redaction alone saves just the redacted image, with no markup inside', a
   await close()
 })
 
-test('Export saves a PNG with the markup through Unity\'s save dialog', async () => {
+test('Export saves a PNG with the markup through Border\'s save dialog', async () => {
   const { page, frame, errors, close } = await open({ files: true })
   assert.equal(await frame.getByRole('button', { name: 'Copy image with markup', exact: true }).count(), 0)
   await drag(page, frame, SIZE, [[100, 100], [200, 200]])
@@ -619,7 +619,7 @@ test('a disk change under unsaved markup merges: the new image, with the markup 
   await tool(frame, 'Arrow')
   await drag(page, frame, SIZE, [[100, 100], [200, 200]])
   assert.equal(await flush(page), null)
-  // Unity hands the session the disk change with the content its unsaved edits started from.
+  // Border hands the session the disk change with the content its unsaved edits started from.
   const rewritten = await makeImage(page, { width: 640, height: 400, type: 'image/png', quality: undefined, seed: 1 })
   await postBytes(page, rewritten, { ancestor: image })
   await frame.locator('#toast:not([hidden])').waitFor()
@@ -758,15 +758,15 @@ test('a decode still running for an older document cannot replace a newer one', 
   await drag(page, frame, SIZE, [[100, 100], [200, 200]])
   assert.equal(await flush(page), null)
   const sent = await page.evaluate(() => window.__edits.map((edit) => edit.baseVersion))
-  assert.ok(sent.length > 0 && sent.every((version) => version === 3), `the edits name the newest version, so Unity takes them: ${sent}`)
+  assert.ok(sent.length > 0 && sent.every((version) => version === 3), `the edits name the newest version, so Border takes them: ${sent}`)
   assert.deepEqual(errors, [])
   await close()
 })
 
-test('an edit refused as stale stops the save, and goes through once Unity delivers the newer document', async () => {
+test('an edit refused as stale stops the save, and goes through once Border delivers the newer document', async () => {
   const { page, frame, image, errors, close } = await open()
   await drag(page, frame, SIZE, [[100, 100], [200, 200]])
-  // Unity moved on (say, the tab reloaded the same file) before telling the frame.
+  // Border moved on (say, the tab reloaded the same file) before telling the frame.
   await page.evaluate(() => window.__version++)
   const error = await flush(page)
   assert.ok(error, 'the save is stopped, not run without the markup')
@@ -779,18 +779,18 @@ test('an edit refused as stale stops the save, and goes through once Unity deliv
   await close()
 })
 
-test('a flush fails, so Unity does not save, when Unity refuses the markup', async () => {
+test('a flush fails, so Border does not save, when Border refuses the markup', async () => {
   const { page, frame, errors, close } = await open()
   await page.evaluate(() => (window.__refuse = { code: 'too_large', message: 'too large' }))
   await drag(page, frame, SIZE, [[100, 100], [200, 200]])
   const error = await flush(page)
   assert.ok(error, 'the save is stopped')
-  await frame.waitForFunction(() => /Unity didn't take the markup/.test(document.getElementById('status').textContent))
+  await frame.waitForFunction(() => /Border didn't take the markup/.test(document.getElementById('status').textContent))
   assert.deepEqual(errors, [])
   await close()
 })
 
-test('a flush right after a stroke finishes within Unity\'s 1 s on a 12-megapixel image', async () => {
+test('a flush right after a stroke finishes within Border\'s 1 s on a 12-megapixel image', async () => {
   const big = [4240, 2830]
   const { page, frame, errors, close } = await openEditor(browser)
   await postImage(page, frame, await makeImage(page, { width: big[0], height: big[1] }))

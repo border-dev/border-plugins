@@ -1,4 +1,4 @@
-// Image Markup: a vector annotation layer over an image, in Unity's sandboxed custom-editor frame.
+// Image Markup: a vector annotation layer over an image, in Border's sandboxed custom-editor frame.
 //
 // Rendering uses two stage-sized canvases. `base` shows the image and committed shapes, copied
 // from a layer drawn once per zoom level, so panning is one copy and a new shape is drawn alone.
@@ -6,8 +6,8 @@
 // one shape, not the scene. Both repaint at most once per animation frame. Zoomed far out, a
 // large image draws from a downscaled copy.
 //
-// The file is only written through Unity's document session: edits are debounced, encoded off the
-// main thread, and handed over as the whole new file (see container.js for the format); Unity
+// The file is only written through Border's document session: edits are debounced, encoded off the
+// main thread, and handed over as the whole new file (see container.js for the format); Border
 // keeps it dirty, saves it on ⌘S, and merges writes from outside (see document-sync.js).
 import { SAVABLE_FORMATS, imageSize, readMarkup, withPendingMark, withPngDensity, writeMarkup } from './container.js'
 import { mergeImages, openImageSession, sameFile } from './document-sync.js'
@@ -35,10 +35,10 @@ import { drawShape, fontFor, haloFor, measureText, penSegments, renderFlattened 
 import { fitView, toImage, toStage, zoomAt } from './view.js'
 import { ICONS } from './icons.js'
 
-// Short, so the encode for the latest stroke is usually done before ⌘S: Unity gives a flush 1 s.
+// Short, so the encode for the latest stroke is usually done before ⌘S: Border gives a flush 1 s.
 const EDIT_DEBOUNCE_MS = 350
 const HISTORY_LIMIT = 200
-// Unity's 64 MiB cap counts the whole message, so leave room for its envelope.
+// Border's 64 MiB cap counts the whole message, so leave room for its envelope.
 const MAX_DOCUMENT_BYTES = 64 * 1024 * 1024 - 64 * 1024
 const HIT_SLOP = 6 // CSS pixels
 const HANDLE_SIZE = 8
@@ -130,7 +130,7 @@ const s = {
   // Saving
   timer: undefined,
   committing: null,
-  urgent: false, // Unity is waiting on a flush: encode without yielding
+  urgent: false, // Border is waiting on a flush: encode without yielding
   lastGesture: 0, // last wheel zoom or pan, so encoding can wait for the gesture to end
   saveError: null,
   flatCache: null
@@ -453,9 +453,9 @@ function select(shape) {
   updateControls()
 }
 
-// ---- saving through Unity ----
+// ---- saving through Border ----
 
-// Unity's document session (document-sync.js): it holds the buffer, marks the tab dirty, saves on
+// Border's document session (document-sync.js): it holds the buffer, marks the tab dirty, saves on
 // ⌘S and resolves conflicts with outside writes. This editor encodes each scene and hands it over.
 let doc = null
 
@@ -470,7 +470,7 @@ function scheduleCommit() {
 }
 
 /**
- * Unity flushes an editor before a save, but not before closing, reloading or switching its view,
+ * Border flushes an editor before a save, but not before closing, reloading or switching its view,
  * and an encode can take seconds. So the first edit after each handover sends a stand-in at once:
  * the tab reads as unsaved, and closing asks first. The stand-in is always followed by the real
  * file (or by the last one again, after an undo back to it). If one is saved anyway, it is still
@@ -507,7 +507,7 @@ function standInFile(shapes) {
   return withPendingMark(s.format, s.base.file)
 }
 
-/** After an undo back to the last handed-over scene, a stand-in must not stay Unity's value. */
+/** After an undo back to the last handed-over scene, a stand-in must not stay Border's value. */
 function settleStandIn() {
   if (!s.standIn || s.shapes !== s.posted || !canSave()) return
   s.standIn = false
@@ -541,7 +541,7 @@ async function commitLoop() {
     if (bitmap !== s.bitmap) continue
     if (!canSave()) return
     if (value.file.byteLength > MAX_DOCUMENT_BYTES) {
-      s.saveError = "The image with markup is over Unity's 64 MiB limit, too large to save."
+      s.saveError = "The image with markup is over Border's 64 MiB limit, too large to save."
       return
     }
     doc.change(value)
@@ -553,7 +553,7 @@ async function commitLoop() {
   settleStandIn()
 }
 
-/** Unity awaits this, with the session's own flush, before it saves. */
+/** Border awaits this, with the session's own flush, before it saves. */
 async function flush() {
   if (s.editing) commitTextEdit()
   s.urgent = true
@@ -568,7 +568,7 @@ async function flush() {
   try {
     await doc?.flush()
   } catch (error) {
-    s.saveError = `Unity didn't take the markup: ${error?.message ?? error}`
+    s.saveError = `Border didn't take the markup: ${error?.message ?? error}`
     updateStatus()
     throw new Error(s.saveError)
   }
@@ -618,9 +618,9 @@ function flattenedBlob(shapes, type = 'image/png', { keep = true } = {}) {
 // ---- copy and export ----
 
 /**
- * Whether this frame may put an image on the clipboard. Unity's editor frames refuse the async
+ * Whether this frame may put an image on the clipboard. Border's editor frames refuse the async
  * Clipboard API; asking anyway only logs a violation. Copy offers no stand-in (an HTML data URL
- * pastes nowhere an agent can read), so until Unity allows it, it points to ⌘S and Export.
+ * pastes nowhere an agent can read), so until Border allows it, it points to ⌘S and Export.
  */
 let canCopyImage = (() => {
   const policy = document.permissionsPolicy ?? document.featurePolicy
@@ -637,10 +637,10 @@ if (canCopyImage) {
     () => {}
   )
 }
-/** Unity's save dialog: desktop only, and only from a click or key press in the frame. */
-const canExport = () => typeof window.weunity?.files?.saveAs === 'function'
+/** Border's save dialog: desktop only, and only from a click or key press in the frame. */
+const canExport = () => typeof window.border?.files?.saveAs === 'function'
 const copyUnavailable = () =>
-  `Unity doesn't let plugins copy images yet. ${SAVE_KEY} saves the markup into the image` +
+  `Border doesn't let plugins copy images yet. ${SAVE_KEY} saves the markup into the image` +
   (canExport() ? '; Export saves a copy as a new PNG.' : ' instead.')
 
 async function copyImage() {
@@ -673,7 +673,7 @@ async function exportImage() {
     s.urgent = false
   }
   try {
-    const { status } = await window.weunity.files.saveAs({ suggestedName: 'markup.png', mimeType: 'image/png', data })
+    const { status } = await window.border.files.saveAs({ suggestedName: 'markup.png', mimeType: 'image/png', data })
     if (status === 'saved') toast('Saved a copy with the markup')
   } catch (error) {
     // A large image can outlast the click; the render is kept, so a second click is immediate.
@@ -686,7 +686,7 @@ async function exportImage() {
   }
 }
 
-// ---- documents from Unity ----
+// ---- documents from Border ----
 
 let loadToken = 0
 
@@ -775,7 +775,7 @@ async function load(value, { outside = false } = {}) {
     if (token !== loadToken) return
     unloadImage(
       error?.megapixels
-        ? `This image is too large to mark up (${error.megapixels} megapixels; the limit is ${MAX_IMAGE_PIXELS / 1e6}). Switch to Unity's viewer in the view toggle.`
+        ? `This image is too large to mark up (${error.megapixels} megapixels; the limit is ${MAX_IMAGE_PIXELS / 1e6}). Switch to Border's viewer in the view toggle.`
         : `Can't display this file as an image${format ? '' : ': the format is not recognized'}.`
     )
     return
@@ -1056,7 +1056,7 @@ function fit() {
 
 function actualSize() {
   if (!s.bitmap) return
-  // 100% means one image pixel per device pixel, the way Unity shows a screenshot at full size.
+  // 100% means one image pixel per device pixel, the way Border shows a screenshot at full size.
   s.view = zoomAt(s.view, 1 / s.dpr / s.view.scale, s.stageWidth / 2, s.stageHeight / 2)
   s.userZoomed = true
   requestRender()
@@ -1302,7 +1302,7 @@ function updateControls() {
   controls.redo.disabled = !s.future.length
   controls.delete.disabled = !shape
   controls.clear.disabled = !s.shapes.length
-  // Copy where it works or there is nothing better; Export where Unity offers its save dialog.
+  // Copy where it works or there is nothing better; Export where Border offers its save dialog.
   const copy = controls.copy
   copy.hidden = !canCopyImage && canExport()
   copy.classList.toggle('primary', canCopyImage || !canExport())
@@ -1350,7 +1350,7 @@ function updateStatus() {
         ? `${SAVE_KEY} saves the markup · redacted areas are removed from the file for good`
         : `${SAVE_KEY} saves the markup into this image · the original stays inside, still editable`
   } else if (s.hadMarkup) status = 'Opened with markup · clear it and save to restore the original'
-  // Unity doesn't tell editors when it saves, so this is an instruction, not a dirty marker.
+  // Border doesn't tell editors when it saves, so this is an instruction, not a dirty marker.
   controls.saveHint.hidden = !s.savable || s.readOnly || !s.shapes.length
   const element = $('status')
   if (element.textContent !== status) element.textContent = status
@@ -1418,16 +1418,16 @@ resizeCanvases()
 setTool('pen')
 stage.focus({ preventScroll: true })
 
-// Unity waits for every flush handler, the session's own included, before it saves.
-window.weunity.on('editor.flush', flush)
-window.weunity.on('theme', readStageColor)
-if (typeof window.weunity.document?.session === 'function') {
+// Border waits for every flush handler, the session's own included, before it saves.
+window.border.on('editor.flush', flush)
+window.border.on('theme', readStageColor)
+if (typeof window.border.document?.session === 'function') {
   openImageSession().then(
     (session) => {
       doc = session
       s.readOnly = session.readOnly
       session.onReplace((value) => load(value, { outside: true }))
-      window.weunity.document.onDidChange((next) => {
+      window.border.document.onDidChange((next) => {
         s.readOnly = next.readOnly === true
         updateStatus()
       })
@@ -1435,4 +1435,4 @@ if (typeof window.weunity.document?.session === 'function') {
     },
     (error) => showMessage(`Can't open this file: ${error?.message ?? error}`)
   )
-} else showMessage('Image Markup 2 needs a newer Unity. Update Unity, or switch to its viewer in the view toggle.')
+} else showMessage('Image Markup 2 needs a newer Border. Update Border, or switch to its viewer in the view toggle.')

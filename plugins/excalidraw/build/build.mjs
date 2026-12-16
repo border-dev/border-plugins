@@ -110,9 +110,9 @@ const html = `<!doctype html>
 <title>Excalidraw</title>
 <style>
 html, body, #root { height: 100%; margin: 0; overflow: hidden; }
-.unity-excalidraw-message { box-sizing: border-box; display: flex; height: 100%; align-items: center;
+.border-excalidraw-message { box-sizing: border-box; display: flex; height: 100%; align-items: center;
   justify-content: center; padding: 24px; text-align: center; font: 13px/1.5 system-ui, sans-serif;
-  color: var(--unity-muted-foreground, #737373); background: var(--unity-background, transparent); }
+  color: var(--border-muted-foreground, #737373); background: var(--border-background, transparent); }
 /* The library lives only in memory here and its browser is an external site, so it stays hidden. */
 .default-sidebar-trigger, .library-menu-browse-button { display: none !important; }
 </style>
