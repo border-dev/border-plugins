@@ -1,10 +1,12 @@
-# Border Plugins
+# Dracula for Border
 
-Official Border plugin mirror, synchronized daily from pinned upstream releases.
+A dark application theme with Dracula’s vivid pink, purple, and green palette, plus matching terminal colors.
 
-- `border-catalog.json`: complete v2 release catalog with converted commits and hashes.
-- `border-marketplace.json`: valid v1 index using immutable root-export commits; no unsupported monorepo paths.
-- `kill-list.json`: converted upstream revocations.
-- `provenance.json` and `sync-report.json`: origin mapping, build evidence and exclusions.
+Select **Dracula** in Appearance and terminal settings.
 
-See [SYNC.md](SYNC.md) for manual dispatch, validation, source drift checks and limitations.
+## Attribution
+
+An unofficial Border port of [Dracula](https://draculatheme.com/).
+The app mapping and syntax scopes are maintained here. Low-contrast syntax shades
+are adjusted to pass Border’s runtime checks; terminal ANSI colors use the upstream palette.
+Upstream license notices are included in [LICENSE](LICENSE).
