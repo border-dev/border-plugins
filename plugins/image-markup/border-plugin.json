@@ -3,7 +3,7 @@
   "id": "border-image-markup",
   "publisher": "border-dev",
   "name": "Image Markup",
-  "version": "2.0.1-border.1",
+  "version": "2.0.2-border.1",
   "execution": "sandboxed-ui",
   "description": "Mark up images in Border: pen, highlighter, arrow, box, ellipse, text, numbered steps and redaction. Save the markup into the image with the original kept inside and still editable, or export a copy.",
   "license": "MIT",
