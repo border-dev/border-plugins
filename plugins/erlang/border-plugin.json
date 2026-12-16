@@ -3,7 +3,7 @@
   "id": "border-erlang",
   "publisher": "border-dev",
   "name": "Erlang Syntax",
-  "version": "1.0.1-unity.1",
+  "version": "1.0.1-border.1",
   "execution": "data",
   "description": "Syntax highlighting, comment toggling and bracket matching for Erlang source, headers and escripts.",
   "license": "MIT AND Apache-2.0",

@@ -14,7 +14,7 @@ test('preserves notices including COPYRIGHT and refuses alterations, omissions a
   assert.throws(()=>verifyLegal(snapshot,entries,'ISC'),/license changed/);
   assert.throws(()=>verifyLegal(snapshot,[...entries,['NOTICE',Buffer.from('x')]],'MIT'),/Unrecorded/);
   const notice=Buffer.from('Added attribution');
-  verifyLegal(snapshot,[...entries,['UNITY_ADDITIONAL_LICENSES.txt',notice]],'MIT',{'UNITY_ADDITIONAL_LICENSES.txt':digest(notice)});
-  assert.throws(()=>verifyLegal(snapshot,entries,'MIT',{'UNITY_ADDITIONAL_LICENSES.txt':digest(notice)}),/altered or dropped/);
+  verifyLegal(snapshot,[...entries,['BORDER_ADDITIONAL_LICENSES.txt',notice]],'MIT',{'BORDER_ADDITIONAL_LICENSES.txt':digest(notice)});
+  assert.throws(()=>verifyLegal(snapshot,entries,'MIT',{'BORDER_ADDITIONAL_LICENSES.txt':digest(notice)}),/altered or dropped/);
   verifyLegal(snapshot,entries,'MIT');
 });

@@ -8,7 +8,7 @@ import {
 } from "./plugin-patches.mjs";
 
 const patch = (over = {}) => ({
-  id: "fixture-patch", plugin: "orbty-ai.unity-fixture", fromVersion: "2.0.0", reason: "r", notice: "n",
+  id: "fixture-patch", plugin: "border-dev.border-fixture", fromVersion: "2.0.0", reason: "r", notice: "n",
   edits: [{ file: "src/a.css", find: ".x { display: none; }", replace: ".x { visibility: hidden; }" }],
   outputs: [{ file: "out/index.html", find: ".x{display:none}", replace: ".x{visibility:hidden}" }],
   ...over,
@@ -32,10 +32,10 @@ test("the reviewed patch set loads and every anchor matches the release it was m
 
 test("a patch applies from its version on, all or nothing, and records hashes", () => {
   const p = patch();
-  assert.equal(patchesFor([p], "orbty-ai.unity-fixture", "1.9.9").apply.length, 0);
-  assert.equal(patchesFor([p], "orbty-ai.unity-other", "2.0.0").apply.length, 0);
+  assert.equal(patchesFor([p], "border-dev.border-fixture", "1.9.9").apply.length, 0);
+  assert.equal(patchesFor([p], "border-dev.border-other", "2.0.0").apply.length, 0);
   const dir = tree({ "src/a.css": "a\n.x { display: none; }\nb\n" });
-  const [record] = applySourcePatches(dir, patchesFor([p], "orbty-ai.unity-fixture", "2.0.1").apply);
+  const [record] = applySourcePatches(dir, patchesFor([p], "border-dev.border-fixture", "2.0.1").apply);
   assert.equal(fs.readFileSync(path.join(dir, "src/a.css"), "utf8"), "a\n.x { visibility: hidden; }\nb\n");
   assert.equal(record.id, "fixture-patch");
   assert.equal(record.hash, patchHash(p));
@@ -64,8 +64,8 @@ test("upstream shipping the fix is reported for explicit retirement, never patch
   assert.throws(() => applySourcePatches(marked, [patch({ fixedWhen: ["@media (max-width"] })]), /PATCH_UPSTREAM_FIXED/);
   // Retired from 2.1.0: later releases are left as upstream ships them, earlier ones keep the patch.
   const retired = patch({ retired: { fromVersion: "2.1.0", reason: "fixed upstream in 2.1.0" } });
-  assert.deepEqual(patchesFor([retired], "orbty-ai.unity-fixture", "2.1.0"), { apply: [], retired: [retired] });
-  assert.deepEqual(patchesFor([retired], "orbty-ai.unity-fixture", "2.0.5").apply, [retired]);
+  assert.deepEqual(patchesFor([retired], "border-dev.border-fixture", "2.1.0"), { apply: [], retired: [retired] });
+  assert.deepEqual(patchesFor([retired], "border-dev.border-fixture", "2.0.5").apply, [retired]);
   assert.ok(compareSourceVersions("2.10.0", "2.9.9") > 0);
 });
 

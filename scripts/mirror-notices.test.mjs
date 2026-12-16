@@ -15,6 +15,6 @@ test('derives Apache grammar coverage and preserves existing comments and notice
     assert.deepEqual(fs.readFileSync(notice),before);
     assert.equal(JSON.parse(fs.readFileSync(grammar)).comment,'Original attribution\nModified from the upstream grammar; see the adjacent example-LICENSE.txt for the source revision and description of changes.');
     assert.deepEqual(result.changes,['example.tmLanguage.json']);
-    assert.ok(result.added['UNITY_MODIFICATIONS_NOTICE.txt']);
+    assert.ok(result.added['BORDER_MODIFICATIONS_NOTICE.txt']);
   } finally {fs.rmSync(dir,{recursive:true,force:true});}
 });

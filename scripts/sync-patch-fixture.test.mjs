@@ -40,14 +40,14 @@ test('mirror patch: applies, drift and upstream fix are skipped and reported, re
     await write(path.join(tree,"package.json"),{name:"patch-fixture",version:"1.0.0",scripts:{build:"node build.cjs"}});
     await write(path.join(tree,"package-lock.json"),{name:"patch-fixture",version:"1.0.0",lockfileVersion:3,packages:{"":{name:"patch-fixture",version:"1.0.0"}}});
     await fs.writeFile(path.join(tree,"build.cjs"),"require(\"node:fs\").copyFileSync(\"patch-target.css\",\"patch-output.css\");");
-    const patchDef={id:'fixture-hint',plugin:'orbty-ai.unity-patch-fixture',fromVersion:'0.0.1',reason:'fixture',notice:'fixture-hint: patch-target.css keeps the hint in place.',
+    const patchDef={id:'fixture-hint',plugin:'border-dev.border-patch-fixture',fromVersion:'0.0.1',reason:'fixture',notice:'fixture-hint: patch-target.css keeps the hint in place.',
       outputs:[{file:"patch-output.css",find:".hint[hidden] { display: none; }",replace:".hint[hidden] { visibility: hidden; }"}],
       edits:[{file:'patch-target.css',find:'.hint[hidden] { display: none; }',replace:'.hint[hidden] { visibility: hidden; }'}]};
     const setPatches=async patches=>{await write(path.join(mirror,'plugin-patches.json'),{about:'fixture',patches});git(mirror,'add','plugin-patches.json');git(mirror,'commit','-qm','fixture patches');};
     await setPatches([patchDef]);
     await write(kills,{version:1,generatedAt:new Date().toISOString(),plugins:[]});
-    const run=()=>execFileSync(process.execPath,['scripts/sync.mjs'],{cwd:mirror,env:{...process.env,UNITY_SYNC_FIXTURE_UPSTREAM:upstream,UNITY_SYNC_FIXTURE_KILLS:kills,UNITY_SYNC_ADMIT:['0.0.1','0.0.2','0.0.3'].map(v=>'orbty-ai.unity-patch-fixture@'+v).join(',')},timeout:120000,maxBuffer:8*1024*1024,stdio:['ignore','ignore','inherit']});
-    const state=async()=>({catalog:await read(path.join(mirror,'unity-catalog.json')),report:await read(path.join(mirror,'sync-report.json')),provenance:await read(path.join(mirror,'provenance.json'))});
+    const run=()=>execFileSync(process.execPath,['scripts/sync.mjs'],{cwd:mirror,env:{...process.env,BORDER_SYNC_FIXTURE_UPSTREAM:upstream,BORDER_SYNC_FIXTURE_KILLS:kills,BORDER_SYNC_ADMIT:['0.0.1','0.0.2','0.0.3'].map(v=>'border-dev.border-patch-fixture@'+v).join(',')},timeout:120000,maxBuffer:8*1024*1024,stdio:['ignore','ignore','inherit']});
+    const state=async()=>({catalog:await read(path.join(mirror,'border-catalog.json')),report:await read(path.join(mirror,'sync-report.json')),provenance:await read(path.join(mirror,'provenance.json'))});
     const shown=(commit,file)=>git(mirror,'show',`${commit}:plugins/patch-fixture/${file}`);
 
     // 1. The patch applies; provenance and the plugin's mirror notice name it.
@@ -56,8 +56,8 @@ test('mirror patch: applies, drift and upstream fix are skipped and reported, re
     let s=await state();
     const listed=s.catalog.plugins[0].releases.find(r=>r.version==='0.0.1');
     assert.equal(shown(listed.commit,'patch-target.css'),'.hint[hidden] { visibility: hidden; }');
-    assert.match(shown(listed.commit,'UNITY_MODIFICATIONS_NOTICE.txt'),/differs from the upstream release beyond the identifier rename[\s\S]*fixture-hint/);
-    const prov=Object.values(s.provenance.releases).find(p=>p.id==='orbty-ai.unity-patch-fixture'&&p.record.commit===listed.commit);
+    assert.match(shown(listed.commit,'BORDER_MODIFICATIONS_NOTICE.txt'),/differs from the upstream release beyond the identifier rename[\s\S]*fixture-hint/);
+    const prov=Object.values(s.provenance.releases).find(p=>p.id==='border-dev.border-patch-fixture'&&p.record.commit===listed.commit);
     assert.deepEqual(prov.patches.map(p=>p.id),['fixture-hint']);
     assert.ok(s.report.plugins.find(p=>p.version==='0.0.1').patches.includes('fixture-hint'));
 
@@ -79,7 +79,7 @@ test('mirror patch: applies, drift and upstream fix are skipped and reported, re
     run(); s=await state();
     const v3=s.catalog.plugins[0].releases.find(r=>r.version==='0.0.3');
     assert.ok(v3); assert.equal(shown(v3.commit,'patch-target.css'),'.hint[hidden] { visibility: hidden; }');
-    assert.throws(()=>shown(v3.commit,'UNITY_MODIFICATIONS_NOTICE.txt'));
+    assert.throws(()=>shown(v3.commit,'BORDER_MODIFICATIONS_NOTICE.txt'));
     assert.deepEqual(s.report.plugins.find(p=>p.version==='0.0.3').retiredPatches,['fixture-hint']);
     assert.deepEqual(s.catalog.plugins[0].releases.find(r=>r.version==='0.0.1'),listed);
 

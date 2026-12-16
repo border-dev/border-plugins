@@ -99,7 +99,7 @@ test("PRESET: the current identities give exactly the names the scripts used as 
   assert.equal(n.bindings.heavySlot, "/tmp/border-heavy-slot");
   assert.equal(n.bindings.artworkHolder, "orbty-ai / ZENTEK");
   // The OCR residue checks answer like the earlier literal expressions on every probe.
-  const probes = ["Orca", "orca-plugins", "ORCA", "orcas", "Torca", "my orca app", "Unity", "", "x orca", "orca_build", "porca9"];
+  const probes = ["Orca", "orca-plugins", "ORCA", "orcas", "Torca", "my orca app", "Border", "", "x orca", "orca_build", "porca9"];
   for (const probe of probes) {
     assert.equal(n.originWord.test(probe), /(?:^|[^a-z])orca(?=[^a-z]|$)/i.test(probe), probe);
     assert.equal(n.originSubstring.test(probe), /orca/i.test(probe), probe);
@@ -118,7 +118,7 @@ test("PRESET: the destination agrees with the vendored product identity, the ori
 
 test("PRESET: the upstream verifier source equals the earlier literal replacement, byte for byte", () => {
   const source = fs.readFileSync(path.join(root, "vendor/src/main/plugins/artifacts/plugin-content-hash.ts"), "utf8");
-  const earlier = source.replaceAll("unity-plugin-tree-v1", "orca-plugin-tree-v1").replaceAll("'.weunity'", "'.orca'");
+  const earlier = source.replaceAll("border-plugin-tree-v1", "orca-plugin-tree-v1").replaceAll("'.border'", "'.orca'");
   assert.notEqual(earlier, source);
   assert.equal(upstreamHashSource(source, names), earlier);
 });

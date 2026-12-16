@@ -3,7 +3,7 @@
   "id": "border-spreadsheet",
   "publisher": "border-dev",
   "name": "Spreadsheet Viewer",
-  "version": "1.1.1-unity.1",
+  "version": "1.1.1-border.1",
   "execution": "sandboxed-ui",
   "description": "View Excel and OpenDocument spreadsheets in Border's editor: every sheet, formulas and formatted values, even for very large files.",
   "license": "MIT",

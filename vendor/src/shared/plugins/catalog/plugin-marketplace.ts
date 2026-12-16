@@ -13,15 +13,15 @@ import { isReservedPluginPublisher } from './plugin-publisher-reservation'
 const NEXT = PLUGIN_MANIFEST_V2_SINCE
 
 // Why frozen: v1 entries are strict, so shipped clients reject any new field. New catalogs live
-// in unity-catalog.json (plugin-catalog.ts); this file is generated from it for old clients.
-export const PLUGIN_MARKETPLACE_FILENAME = 'unity-marketplace.json'
+// in border-catalog.json (plugin-catalog.ts); this file is generated from it for old clients.
+export const PLUGIN_MARKETPLACE_FILENAME = 'border-marketplace.json'
 export const PLUGIN_MARKETPLACE_ENTRY_LIMIT = 2_048
 export const PLUGIN_MARKETPLACE_CATEGORY_LIMIT = 16
 
-export const OFFICIAL_PLUGIN_PUBLISHER = 'orbty-ai'
-export const OFFICIAL_PLUGIN_ID_PREFIX = 'unity-'
-export const OFFICIAL_MARKETPLACE_OWNER = 'orbty-ai'
-export const OFFICIAL_MARKETPLACE_REPOSITORY = 'unity-plugins'
+export const OFFICIAL_PLUGIN_PUBLISHER = 'border-dev'
+export const OFFICIAL_PLUGIN_ID_PREFIX = 'border-'
+export const OFFICIAL_MARKETPLACE_OWNER = 'border-dev'
+export const OFFICIAL_MARKETPLACE_REPOSITORY = 'border-plugins'
 
 // Why: skill contributions are not supported, so a plugin declaring one fails to install.
 // Shared catalogs this build does not control still list such packs; hide them so users never
@@ -54,7 +54,7 @@ const gitSourceFields = {
     .refine(isAllowedPluginGitUrl, 'git URL must use HTTPS or SSH')
     .meta(
       pluginFieldDoc('HTTPS or SSH URL of the plugin repository.', NEXT, [
-        'https://github.com/acme/unity-gleam-syntax.git'
+        'https://github.com/acme/border-gleam-syntax.git'
       ])
     ),
   // Why: marketplace installs must first resolve a named ref to an exact
@@ -89,7 +89,7 @@ const catalogGitSourceFields = {
     .optional()
     .meta(
       pluginFieldDoc(
-        'Directory inside the repository that holds `unity-plugin.json`, so one repository can publish many plugins. Use `/` separators, with no leading `/`, `.` or `..`. Omit when the plugin is the repository root.',
+        'Directory inside the repository that holds `border-plugin.json`, so one repository can publish many plugins. Use `/` separators, with no leading `/`, `.` or `..`. Omit when the plugin is the repository root.',
         NEXT,
         ['plugins/gleam-syntax']
       )
@@ -116,7 +116,7 @@ export const marketplaceEntryFields = {
     )
     .meta(
       pluginFieldDoc(
-        "`<publisher>.<id>`: the publisher is the repository owner, lowercased (Unity installs under this key, whatever the manifest's deprecated `publisher` says), and the id is the manifest's `id`. Each half is at most 64 characters, and the reserved names `constructor` and `prototype` are refused.",
+        "`<publisher>.<id>`: the publisher is the repository owner, lowercased (Border installs under this key, whatever the manifest's deprecated `publisher` says), and the id is the manifest's `id`. Each half is at most 64 characters, and the reserved names `constructor` and `prototype` are refused.",
         NEXT,
         ['acme.gleam-syntax']
       )
@@ -186,10 +186,10 @@ const pluginMarketplaceListingEntrySchema = z
 
 export const marketplaceHeaderFields = {
   name: safePluginDisplayText(z.string().min(1).max(256)).meta(
-    pluginFieldDoc('Catalog display name.', NEXT, ['Unity Plugins'])
+    pluginFieldDoc('Catalog display name.', NEXT, ['Border Plugins'])
   ),
   owner: marketplaceOwnerSchema.meta(
-    pluginFieldDoc('Account that publishes the catalog.', NEXT, ['orbty-ai'])
+    pluginFieldDoc('Account that publishes the catalog.', NEXT, ['border-dev'])
   )
 }
 
@@ -225,7 +225,7 @@ export type PluginCatalogGitSource = z.infer<typeof catalogV2GitSourceSchema>
 
 export const OFFICIAL_MARKETPLACE_GIT_SOURCE: PluginMarketplaceGitSource = {
   kind: 'git',
-  url: 'https://github.com/orbty-ai/unity-plugins.git',
+  url: 'https://github.com/border-dev/border-plugins.git',
   ref: 'main'
 }
 
@@ -252,7 +252,7 @@ export function isReservedPluginIdentity(pluginKey: string): boolean {
   )
 }
 
-/** Unity's own publisher; reserved, so only the official catalog and bundled content carry it. */
+/** Border's own publisher; reserved, so only the official catalog and bundled content carry it. */
 export function hasOfficialPluginPublisher(pluginKey: string): boolean {
   return splitQualifiedPluginKey(pluginKey)?.publisher === OFFICIAL_PLUGIN_PUBLISHER
 }

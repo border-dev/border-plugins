@@ -16,7 +16,7 @@ test("admission takes exact keys only", () => {
   for (const bad of ["*", "x.y@*", "x.y", "x.y@1.1", "x.y@1.1.0,", " ,x.y@1.0.0"]) assert.throws(() => parseAdmit(bad), /Invalid admission key/, bad);
 });
 test("a release is new only when its source version is not listed", () => {
-  const listed = new Set(["1.0.0", "1.0.1-unity.1"]);
+  const listed = new Set(["1.0.0", "1.0.1-border.1"]);
   assert.equal(isNewUpstreamRelease({ listedVersions: listed, sourceVersion: "1.1.0" }), true);
   assert.equal(isNewUpstreamRelease({ listedVersions: listed, sourceVersion: "1.0.0" }), false);
   assert.equal(isNewUpstreamRelease({ listedVersions: new Set(), sourceVersion: "0.0.1" }), true);

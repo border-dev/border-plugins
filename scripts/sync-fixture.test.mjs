@@ -47,22 +47,22 @@ test('new plugin, release, failure isolation, revocation and idempotence', async
     git(upstream,'add','.');git(upstream,'commit','-qm','fixture catalog');
     await write(kills,{version:1,generatedAt:new Date().toISOString(),plugins:[]});
     const pendingOut=path.join(temp,'pending.json');
-    const admitted=['0.0.1','0.0.2'].map(v=>'orbty-ai.unity-review-fixture@'+v).join(',');
-    const run=(admit=admitted)=> (console.error("FIXTURE_SYNC"),execFileSync(process.execPath,['scripts/sync.mjs'],{cwd:mirror,env:{...process.env,UNITY_SYNC_FIXTURE_UPSTREAM:upstream,UNITY_SYNC_FIXTURE_KILLS:kills,UNITY_SYNC_ADMIT:admit,UNITY_SYNC_PENDING_OUT:pendingOut},timeout:120000,maxBuffer:8*1024*1024,stdio:"inherit"}));
+    const admitted=['0.0.1','0.0.2'].map(v=>'border-dev.border-review-fixture@'+v).join(',');
+    const run=(admit=admitted)=> (console.error("FIXTURE_SYNC"),execFileSync(process.execPath,['scripts/sync.mjs'],{cwd:mirror,env:{...process.env,BORDER_SYNC_FIXTURE_UPSTREAM:upstream,BORDER_SYNC_FIXTURE_KILLS:kills,BORDER_SYNC_ADMIT:admit,BORDER_SYNC_PENDING_OUT:pendingOut},timeout:120000,maxBuffer:8*1024*1024,stdio:"inherit"}));
     // New upstream releases are converted but never listed without an explicit admission: they are reported
     // PENDING_REVIEW and recorded for their pull requests; failing releases stay SKIPPED.
     run('');
-    assert.equal((await read(path.join(mirror,'unity-catalog.json'))).plugins.length,0);
+    assert.equal((await read(path.join(mirror,'border-catalog.json'))).plugins.length,0);
     const pendingReport=(await read(path.join(mirror,'sync-report.json'))).plugins.filter(p=>p.status==='PENDING_REVIEW');
     assert.deepEqual(pendingReport.map(p=>p.version).sort(),['0.0.1','0.0.2']);
     const records=(await read(pendingOut)).releases;
-    assert.deepEqual(records.map(r=>r.key),['orbty-ai.unity-review-fixture@0.0.1','orbty-ai.unity-review-fixture@0.0.2']);
+    assert.deepEqual(records.map(r=>r.key),['border-dev.border-review-fixture@0.0.1','border-dev.border-review-fixture@0.0.2']);
     for(const r of records){const u=plugin.releases.find(x=>x.version===r.version);assert.equal(r.upstream.commit,u.commit);assert.equal(r.upstream.contentHash,u.contentHash);assert.equal(r.mirrorPath,'plugins/review-fixture');}
     run();
     assert.deepEqual((await read(pendingOut)).releases,[]);
-    const output=await read(path.join(mirror,'unity-catalog.json'));
+    const output=await read(path.join(mirror,'border-catalog.json'));
     assert.equal(output.plugins.length,1);assert.equal(output.plugins[0].releases.length,2);
-    assert.equal(output.plugins[0].id,'orbty-ai.unity-review-fixture');
+    assert.equal(output.plugins[0].id,'border-dev.border-review-fixture');
     assert.ok((await read(path.join(mirror,'sync-report.json'))).plugins.some(p=>p.status==='SKIPPED'));
     assert.ok((await read(path.join(mirror,'sync-report.json'))).plugins.some(p=>p.id===corrupt.id && p.status==='SKIPPED' && p.reason.includes('legal file')));
     const head=git(mirror,'rev-parse','HEAD');run();assert.equal(git(mirror,'rev-parse','HEAD'),head);
@@ -71,8 +71,8 @@ test('new plugin, release, failure isolation, revocation and idempotence', async
     git(upstream,'branch','-D',branch);git(upstream,'reflog','expire','--expire=now','--all');git(upstream,'gc','--prune=now');
     // Already verified immutable mirror pins remain installable even when the
     // source loses historical objects; no unverified new release is admitted.
-    run();assert.deepEqual((await read(path.join(mirror,'unity-catalog.json'))).plugins,output.plugins);
+    run();assert.deepEqual((await read(path.join(mirror,'border-catalog.json'))).plugins,output.plugins);
     await write(kills,{version:1,generatedAt:new Date().toISOString(),plugins:[{pluginKey:plugin.id,reason:'fixture revocation'}]});
-    run();assert.equal((await read(path.join(mirror,'unity-catalog.json'))).plugins.length,0);
+    run();assert.equal((await read(path.join(mirror,'border-catalog.json'))).plugins.length,0);
   } finally { await fs.rm(temp,{recursive:true,force:true}); }
 });
