@@ -1,10 +1,10 @@
 {
-  "plugin": "orbty-ai.unity-runner",
+  "plugin": "border-dev.border-runner",
   "sourceVersion": "1.2.3",
   "version": "1.2.4",
   "sourceCommit": "b9ab2b3916901be2fb1dcccb2392b2cdb231077d",
   "sourceContentHash": "965bb5692c7b7e5bd78124bcc13fa331f0af4d7df1b1c0536526e4285aa31318",
-  "description": "An offline endless runner in Unity's sidebar, featuring the official Unity app icon.",
+  "description": "An offline endless runner in Border's sidebar, featuring the official Border app icon.",
   "assetHashes": [
     "2318d68506265d5ab0871fb3b048be8c07680eb033b5666b837689881b87481b",
     "065dac0a78e9bae016106b49bac4d77a6a7f345210b7814fea61d5d7530cad62"
@@ -28,7 +28,7 @@
     ]
   },
   "artwork": {
-    "repository": "https://github.com/orbty-ai/unity",
+    "repository": "https://github.com/border-dev/border",
     "commit": "88d1989a43baad1d8f01d4cbeea663a56f878964",
     "source": "resources/unity/icon.icns",
     "rasterSize": 1024,

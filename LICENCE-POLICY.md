@@ -8,7 +8,7 @@ with the same notice set reuses its cached revision. The next upstream stable
 `X.Y.(Z+1)` sorts above those mirror revisions.
 
 The app's version comparator, updater and listing projection were read at
-orbty-ai/unity commit 1a86efbabd722815389f727c72c9f7c5a6ae121f (origin/main).
+border-dev/border commit 1a86efbabd722815389f727c72c9f7c5a6ae121f (origin/main).
 The checked-in evidence is unmodified app source. Tests execute that comparator
 and updater (installer and approval boundaries stubbed), plus the real vendored
 manifest parser and release selector. The runner additionally installs every
